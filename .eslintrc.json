@@ -24,6 +24,8 @@
       { "avoidEscape": true, "allowTemplateLiterals": true }
     ],
     "semi": [2, "always"],
-    "indent": ["warn", 2]
+    "indent": ["warn", 2],
+    "no-trailing-spaces": ["warn", { "ignoreComments": true }],
+    "parser": "@babel/eslint-parser"
   }
 }

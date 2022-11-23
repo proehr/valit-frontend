@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { QInput, QBtn, QCheckbox } from "quasar";
+import { ref, type Ref } from "vue";
 
-const username = ref("");
-const password = ref("");
+const username: Ref<string> = ref("");
+const password: Ref<string> = ref("");
+const remeberMe: Ref<boolean> = ref(false);
 
-const login = () => {
-  console.log("login:", username.value, password.value);
+const login = (): void => {
+  console.log("login:", username.value, password.value, remeberMe.value);
 };
 </script>
 
@@ -13,19 +15,35 @@ const login = () => {
   <div class="Login-Screen">
     <div class="Login-Form">
       <div class="Login-Form-Input">
-        <label for="username">Username</label>
-        <input type="text" id="username" v-model="username" />
+        <q-input
+          type="text"
+          id="username"
+          v-model="username"
+          outlined
+          label="Username"
+          :autofocus="true"
+        />
       </div>
 
       <div class="Login-Form-Input">
-        <label for="password">Password</label>
-        <input type="password" id="password" v-model="password" />
+        <q-input
+          type="password"
+          id="password"
+          v-model="password"
+          outlined
+          label="Password"
+        />
       </div>
 
       <div class="Login-Form-Submit">
-        <button @click="login">Login</button>
+        <q-checkbox v-model="remeberMe" label="Remeber me" />
+      </div>
+
+      <div class="Login-Form-Submit">
+        <q-btn label="Login" @click="login" />
       </div>
     </div>
+
     <div class="Logo">
       <img src="../assets/placeholder.png" alt="Placeholder logo" />
     </div>
