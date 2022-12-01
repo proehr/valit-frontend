@@ -2,108 +2,105 @@
 import { QInput, QBtn, QCheckbox } from "quasar";
 import { ref, type Ref } from "vue";
 
-const username: Ref<string> = ref("");
+const email: Ref<string> = ref("");
 const password: Ref<string> = ref("");
 const remeberMe: Ref<boolean> = ref(false);
 
-const login = (): void => {
-  console.log("login:", username.value, password.value, remeberMe.value);
+const login = (e: Event): void => {
+  e.preventDefault();
+  console.log("login:", email.value, password.value, remeberMe.value);
+};
+
+const signUp = () => {
+  console.log("signUp");
 };
 </script>
 
 <template>
   <div class="Login-Screen">
-    <div class="Login-Form">
-      <div class="Login-Form-Input">
-        <q-input
-          type="text"
-          id="username"
-          v-model="username"
-          outlined
-          label="Username"
-          :autofocus="true"
-        />
-      </div>
+    <div class="Left-Half">
+      <div class="Login-Form-Wrapper">
+        <img src="../assets/logo_black.svg" alt="logo_black.svg" />
+        <h2>Sign in to your Account</h2>
+        <form class="Login-Form">
+          <q-input
+            class="q-mb-md"
+            type="text"
+            id="username"
+            v-model="email"
+            outlined
+            label="Email"
+            :autofocus="true"
+          />
 
-      <div class="Login-Form-Input">
-        <q-input
-          type="password"
-          id="password"
-          v-model="password"
-          outlined
-          label="Password"
-        />
-      </div>
+          <q-input
+            class="q-mb-md"
+            type="password"
+            id="password"
+            v-model="password"
+            outlined
+            label="Password"
+          />
 
-      <div class="Login-Form-Submit">
-        <q-checkbox v-model="remeberMe" label="Remeber me" />
-      </div>
+          <div class="q-my-lg">
+            <q-checkbox v-model="remeberMe" dense label="Remeber me" />
+          </div>
 
-      <div class="Login-Form-Submit">
-        <q-btn label="Login" @click="login" />
+          <q-btn
+            class="bg-blue text-white full-width"
+            label="Login"
+            @click="login"
+            type="submit"
+            no-caps
+            width="100%"
+          />
+        </form>
+
+        <p class="q-my-lg q-mx.auto">
+          Don't have an account?
+          <span
+            class="text-weight-bold cursor-pointer q-hoverable"
+            @click="signUp"
+            >Sign up here</span
+          >
+        </p>
       </div>
     </div>
 
-    <div class="Logo">
-      <img src="../assets/placeholder.png" alt="Placeholder logo" />
+    <div class="Right-Half bg-primary">
+      <img class="Logo" src="../assets/logo-full.svg" alt="logo-full.svg" />
     </div>
   </div>
 </template>
 
 <style scoped>
 .Login-Screen {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr min-content;
+  display: flex;
   height: 100vh;
   align-items: center;
   justify-items: center;
 }
 
-.Login-Form {
-  background-color: #f5f5f5;
-  width: 100%;
+.Left-Half,
+.Right-Half {
+  flex: 1;
+}
+
+.Login-Form-Wrapper {
+  width: 60%;
+  margin-inline: auto;
+}
+
+.Right-Half {
+  flex: 1;
+  background-color: #8a8a8a;
   height: 100%;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
 }
-.Login-Form-Input {
-  margin-bottom: 1rem;
-}
-
-.Login-Form-Input input {
-  width: 100%;
-  padding: 0.5rem;
-  border: 1px solid #ccc;
-  border-radius: 0.25rem;
-}
-
-.Login-Form-Submit button {
-  background-color: #f5f5f5;
-  border: 1px solid #000;
-  border-radius: 0.25rem;
-  padding: 0.5rem 1rem;
-  font-size: 1rem;
-  cursor: pointer;
-}
-
 .Logo {
-  background-color: #f5f5f5;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-.Logo img {
-  max-width: 100%;
+  min-width: 80%;
   object-fit: contain;
-}
-
-label {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-size: 1.15rem;
 }
 </style>

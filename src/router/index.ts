@@ -5,7 +5,7 @@ import Login from "../views/Login.vue";
 const routes = [
   {
     path: "/",
-    component: Dashboard,
+    component: Login,
   },
   {
     path: "/login",
