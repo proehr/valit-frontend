@@ -14,6 +14,12 @@ const routes = [
   {
     path: "/dashboard",
     component: Dashboard,
+    children: [
+      {
+        path: "test",
+        component: Login,
+      },
+    ],
   },
   {
     path: "/my-courses",
