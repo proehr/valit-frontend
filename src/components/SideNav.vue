@@ -21,7 +21,7 @@ const menuList = [
 
 const user = {
   name: "John Doe",
-  email: "",
+  email: "john.doe@email.com",
   picture: "https://cdn.quasar.dev/img/boy-avatar.png",
 };
 
@@ -38,28 +38,24 @@ const toggleLeftDrawer = (): void => {
     bordered
     class="bg-primary"
   >
-    <!-- drawer content -->
     <q-scroll-area
       class="fit"
       style="height: calc(100% - 150px); border-right: 1px solid #ddd"
     >
       <q-list>
-        <q-item clickable to="/">
-          <q-img
-            src="../assets/logo-full.svg"
-            style="width: 150px"
-            class="q-my-xl q-ml-md"
-          >
-          </q-img>
+        <!-- logo / root anchor -->
+        <q-item clickable to="/" class="q-my-xl q-mx-md rounded-borders">
+          <q-img src="../assets/logo-full.svg" style="width: 150px"> </q-img>
         </q-item>
 
+        <!-- map all nav buttons -->
         <template v-for="(menuItem, index) in menuList" :key="index">
           <q-item
             clickable
             :active="menuItem.link === route.path"
             v-ripple
             active-class="bg-accent"
-            class="q-mx-md rounded-borders"
+            class="q-mx-md rounded-borders q-my-sm q-pa-sm"
             :to="menuItem.link"
           >
             <q-item-section avatar>
@@ -69,14 +65,13 @@ const toggleLeftDrawer = (): void => {
               {{ menuItem.title }}
             </q-item-section>
           </q-item>
-          <!-- <q-separator :key="'sep' + index" v-if="menuItem.separator" /> -->
         </template>
 
+        <!-- user profile at the bottom -->
         <q-item clickable v-ripple class="absolute-bottom">
           <q-item-section avatar>
             <q-avatar size="42px" class="q-mb-sm">
               <img :src="user.picture" />
-              <!-- <q-icon name="person" color="white" /> -->
             </q-avatar>
           </q-item-section>
           <q-item-section class="text-white">
@@ -86,6 +81,7 @@ const toggleLeftDrawer = (): void => {
       </q-list>
     </q-scroll-area>
 
+    <!-- collapse button -->
     <div class="q-mini-drawer-hide absolute" style="top: 15px; right: -17px">
       <q-btn
         round
@@ -97,15 +93,18 @@ const toggleLeftDrawer = (): void => {
     </div>
   </q-drawer>
 
-  <q-page-container>
+  <!-- expand button -->
+  <div
+    class="q-mini-drawer-hide absolute"
+    style="top: 15px; left: -17px"
+    v-if="!leftDrawerOpen"
+  >
     <q-btn
-      flat
-      @click="toggleLeftDrawer"
       round
-      dense
-      icon="menu"
-      color="black"
-      v-if="!leftDrawerOpen"
+      unelevated
+      icon="chevron_right"
+      color="primary"
+      @click="toggleLeftDrawer"
     />
-  </q-page-container>
+  </div>
 </template>
