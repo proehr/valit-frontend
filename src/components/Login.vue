@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { QInput, QBtn, QCheckbox } from "quasar";
 import { ref, type Ref } from "vue";
 
 const email: Ref<string> = ref("");
@@ -43,11 +42,16 @@ const signUp = () => {
           />
 
           <div class="q-my-lg">
-            <q-checkbox v-model="remeberMe" dense label="Remeber me" />
+            <q-checkbox
+              v-model="remeberMe"
+              dense
+              label="Remeber me"
+              color="secondary"
+            />
           </div>
 
           <q-btn
-            class="bg-blue text-white full-width"
+            class="bg-primary text-white full-width"
             label="Login"
             @click="login"
             type="submit"
@@ -67,7 +71,7 @@ const signUp = () => {
       </div>
     </div>
 
-    <div class="Right-Half bg-primary">
+    <div class="Right-Half bg-grey-10">
       <img class="Logo" src="../assets/logo-full.svg" alt="logo-full.svg" />
     </div>
   </div>

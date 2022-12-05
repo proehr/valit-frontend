@@ -36,7 +36,7 @@ const toggleLeftDrawer = (): void => {
     v-model="leftDrawerOpen"
     side="left"
     bordered
-    class="bg-primary"
+    class="bg-grey-10"
   >
     <q-scroll-area
       class="fit"
@@ -87,7 +87,7 @@ const toggleLeftDrawer = (): void => {
         round
         unelevated
         icon="chevron_left"
-        color="primary"
+        color="grey-10"
         @click="toggleLeftDrawer"
       />
     </div>
@@ -103,7 +103,7 @@ const toggleLeftDrawer = (): void => {
       round
       unelevated
       icon="chevron_right"
-      color="primary"
+      color="grey-10"
       @click="toggleLeftDrawer"
     />
   </div>
