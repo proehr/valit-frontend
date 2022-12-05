@@ -1,9 +1,5 @@
 <template>
-  <q-layout view="hHr Lpr lff"   class=" rounded-borders">
-       
-         
-          <q-btn  v-if="!drawerRight" class="toggle-btn" flat @click="drawerRight = !drawerRight" round dense icon="west" />
-     
+  <q-layout view="hHr Lpr lff"   class=" rounded-borders">  
      <q-drawer
         side="right"
         v-model="drawerRight"
@@ -29,22 +25,21 @@
 
 <script>
 export default {
-    name:"drawerRight",
-    components:{
-
-    },
-   data(){
-  return{
-    drawerRight:false,
-    events: [ '2022/12/10', '2022/12/10', '2022/12/5', '2022/12/30', '2022/12/13' ],
-  }
-},
-methods:{
+       name:"drawerRight",
+       components:{
+        },
+      data(){
+           return{
+                   drawerRight:false,
+                   events: [ '2022/12/10', '2022/12/10', '2022/12/5', '2022/12/30', '2022/12/13' ],
+                  }
+                  },
+      methods:{
   // drawerClick(){
   //   this.drawerRight=!this.drawerRight
   // }
-}
-}
+        }
+        }
 </script>
 
 <style scoped>
