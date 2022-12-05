@@ -11,10 +11,9 @@
         <q-scroll-area class="fit">
           <div class="q-pa-sm">
             <q-date
-        v-model="date"
-        minimal
-         :events="events"
-      />
+              v-model="date"
+              minimal
+             :events="events"/>
           </div>
         </q-scroll-area>
       </q-drawer>
