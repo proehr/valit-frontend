@@ -1,10 +1,9 @@
-<script setup lang="ts">
-<<<<<<< HEAD
-=======
-import Login from "./components/Login.vue";
->>>>>>> bc4ca27 (app.vue from Main wurde auskopiert)
+<template>
+  <router-view />
+</template>
+
+<script lang="ts">
+export default {};
 </script>
 
-<template>
-  <Login />
-</template>
+<style scoped></style>
