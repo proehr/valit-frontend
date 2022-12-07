@@ -1,9 +1,7 @@
-<script setup lang="ts">
-import Login from "./components/Login.vue";
-</script>
+<script setup lang="ts"></script>
 
 <template>
-  <Login />
+  <router-view />
 </template>
 
 <style scoped></style>
