@@ -32,30 +32,26 @@ const toggleLeftDrawer = (): void => {
 
 <template>
   <q-drawer
-    show-if-above
-    v-model="leftDrawerOpen"
-    side="left"
     bordered
+    show-if-above
+    side="left"
     class="bg-primary"
+    v-model="leftDrawerOpen"
   >
-    <q-scroll-area
-      class="fit"
-      style="height: calc(100% - 150px); border-right: 1px solid #ddd"
-    >
+    <q-scroll-area class="scroll-area fit">
       <q-list>
         <!-- logo / root anchor -->
         <q-item clickable to="/" class="q-my-xl q-mx-md rounded-borders">
-          <q-img src="../assets/logo-full.svg" style="width: 150px"> </q-img>
+          <q-img style="width: 150px" src="../assets/logo-full.svg" />
         </q-item>
 
         <!-- map all nav buttons -->
         <template v-for="(menuItem, index) in menuList" :key="index">
           <q-item
             clickable
-            :active="menuItem.link === route.path"
-            v-ripple
             active-class="bg-accent"
             class="q-mx-md rounded-borders q-my-sm q-pa-sm"
+            :active="menuItem.link === route.path"
             :to="menuItem.link"
           >
             <q-item-section avatar>
@@ -68,7 +64,7 @@ const toggleLeftDrawer = (): void => {
         </template>
 
         <!-- user profile at the bottom -->
-        <q-item clickable v-ripple class="absolute-bottom">
+        <q-item clickable class="absolute-bottom">
           <q-item-section avatar>
             <q-avatar size="42px" class="q-mb-sm">
               <img :src="user.picture" />
@@ -108,3 +104,10 @@ const toggleLeftDrawer = (): void => {
     />
   </div>
 </template>
+
+<style scoped>
+.scroll-area {
+  height: calc(100% - 150px);
+  border-right: 1px solid #ddd;
+}
+</style>

@@ -17,81 +17,82 @@ const signUp = () => {
 </script>
 
 <template>
-  <div class="Login-Screen">
-    <div class="Left-Half">
-      <div class="Login-Form-Wrapper">
+  <div class="login-screen">
+    <div class="left-half">
+      <div class="login-form-wrapper">
         <img src="../assets/logo_black.svg" alt="logo_black.svg" />
         <h2>Sign in to your Account</h2>
-        <form class="Login-Form">
+        <form class="login-form">
           <q-input
-            class="q-mb-md"
-            type="text"
-            id="username"
-            v-model="email"
             outlined
             label="Email"
+            type="text"
+            id="username"
+            class="q-mb-md"
+            v-model="email"
             :autofocus="true"
           />
 
           <q-input
-            class="q-mb-md"
-            type="password"
-            id="password"
-            v-model="password"
             outlined
             label="Password"
+            type="password"
+            id="password"
+            class="q-mb-md"
+            v-model="password"
           />
 
           <div class="q-my-lg">
-            <q-checkbox v-model="remeberMe" dense label="Remeber me" />
+            <q-checkbox dense label="Remeber me" v-model="remeberMe" />
           </div>
 
           <q-btn
-            class="bg-blue text-white full-width"
-            label="Login"
-            @click="login"
-            type="submit"
             no-caps
             width="100%"
+            label="Login"
+            type="submit"
+            class="bg-blue text-white full-width"
+            @click="login"
           />
         </form>
 
-        <p class="q-my-lg q-mx.auto">
+        <p class="q-my-lg q-mx-auto">
           Don't have an account?
           <span
             class="text-weight-bold cursor-pointer q-hoverable"
             @click="signUp"
-            >Sign up here</span
           >
+            Sign up here
+          </span>
         </p>
       </div>
     </div>
 
-    <div class="Right-Half bg-primary">
-      <img class="Logo" src="../assets/logo-full.svg" alt="logo-full.svg" />
+    <div v-if="$q.screen.gt.sm" class="right-half bg-primary">
+      <img class="logo" src="../assets/logo-full.svg" alt="logo-full.svg" />
     </div>
   </div>
 </template>
 
 <style scoped>
-.Login-Screen {
+.login-screen {
   display: flex;
   height: 100vh;
   align-items: center;
   justify-items: center;
 }
 
-.Left-Half,
-.Right-Half {
+.left-half,
+.right-half {
   flex: 1;
 }
 
-.Login-Form-Wrapper {
+.login-form-wrapper {
   width: 60%;
   margin-inline: auto;
 }
 
-.Right-Half {
+.right-half {
   flex: 1;
   background-color: #8a8a8a;
   height: 100%;
@@ -99,7 +100,7 @@ const signUp = () => {
   align-items: center;
   justify-content: center;
 }
-.Logo {
+.logo {
   min-width: 80%;
   object-fit: contain;
 }
