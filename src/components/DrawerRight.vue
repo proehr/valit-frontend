@@ -34,9 +34,6 @@ export default {
                   }
                   },
       methods:{
-  // drawerClick(){
-  //   this.drawerRight=!this.drawerRight
-  // }
         }
         }
 </script>
