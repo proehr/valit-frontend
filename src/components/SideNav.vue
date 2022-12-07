@@ -83,7 +83,7 @@ const toggleLeftDrawer = (): void => {
         round
         unelevated
         icon="chevron_left"
-        color="primary"
+        color="grey-10"
         @click="toggleLeftDrawer"
       />
     </div>
@@ -99,7 +99,7 @@ const toggleLeftDrawer = (): void => {
       round
       unelevated
       icon="chevron_right"
-      color="primary"
+      color="grey-10"
       @click="toggleLeftDrawer"
     />
   </div>

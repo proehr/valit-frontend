@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { QInput, QBtn, QCheckbox } from "quasar";
 import { ref, type Ref } from "vue";
 
 const email: Ref<string> = ref("");
