@@ -30,9 +30,9 @@ const signUp = () => {
             <q-checkbox dense label="Remeber me" v-model="remeberMe" />
           </div>
 
-          <q-btn no-caps width="100%" label="Login" type="button" class="bg-blue text-white full-width"
+          <q-btn no-caps width="100%" label="Login" @submit.prevent="login" class="bg-blue text-white full-width"
             @click="login" />
-          <!-- changed type of submit to type=button, no e.preventDefault -->
+          <!--collusion?! no e.preventDefault  in fuction-->
         </form>
 
         <p class="q-my-lg q-mx-auto">
