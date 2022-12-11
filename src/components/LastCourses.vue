@@ -1,0 +1,72 @@
+<script setup lang="ts">
+import rating_positive from "../assets/rating_positive.svg";
+import rating_negative from "../assets/rating_negative.svg";
+
+const columns: any = [
+  {
+    name: "name",
+    label: "Name",
+    field: "name",
+    align: "left",
+    headerStyle: "font-weight: bold",
+  },
+  {
+    name: "time",
+    label: "Time",
+    field: "time",
+    align: "left",
+    headerStyle: "font-weight: bold",
+  },
+  {
+    name: "rating",
+    label: "Rating",
+    field: "rating",
+    align: "left",
+    headerStyle: "font-weight: bold",
+  },
+];
+
+const rows = [
+  {
+    name: "Business and Social Aspects of Computing",
+    time: "Fr, 11:00-11:30",
+    rating: 10,
+  },
+  {
+    name: "Didactics of Media",
+    time: "Mo, 14:15-15:45",
+    rating: -30,
+  },
+  {
+    name: "Human Computer Interaction",
+    time: "Tu, 09:00-12:30",
+    rating: -15,
+  },
+];
+</script>
+
+<template>
+  <div class="q-pa-md q-mx-auto">
+    <q-table
+      title="Last Courses"
+      row-key="name"
+      :rows="rows"
+      :columns="columns"
+      :hide-pagination="true"
+    >
+      <template v-slot:body-cell-rating="props">
+        <q-td :props="props">
+          <q-img
+            style="width: 16px; vertical-align: middle"
+            :src="props.row.rating > 0 ? rating_positive : rating_negative"
+          ></q-img>
+          {{
+            props.row.rating > 0
+              ? `+${props.row.rating}%`
+              : `${props.row.rating}%`
+          }}
+        </q-td>
+      </template>
+    </q-table>
+  </div>
+</template>
