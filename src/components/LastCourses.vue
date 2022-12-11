@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import rating_positive from "../assets/rating_positive.svg";
 import rating_negative from "../assets/rating_negative.svg";
+import type { QTableProps } from "quasar";
 
-const columns: any = [
+const columns: QTableProps["columns"] = [
   {
     name: "name",
     label: "Name",
@@ -26,7 +27,7 @@ const columns: any = [
   },
 ];
 
-const rows = [
+const rows: QTableProps["rows"] = [
   {
     name: "Business and Social Aspects of Computing",
     time: "Fr, 11:00-11:30",
