@@ -26,7 +26,7 @@ const routes = [
         component: MyCourses,
       },
     ],
-  },
+  }
 ];
 
 const router = createRouter({
