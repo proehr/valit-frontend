@@ -113,13 +113,9 @@ export default {
   },
 
   methods: {
-
     toggleLeftDrawer: function () {
       // event.preventDefault();
       this.leftDrawerOpen = !this.leftDrawerOpen;
-    },
-    signUp: function () {
-      console.log("signUp");
     }
   }
 }
