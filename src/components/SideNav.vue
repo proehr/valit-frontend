@@ -1,4 +1,4 @@
-<script setup lang="ts">
+<!-- <script setup lang="ts">
 import { ref, type Ref } from "vue";
 import { useRoute } from "vue-router";
 
@@ -28,16 +28,10 @@ const user = {
 const toggleLeftDrawer = (): void => {
   leftDrawerOpen.value = !leftDrawerOpen.value;
 };
-</script>
+</script> -->
 
 <template>
-  <q-drawer
-    bordered
-    show-if-above
-    side="left"
-    class="bg-primary"
-    v-model="leftDrawerOpen"
-  >
+  <q-drawer bordered show-if-above side="left" class="bg-primary" v-model="leftDrawerOpen">
     <q-scroll-area class="scroll-area fit">
       <q-list>
         <!-- logo / root anchor -->
@@ -47,13 +41,8 @@ const toggleLeftDrawer = (): void => {
 
         <!-- map all nav buttons -->
         <template v-for="(menuItem, index) in menuList" :key="index">
-          <q-item
-            clickable
-            active-class="bg-accent"
-            class="q-mx-md rounded-borders q-my-sm q-pa-sm"
-            :active="menuItem.link === route.path"
-            :to="menuItem.link"
-          >
+          <q-item clickable active-class="bg-accent" class="q-mx-md rounded-borders q-my-sm q-pa-sm"
+            :active="menuItem.link === route.path" :to="menuItem.link">
             <q-item-section avatar>
               <q-icon :name="menuItem.icon" color="white" />
             </q-item-section>
@@ -79,31 +68,62 @@ const toggleLeftDrawer = (): void => {
 
     <!-- collapse button -->
     <div class="q-mini-drawer-hide absolute" style="top: 15px; right: -17px">
-      <q-btn
-        round
-        unelevated
-        icon="chevron_left"
-        color="grey-10"
-        @click="toggleLeftDrawer"
-      />
+      <q-btn round unelevated icon="chevron_left" color="grey-10" @click="toggleLeftDrawer" />
     </div>
   </q-drawer>
 
   <!-- expand button -->
-  <div
-    class="q-mini-drawer-hide absolute"
-    style="top: 15px; left: -17px"
-    v-if="!leftDrawerOpen"
-  >
-    <q-btn
-      round
-      unelevated
-      icon="chevron_right"
-      color="grey-10"
-      @click="toggleLeftDrawer"
-    />
+  <div class="q-mini-drawer-hide absolute" style="top: 15px; left: -17px" v-if="!leftDrawerOpen">
+    <q-btn round unelevated icon="chevron_right" color="grey-10" @click="toggleLeftDrawer" />
   </div>
 </template>
+
+<script lang="ts">
+import { useRoute } from "vue-router";
+
+export default {
+  name: "sideNav",
+  components: {
+  },
+  data () {
+    return {
+      route: useRoute(),
+      leftDrawerOpen: false,
+      menuList: [
+        {
+          title: "Dashboard",
+          icon: "dashboard",
+          link: "/dashboard",
+          separator: true,
+        },
+        {
+          title: "My Courses",
+          icon: "folder",
+          link: "/my-courses",
+          separator: true,
+        },
+      ],
+      user: {
+        name: "John Doe",
+        email: "john.doe@email.com",
+        picture: "https://cdn.quasar.dev/img/boy-avatar.png",
+      },
+
+    }
+  },
+
+  methods: {
+
+    toggleLeftDrawer: function () {
+      // event.preventDefault();
+      this.leftDrawerOpen = !this.leftDrawerOpen;
+    },
+    signUp: function () {
+      console.log("signUp");
+    }
+  }
+}
+</script>
 
 <style scoped>
 .scroll-area {
