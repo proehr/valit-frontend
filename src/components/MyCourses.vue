@@ -57,7 +57,7 @@
       >
         <template v-slot:body-cell-actions="props">
           <q-td :props="props">
-            <q-btn icon="mode_edit" @click="onEdit(props.row)">
+            <q-btn icon="more_vert" @click="onEdit(props.row)">
               <q-menu transition-show="jump-down" transition-hide="jump-up">
                 <q-list style="min-width: 100px">
                   <q-item clickable>
@@ -86,7 +86,6 @@
   width: 100%;
   justify-content: space-between;
   margin-bottom: 3%;
-  margin-left: 1%;
 }
 </style>
 
