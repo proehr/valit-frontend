@@ -1,6 +1,7 @@
 import { createRouter, createWebHistory } from "vue-router";
 import Dashboard from "../views/Dashboard.vue";
 import Login from "../views/Login.vue";
+import MyCourses from "../components/MyCourses.vue"
 
 const routes = [
   {
@@ -23,7 +24,7 @@ const routes = [
   },
   {
     path: "/my-courses",
-    component: Dashboard,
+    component:MyCourses,
   },
 ];
 
