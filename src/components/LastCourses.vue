@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import rating_positive from "../assets/rating_positive.svg";
-import rating_negative from "../assets/rating_negative.svg";
 import type { QTableProps } from "quasar";
 
 const columns: QTableProps["columns"] = [
@@ -48,8 +46,8 @@ const rows: QTableProps["rows"] = [
 
 <template>
   <div class="q-pa-md q-mx-auto">
+    <h2 class="text-h2">Last Courses</h2>
     <q-table
-      title="Last Courses"
       row-key="name"
       :rows="rows"
       :columns="columns"
@@ -57,10 +55,12 @@ const rows: QTableProps["rows"] = [
     >
       <template v-slot:body-cell-rating="props">
         <q-td :props="props">
-          <q-img
+          <q-icon name="change_history" style="vertical-align: middle">
+          </q-icon>
+          <!-- <q-img
             style="width: 16px; vertical-align: middle"
             :src="props.row.rating > 0 ? rating_positive : rating_negative"
-          ></q-img>
+          ></q-img> -->
           {{
             props.row.rating > 0
               ? `+${props.row.rating}%`
