@@ -57,7 +57,7 @@
       >
         <template v-slot:body-cell-actions="props">
           <q-td :props="props">
-            <q-btn icon="more_vert" @click="onEdit(props.row)">
+            <q-btn flat icon="more_vert" @click="onEdit(props.row)">
               <q-menu transition-show="jump-down" transition-hide="jump-up">
                 <q-list style="min-width: 100px">
                   <q-item clickable>
