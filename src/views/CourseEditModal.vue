@@ -24,7 +24,7 @@ export default {
       course: ref("Medieninformatik"),
       degree: ref("Master"),
       degreeDropdown: ["Bachelor", "Master"],
-      semester: ref("Master"),
+      semester: ref("WiSe 2022/23"),
       semesterDropdown: ["WiSe 2022/23", "SoSe 2023"],
       participants: ref("20"),
       date: ref("2022/01/01"),
@@ -35,7 +35,7 @@ export default {
 
 <template>
   <div class="q-pa-md q-gutter-sm">
-    <q-btn label="Edit Course" color="primary" @click="layout = true" />
+    <q-btn label="Edit Course" color="primary" @click="layout = true" no-caps />
 
     <q-dialog v-model="layout">
       <q-layout
@@ -44,22 +44,23 @@ export default {
         class="bg-white"
         style="width: 1250px; max-width: 55vw"
       >
-        <q-header class="bg-white">
+        <q-header class="bg-transparent">
           <q-toolbar
             ><q-space />
             <q-btn flat v-close-popup round dense icon="close" color="black" />
           </q-toolbar>
         </q-header>
 
-        <q-page-container>
+        <q-page-container style="padding-top: 0px">
           <q-page padding>
-            <div style="margin: 1px">
-              <h5>Media Programming</h5>
-              <q-separator inset />
-            </div>
+            <h5 class="text-h5" style="margin-top: 0px; margin-bottom: 10px">
+              Media Programming
+            </h5>
+
+            <q-separator inset style="margin-top: 0px; margin-bottom: 10px" />
 
             <!-- Time -->
-            <div><p class="bold">Time</p></div>
+            <div class="q-pa-sm"><p class="bold">Time</p></div>
             <div class="q-pa-sm">
               <div class="row justify-between">
                 <div class="col-4">
@@ -102,7 +103,7 @@ export default {
                   </q-input>
                 </div>
 
-                <div class="col-2">
+                <div class="col-3">
                   <q-select
                     outlined
                     v-model="cycle"
@@ -116,7 +117,7 @@ export default {
             </div>
 
             <!-- Details -->
-            <div><p class="bold">Details</p></div>
+            <div class="q-pa-sm"><p class="bold">Details</p></div>
             <div class="q-pa-sm">
               <div class="row justify-between">
                 <div class="col-6">
@@ -134,7 +135,7 @@ export default {
                   </q-select>
                 </div>
 
-                <div class="col-2">
+                <div class="col-3">
                   <q-select
                     outlined
                     v-model="semester"
@@ -157,18 +158,15 @@ export default {
                 </div>
               </div>
             </div>
+            <div style="margin-bottom: 20px"></div>
 
             <!-- Semester Evaluation -->
-            <div class="q-pa-sm">
-              <div class="row">
-                <p class="bold">Semester Evaluation</p>
-                <div>
-                  <q-icon name="info" color="grey-8" />
-                  <q-tooltip anchor="top right" self="top right">
-                    Lorem Ipsum Blabla
-                  </q-tooltip>
-                </div>
-              </div>
+            <div class="q-pa-sm row justify-left">
+              <p class="bold">Semester Evaluation</p>
+              <q-icon name="info" color="grey-8" />
+              <q-tooltip anchor="top right" self="top right">
+                Lorem Ipsum Blabla
+              </q-tooltip>
             </div>
 
             <div class="q-pa-sm">
@@ -231,5 +229,6 @@ export default {
 <style scoped>
 .bold {
   font-weight: bold;
+  margin-bottom: 5px;
 }
 </style>
