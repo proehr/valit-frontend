@@ -78,14 +78,6 @@ export default {
   box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.06), 0px 1px 3px rgba(0, 0, 0, 0.1);
 }
 
-.darwer-right {
-  width: 200px;
-}
-
-.toggle-btn {
-  float: right;
-}
-
 .q-pa-sm {
   padding-top: 30px;
 }
@@ -114,13 +106,7 @@ export default {
   margin-bottom: 16px;
 }
 
-.q-date {
-  display: inline-flex;
-  box-shadow: none;
-  text-align-last: center;
-  margin-bottom: -20px;
 
-}
 
 .label-course {
   font-size: 14px;
