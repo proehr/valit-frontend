@@ -2,27 +2,34 @@
   <q-drawer
     bordered
     show-if-above
-    side="left"
-    class="bg-primary"
+    class="bg-grey-9"
     v-model="leftDrawerOpen"
+    :mini="!leftDrawerOpen || miniState"
   >
-    <q-scroll-area class="scroll-area fit">
+    <q-scroll-area class="fit">
       <q-list>
         <!-- logo / root anchor -->
-        <q-item clickable to="/" class="q-my-xl q-mx-md rounded-borders">
-          <q-img style="width: 150px" src="../assets/logo-full.svg" />
+        <q-item class="q-my-xl">
+          <q-img
+            v-if="!miniState"
+            style="width: 110px"
+            class="q-mx-md"
+            src="../assets/logo/logo-full.svg"
+          />
+          <q-icon v-else name="img:src/assets/logo/brand_w.png" size="lg" />
         </q-item>
 
         <!-- map all nav buttons -->
         <template v-for="(menuItem, index) in menuList" :key="index">
           <q-item
             clickable
-            active-class="bg-accent"
-            class="q-mx-md rounded-borders q-my-sm q-pa-sm"
+            active-class="bg-grey-8"
+            class="rounded-borders q-my-sm"
+            :class="miniState ? 'q-mx-xs' : 'q-mx-md'"
             :active="menuItem.link === route.path"
             :to="menuItem.link"
           >
-            <q-item-section avatar>
+            <q-item-section avatar class="q-pr-none">
               <q-icon :name="menuItem.icon" color="white" />
             </q-item-section>
             <q-item-section class="text-white">
@@ -46,30 +53,17 @@
     </q-scroll-area>
 
     <!-- collapse button -->
-    <div class="collapse-nav-button q-mini-drawer-hide absolute">
+    <div class="collapse-nav-button absolute">
       <q-btn
         round
-        unelevated
-        icon="chevron_left"
-        color="grey-10"
+        dense
+        color="white"
+        text-color="grey-9"
+        :icon="miniState ? 'r_chevron_right' : 'r_chevron_left'"
         @click="toggleLeftDrawer"
       />
     </div>
   </q-drawer>
-
-  <!-- expand button -->
-  <div
-    v-if="!leftDrawerOpen"
-    class="expand-nav-button q-mini-drawer-hide absolute"
-  >
-    <q-btn
-      round
-      unelevated
-      icon="chevron_right"
-      color="grey-10"
-      @click="toggleLeftDrawer"
-    />
-  </div>
 </template>
 
 <script lang="ts">
@@ -82,16 +76,17 @@ export default {
     return {
       route: useRoute(),
       leftDrawerOpen: false,
+      miniState: false,
       menuList: [
         {
           title: "Dashboard",
-          icon: "dashboard",
+          icon: "r_home",
           link: "/dashboard",
           separator: true,
         },
         {
           title: "My Courses",
-          icon: "folder",
+          icon: "r_folder",
           link: "/my-courses",
           separator: true,
         },
@@ -106,25 +101,15 @@ export default {
 
   methods: {
     toggleLeftDrawer: function () {
-      // event.preventDefault();
-      this.leftDrawerOpen = !this.leftDrawerOpen;
+      this.miniState = !this.miniState;
     },
   },
 };
 </script>
 
-<style scoped>
-.scroll-area {
-  height: calc(100% - 150px);
-  border-right: 1px solid #ddd;
-}
-
+<style scopded lang="scss">
 .collapse-nav-button {
-  top: 15px;
+  top: 102px;
   right: -17px;
-}
-.expand-nav-button {
-  top: 15px;
-  left: -17px;
 }
 </style>
