@@ -39,7 +39,12 @@
         </template>
 
         <!-- user profile at the bottom -->
-        <q-item clickable class="absolute-bottom">
+        <q-item
+          clickable
+          :active="profilLink.link === route.path"
+          :to="profilLink.link"
+          class="absolute-bottom"
+        >
           <q-item-section avatar>
             <q-avatar size="42px" class="q-mb-sm">
               <img :src="user.picture" />
@@ -80,6 +85,11 @@ export default {
           separator: true,
         },
       ],
+      profilLink: {
+        title: "My Profile",
+        link: "/my-profil",
+        separator: true,
+      },
       user: {
         name: "John Doe",
         email: "john.doe@email.com",
