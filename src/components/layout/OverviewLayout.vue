@@ -1,0 +1,49 @@
+<template>
+  <div class="flex justify-between items-start no-wrap q-pt-lg q-gutter-x-xl">
+    <div class="q-mr-xl">
+      <h1 class="q-my-none">{{ title }}</h1>
+      <slot name="subTitle"></slot>
+    </div>
+    <div class="flex q-gutter-x-sm no-wrap q-mt-sm">
+      <SecondaryButton
+        v-if="secondaryButtonTitle"
+        :label="secondaryButtonTitle"
+      />
+      <q-btn
+        v-if="primaryButtonTitle"
+        no-caps
+        color="primary"
+        :label="primaryButtonTitle"
+      />
+    </div>
+  </div>
+</template>
+
+<script lang="ts">
+import SecondaryButton from "../SecondaryButton.vue";
+
+export default {
+  components: { SecondaryButton },
+  props: {
+    title: {
+      type: String,
+      required: true,
+    },
+    subTitle: {
+      type: String,
+    },
+    secondaryButtonTitle: {
+      type: String,
+    },
+    primaryButtonTitle: {
+      type: String,
+    },
+  },
+};
+</script>
+
+<style scoped lang="scss">
+.secondary-button {
+  border: solid 1px $grey-2;
+}
+</style>

@@ -1,14 +1,17 @@
 <template>
-  <q-layout view="lHh LpR lFf">
-    <SideNav />
-    <q-page-container>
-      <router-view />
-    </q-page-container>
-  </q-layout>
+  <OverviewLayout title="Welcome">
+    <template v-slot:subTitle>
+      <div class="text-body1">
+        Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy
+        eirmod tempor invidunt ut labore et dolor magna aliquyam erat, sed diam
+        voluptua
+      </div>
+    </template>
+  </OverviewLayout>
 </template>
 
 <script lang="ts">
-import SideNav from "../components/SideNav.vue";
+import OverviewLayout from "../components/layout/OverviewLayout.vue";
 
-export default { components: { SideNav } };
+export default { components: { OverviewLayout } };
 </script>
