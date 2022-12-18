@@ -16,7 +16,7 @@
           alt="logo_black.svg"
           size="xl"
         />
-        <h1 class="q-mt-sm">Sign in to your Account</h1>
+        <h1 class="q-mt-lg text-bold">Sign in to your Account</h1>
         <form class="login-form q-pt-md column q-gutter-y-lg">
           <div>
             <q-input
@@ -42,7 +42,7 @@
             <q-checkbox
               dense
               color="secondary"
-              label="Remeber me"
+              label="Remember me"
               v-model="remeberMe"
             />
           </div>
@@ -90,6 +90,10 @@ export default {
 </script>
 
 <style scoped lang="scss">
+h1 {
+  font-size: 2.3rem;
+}
+
 .login-screen {
   height: 100vh;
   .login-image {

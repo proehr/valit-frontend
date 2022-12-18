@@ -1,4 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
+import BasisLayout from "@/components/layout/BasisLayout.vue";
 import Dashboard from "../views/Dashboard.vue";
 import Login from "../views/Login.vue";
 
@@ -12,18 +13,18 @@ const routes = [
     component: Login,
   },
   {
-    path: "/dashboard",
-    component: Dashboard,
+    path: "/",
+    component: BasisLayout,
     children: [
       {
-        path: "test",
-        component: Login,
+        path: "/dashboard",
+        component: Dashboard,
+      },
+      {
+        path: "/my-courses",
+        component: Dashboard,
       },
     ],
-  },
-  {
-    path: "/my-courses",
-    component: Dashboard,
   },
 ];
 
