@@ -1,35 +1,3 @@
-<script setup lang="ts">
-import { ref, type Ref } from "vue";
-import { useRoute } from "vue-router";
-
-const route = useRoute();
-const leftDrawerOpen: Ref<boolean> = ref(false);
-const menuList = [
-  {
-    title: "Dashboard",
-    icon: "dashboard",
-    link: "/dashboard",
-    separator: true,
-  },
-  {
-    title: "My Courses",
-    icon: "folder",
-    link: "/my-courses",
-    separator: true,
-  },
-];
-
-const user = {
-  name: "John Doe",
-  email: "john.doe@email.com",
-  picture: "https://cdn.quasar.dev/img/boy-avatar.png",
-};
-
-const toggleLeftDrawer = (): void => {
-  leftDrawerOpen.value = !leftDrawerOpen.value;
-};
-</script>
-
 <template>
   <q-drawer
     bordered
@@ -78,7 +46,7 @@ const toggleLeftDrawer = (): void => {
     </q-scroll-area>
 
     <!-- collapse button -->
-    <div class="q-mini-drawer-hide absolute" style="top: 15px; right: -17px">
+    <div class="collapse-nav-button q-mini-drawer-hide absolute">
       <q-btn
         round
         unelevated
@@ -91,9 +59,8 @@ const toggleLeftDrawer = (): void => {
 
   <!-- expand button -->
   <div
-    class="q-mini-drawer-hide absolute"
-    style="top: 15px; left: -17px"
     v-if="!leftDrawerOpen"
+    class="expand-nav-button q-mini-drawer-hide absolute"
   >
     <q-btn
       round
@@ -105,9 +72,59 @@ const toggleLeftDrawer = (): void => {
   </div>
 </template>
 
+<script lang="ts">
+import { useRoute } from "vue-router";
+
+export default {
+  name: "sideNav",
+  components: {},
+  data() {
+    return {
+      route: useRoute(),
+      leftDrawerOpen: false,
+      menuList: [
+        {
+          title: "Dashboard",
+          icon: "dashboard",
+          link: "/dashboard",
+          separator: true,
+        },
+        {
+          title: "My Courses",
+          icon: "folder",
+          link: "/my-courses",
+          separator: true,
+        },
+      ],
+      user: {
+        name: "John Doe",
+        email: "john.doe@email.com",
+        picture: "https://cdn.quasar.dev/img/boy-avatar.png",
+      },
+    };
+  },
+
+  methods: {
+    toggleLeftDrawer: function () {
+      // event.preventDefault();
+      this.leftDrawerOpen = !this.leftDrawerOpen;
+    },
+  },
+};
+</script>
+
 <style scoped>
 .scroll-area {
   height: calc(100% - 150px);
   border-right: 1px solid #ddd;
+}
+
+.collapse-nav-button {
+  top: 15px;
+  right: -17px;
+}
+.expand-nav-button {
+  top: 15px;
+  left: -17px;
 }
 </style>
