@@ -1,5 +1,5 @@
 <template>
-  <OverviewLayout title="Welcome">
+  <HeaderLayout title="Welcome">
     <template v-slot:subTitle>
       <div class="text-body1">
         Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy
@@ -7,13 +7,13 @@
         voluptua
       </div>
     </template>
-  </OverviewLayout>
+  </HeaderLayout>
   <DrawerRight />
 </template>
 
 <script lang="ts">
-import OverviewLayout from "../components/layout/OverviewLayout.vue";
+import HeaderLayout from "../components/layout/HeaderLayout.vue";
 import DrawerRight from "../components/DrawerRight.vue";
 
-export default { components: { OverviewLayout, DrawerRight } };
+export default { components: { HeaderLayout, DrawerRight } };
 </script>

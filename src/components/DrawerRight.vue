@@ -14,6 +14,7 @@
           text-color="grey-9"
           class="q-mt-lg"
           today-btn
+          first-day-of-week="1"
           v-model="date"
           :events="events"
         />
