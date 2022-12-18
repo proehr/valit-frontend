@@ -13,7 +13,7 @@
         <q-item-label
           class="text-caption flex items-center q-gutter-x-sm q-pt-xs"
         >
-          <q-badge v-if="isLive" class="live-icon text-white bg-red-5 q-px-sm">
+          <q-badge v-if="isLive" class="live-icon text-white bg-red-6 q-px-sm">
             <q-icon name="r_fiber_manual_record" size="5px" class="q-mr-xs" />
             LIVE
           </q-badge>

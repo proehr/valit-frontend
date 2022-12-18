@@ -1,10 +1,13 @@
 <template>
   <div class="flex justify-between items-start no-wrap q-pt-sm q-gutter-x-xl">
-    <div class="q-mr-xl">
+    <div :class="{ 'q-mr-xl': secondaryButtonTitle || primaryButtonTitle }">
       <h1 class="q-mb-lg">{{ title }}</h1>
       <slot name="subTitle"></slot>
     </div>
-    <div class="flex q-gutter-x-sm no-wrap q-mt-sm">
+    <div
+      v-if="secondaryButtonTitle || primaryButtonTitle"
+      class="flex q-gutter-x-sm no-wrap q-mt-sm"
+    >
       <SecondaryButton
         v-if="secondaryButtonTitle"
         :label="secondaryButtonTitle"
