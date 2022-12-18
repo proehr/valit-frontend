@@ -1,16 +1,19 @@
 <template>
-  <q-layout view="lHh LpR lFf">
-    <SideNav />
-    <q-page-container>
-      <LastCourses />
-      <router-view />
-    </q-page-container>
-  </q-layout>
+  <HeaderLayout title="Welcome">
+    <template v-slot:subTitle>
+      <div class="text-body1">
+        Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy
+        eirmod tempor invidunt ut labore et dolor magna aliquyam erat, sed diam
+        voluptua
+      </div>
+    </template>
+  </HeaderLayout>
+  <DrawerRight />
 </template>
 
 <script lang="ts">
-import SideNav from "../components/SideNav.vue";
-import LastCourses from "../components/LastCourses.vue";
+import HeaderLayout from "../components/layout/HeaderLayout.vue";
+import DrawerRight from "../components/DrawerRight.vue";
 
-export default { components: { SideNav, LastCourses } };
+export default { components: { HeaderLayout, DrawerRight } };
 </script>
