@@ -2,7 +2,7 @@
   <q-layout view="lHh LpR lFf">
     <SideNav />
     <q-page-container>
-      <q-page class="container q-mt-lg">
+      <q-page class="container q-mt-xl">
         <router-view />
       </q-page>
     </q-page-container>

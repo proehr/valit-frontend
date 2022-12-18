@@ -8,10 +8,12 @@
       </div>
     </template>
   </OverviewLayout>
+  <DrawerRight />
 </template>
 
 <script lang="ts">
 import OverviewLayout from "../components/layout/OverviewLayout.vue";
+import DrawerRight from "../components/DrawerRight.vue";
 
-export default { components: { OverviewLayout } };
+export default { components: { OverviewLayout, DrawerRight } };
 </script>

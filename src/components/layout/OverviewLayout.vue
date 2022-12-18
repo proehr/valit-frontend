@@ -1,7 +1,7 @@
 <template>
-  <div class="flex justify-between items-start no-wrap q-pt-lg q-gutter-x-xl">
+  <div class="flex justify-between items-start no-wrap q-pt-sm q-gutter-x-xl">
     <div class="q-mr-xl">
-      <h1 class="q-my-none">{{ title }}</h1>
+      <h1 class="q-mb-lg">{{ title }}</h1>
       <slot name="subTitle"></slot>
     </div>
     <div class="flex q-gutter-x-sm no-wrap q-mt-sm">
@@ -43,6 +43,9 @@ export default {
 </script>
 
 <style scoped lang="scss">
+h1 {
+  line-height: 0;
+}
 .secondary-button {
   border: solid 1px $grey-2;
 }
