@@ -12,3 +12,16 @@ h1,
 h2 {
   font-family: Rubik;
 }
+
+.text-subtitle1 {
+  font-family: Rubik;
+  font-weight: 500 !important;
+}
+
+.q-date__view {
+  padding: 0 !important;
+}
+
+.q-card--bordered {
+  border: solid 1px $grey-1 !important;
+}
