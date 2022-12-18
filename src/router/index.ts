@@ -23,13 +23,9 @@ const routes = [
       },
       {
         path: "/my-courses",
-        component: Dashboard,
+        component: MyCourses,
       },
     ],
-  },
-  {
-    path: "/my-courses",
-    component: MyCourses,
   },
 ];
 
