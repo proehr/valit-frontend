@@ -8,7 +8,6 @@
       <div>
         <q-btn
           class="bg-primary text-white"
-          align="right"
           label="New Course"
           type="submit"
           no-caps
@@ -17,7 +16,7 @@
       </div>
     </div>
 
-    <div class="filtre">
+    <div class="filter row items-stretch justify-between">
       <q-input
         outlined
         style="width: 40%"
@@ -25,9 +24,9 @@
         dense
         debounce="300"
         v-model="filter"
-        placeholder="Search"
+        placeholder="Search Course"
       >
-        <template v-slot:append>
+        <template v-slot:prepend>
           <q-icon name="search" />
         </template>
       </q-input>
@@ -39,6 +38,7 @@
         label="Degree"
         style="width: 25%"
       />
+
       <q-select
         outlined
         v-model="model1"
@@ -49,11 +49,12 @@
     </div>
     <div class="q-pa-md">
       <q-table
+        row-key="name"
         :grid="$q.screen.xs"
         :rows="rows"
         :columns="columns"
-        row-key="name"
         :filter="filter"
+        :hide-pagination="true"
       >
         <template v-slot:body-cell-actions="props">
           <q-td :props="props">
@@ -81,18 +82,13 @@
   justify-content: space-between;
   align-items: center;
 }
-.filtre {
-  display: flex;
-  width: 100%;
-  justify-content: space-between;
-  margin-bottom: 3%;
-}
 </style>
 
-<script>
-import { ref, computed, nextTick } from "vue";
+<script lang="ts">
+import type { QTableProps } from "quasar";
+import { ref } from "vue";
 
-const columns = [
+const columns: QTableProps["columns"] = [
   {
     name: "name",
     required: true,
@@ -111,7 +107,7 @@ const columns = [
     sortable: true,
   },
   { name: "program", label: "Program", align: "left", field: "program" },
-  { name: "actions", label: "" },
+  { name: "actions", label: "", field: "actions" },
 ];
 
 const rows = [
@@ -141,6 +137,10 @@ const rows = [
   },
 ];
 
+const onEdit = (row: any) => {
+  console.log(row);
+};
+
 export default {
   name: "MyCourses",
   components: {},
@@ -153,6 +153,7 @@ export default {
       filter: ref(""),
       columns,
       rows,
+      onEdit,
       model: ref(null),
       model1: ref(null),
       degree: ["Master", "bachelor"],
