@@ -1,53 +1,67 @@
 <template>
   <div class="login-screen flex row items-center justify-center">
-    <div class="col-6">
+    <div
+      v-if="$q.screen.gt.xs"
+      class="col-md-6 col-xs-4 full-height flex items-center justify-center"
+    >
+      <img
+        class="login-image full-width full-height q-pa-sm"
+        src="../assets/images/login-image.png"
+      />
+    </div>
+    <div class="col">
       <div class="login-form-wrapper">
-        <img src="../assets/logo_black.svg" alt="logo_black.svg" />
-        <h2>Sign in to your Account</h2>
-        <form class="login-form">
-          <q-input
-            outlined
-            label="Email"
-            type="text"
-            id="username"
-            class="q-mb-md"
-            v-model="email"
-            :autofocus="true"
-          />
-          <q-input
-            outlined
-            label="Password"
-            type="password"
-            id="password"
-            class="q-mb-md"
-            v-model="password"
-          />
-          <div class="q-my-lg">
-            <q-checkbox dense label="Remeber me" v-model="remeberMe" />
+        <q-icon
+          name="img:src/assets/logo/brand_b.png"
+          alt="logo_black.svg"
+          size="xl"
+        />
+        <h1 class="q-mt-lg text-bold">Sign in to your Account</h1>
+        <form class="login-form q-pt-md column q-gutter-y-lg">
+          <div>
+            <q-input
+              outlined
+              dense
+              label="Email"
+              type="text"
+              id="username"
+              class="q-mb-lg"
+              v-model="email"
+              :autofocus="true"
+            />
+            <q-input
+              outlined
+              dense
+              label="Password"
+              type="password"
+              id="password"
+              v-model="password"
+            />
+          </div>
+          <div class="q-py-sm">
+            <q-checkbox
+              dense
+              color="secondary"
+              label="Remember me"
+              v-model="remeberMe"
+            />
           </div>
           <q-btn
             no-caps
-            width="100%"
+            color="primary"
             label="Login"
             @submit.prevent="login"
-            class="bg-blue text-white full-width"
             @click="login"
           />
           <!--collusion?! no e.preventDefault  in fuction-->
         </form>
-        <p class="q-my-lg q-mx-auto">
-          Don't have an account?
+        <div class="q-mt-lg q-mx-auto flex justify-center">
+          Don't have an account?&nbsp;
           <span class="text-weight-bold cursor-pointer" @click="signUp">
             Sign up here
           </span>
-        </p>
+        </div>
       </div>
-    </div>
-    <div
-      v-if="$q.screen.gt.sm"
-      class="right-half col-6 bg-primary full-height flex items-center justify-center"
-    >
-      <img class="logo" src="../assets/logo-full.svg" alt="logo-full.svg" />
     </div>
   </div>
 </template>
@@ -66,7 +80,6 @@ export default {
 
   methods: {
     login: function () {
-      // event.preventDefault();
       console.log("login:", this.email, this.password, this.remeberMe);
     },
     signUp: function () {
@@ -77,18 +90,19 @@ export default {
 </script>
 
 <style scoped lang="scss">
+h1 {
+  font-size: 2.3rem;
+}
+
 .login-screen {
   height: 100vh;
-  .login-form-wrapper {
-    width: 60%;
-    margin-inline: auto;
-    .right-half {
-      background-color: #8a8a8a;
-      .logo {
-        min-width: 80%;
-        object-fit: contain;
-      }
-    }
+  .login-image {
+    border-radius: 40px;
   }
+}
+
+.login-form-wrapper {
+  width: 60%;
+  margin-inline: auto;
 }
 </style>
