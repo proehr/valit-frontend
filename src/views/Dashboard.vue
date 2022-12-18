@@ -9,11 +9,13 @@
     </template>
   </HeaderLayout>
   <DrawerRight />
+  <LastCourses />
 </template>
 
 <script lang="ts">
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
 import DrawerRight from "../components/DrawerRight.vue";
+import LastCourses from "../components/LastCourses.vue";
 
-export default { components: { HeaderLayout, DrawerRight } };
+export default { components: { HeaderLayout, DrawerRight, LastCourses } };
 </script>
