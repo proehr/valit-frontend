@@ -55,12 +55,15 @@ const rows: QTableProps["rows"] = [
     >
       <template v-slot:body-cell-rating="props">
         <q-td :props="props">
-          <q-icon name="change_history" style="vertical-align: middle">
+          <q-icon
+            size="lg"
+            style="vertical-align: middle"
+            :name="
+              props.row.rating > 0 ? 'r_arrow_drop_up' : 'r_arrow_drop_down'
+            "
+            :color="props.row.rating > 0 ? 'green' : 'red'"
+          >
           </q-icon>
-          <!-- <q-img
-            style="width: 16px; vertical-align: middle"
-            :src="props.row.rating > 0 ? rating_positive : rating_negative"
-          ></q-img> -->
           {{
             props.row.rating > 0
               ? `+${props.row.rating}%`
