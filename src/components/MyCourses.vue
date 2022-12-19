@@ -1,30 +1,21 @@
 <template>
-  <div class="q-pa-md">
-    <div class="Courses-head">
-      <div>
-        <h4>My Courses</h4>
-      </div>
+  <div class="my-courses">
+    <HeaderLayout
+      class="q-mb-xl"
+      title="My Courses"
+      primaryButtonTitle="New Course"
+    />
 
-      <div>
-        <q-btn
-          class="bg-primary text-white"
-          label="New Course"
-          type="submit"
-          no-caps
-          width="20%"
-        />
-      </div>
-    </div>
-
-    <div class="filter row items-stretch justify-between">
+    <div
+      class="filter full-width row no-wrap justify-between items-center content-start"
+    >
       <q-input
         outlined
-        style="width: 40%"
-        borderless
         dense
         debounce="300"
-        v-model="filter"
+        class="col-6 q-gutter-x-lg"
         placeholder="Search Course"
+        v-model="filter"
       >
         <template v-slot:prepend>
           <q-icon name="search" />
@@ -33,21 +24,23 @@
 
       <q-select
         outlined
+        dense
+        class="col-3"
+        label="Degree"
         v-model="model"
         :options="degree"
-        label="Degree"
-        style="width: 25%"
       />
 
       <q-select
         outlined
+        dense
+        class="col-3"
+        label="WiSe2022/23"
         v-model="model1"
         :options="semester"
-        label="WiSe2022/23"
-        style="width: 25%"
       />
     </div>
-    <div class="q-pa-md">
+    <div class="q-mt-lg">
       <q-table
         row-key="name"
         :grid="$q.screen.xs"
@@ -77,16 +70,15 @@
   </div>
 </template>
 <style scoped>
-.Courses-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
+.my-courses:deep(.q-field__inner) {
+  background-color: #fff;
 }
 </style>
 
 <script lang="ts">
 import type { QTableProps } from "quasar";
 import { ref } from "vue";
+import HeaderLayout from "../components/layout/HeaderLayout.vue";
 
 const columns: QTableProps["columns"] = [
   {
@@ -114,25 +106,25 @@ const rows = [
   {
     id: 1,
     name: "Media Programming",
-    time: "Fr,11:00-11:30",
+    time: "Fr, 11:00-11:30",
     program: "MedienInformatik",
   },
   {
     id: 2,
     name: "Didactics of Media",
-    time: "Tu,11:00-11:30",
+    time: "Tu, 11:00-11:30",
     program: "MedienInformatik",
   },
   {
     id: 3,
     name: "Mathematics 1",
-    time: "Fr,12:00-11:30",
+    time: "Fr, 12:00-11:30",
     program: "MedienInformatik",
   },
   {
     id: 4,
     name: "Web Application",
-    time: "Fr,11:00-11:30",
+    time: "Fr, 11:00-11:30",
     program: "MedienInformatik",
   },
 ];
@@ -143,7 +135,7 @@ const onEdit = (row: any) => {
 
 export default {
   name: "MyCourses",
-  components: {},
+  components: { HeaderLayout },
   data() {
     const tableRef = ref(null);
     const navigationActive = ref(false);
