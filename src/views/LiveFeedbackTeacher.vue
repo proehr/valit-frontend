@@ -14,11 +14,13 @@
       </div>
     </template>
   </HeaderLayout>
+  <DrawerRight />
 </template>
 
 <script lang="ts">
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
 import DashboardTabs from "../components/DashboardTabs.vue";
+import DrawerRight from "../components/DrawerRight.vue";
 
-export default { components: { HeaderLayout, DashboardTabs } };
+export default { components: { HeaderLayout, DashboardTabs, DrawerRight } };
 </script>
