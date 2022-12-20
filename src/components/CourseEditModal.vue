@@ -155,7 +155,7 @@
 </template>
 
 <script lang="ts">
-import SecondaryButton from "../components/SecondaryButton.vue";
+import SecondaryButton from "./SecondaryButton.vue";
 
 export default {
   components: { SecondaryButton },

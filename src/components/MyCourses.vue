@@ -1,79 +1,83 @@
 <template>
-  <div class="my-courses">
-    <HeaderLayout title="My Courses" primaryButtonTitle="New Course" />
-    <div class="filter row q-col-gutter-md">
-      <q-input
-        outlined
-        dense
-        bg-color="white"
-        debounce="300"
-        class="col-sm-6 col-xs-12"
-        placeholder="Search Course"
-        v-model="filter"
-      >
-        <template v-slot:prepend>
-          <q-icon name="search" />
-        </template>
-      </q-input>
-      <q-select
-        outlined
-        dense
-        bg-color="white"
-        class="col-sm col-xs-12"
-        label="Degree"
-        v-model="degreeSelect"
-        :options="degree"
-      />
-      <q-select
-        outlined
-        dense
-        bg-color="white"
-        class="col-sm col-xs-12"
-        label="Semester"
-        v-model="semesterSelect"
-        :options="semester"
-      />
-    </div>
-    <div class="q-mt-xl">
-      <q-table
-        row-key="name"
-        :grid="$q.screen.xs"
-        :rows="rows"
-        :columns="columns"
-        :filter="filter"
-      >
-        <template v-slot:body-cell-actions="props">
-          <q-td :props="props">
-            <q-btn
-              dense
-              round
-              flat
-              icon="more_vert"
-              class="q-my-xs"
-              @click="onEdit(props.row)"
-            >
-              <q-menu transition-show="jump-down" transition-hide="jump-up">
-                <q-list separator style="min-width: 140px">
-                  <q-item clickable>
-                    <q-item-section>Edit Course</q-item-section>
-                  </q-item>
-                  <q-item clickable>
-                    <q-item-section>Delete Course</q-item-section>
-                  </q-item>
-                </q-list>
-              </q-menu>
-            </q-btn>
-          </q-td>
-        </template>
-      </q-table>
-    </div>
+  <HeaderLayout
+    title="My Courses"
+    primaryButtonTitle="New Course"
+    @primaryActionClick="showEditCreateCourse = true"
+  />
+  <div class="filter row q-col-gutter-md">
+    <q-input
+      outlined
+      dense
+      bg-color="white"
+      debounce="300"
+      class="col-sm-6 col-xs-12"
+      placeholder="Search Course"
+      v-model="filter"
+    >
+      <template v-slot:prepend>
+        <q-icon name="search" />
+      </template>
+    </q-input>
+    <q-select
+      outlined
+      dense
+      bg-color="white"
+      class="col-sm col-xs-12"
+      label="Degree"
+      v-model="degreeSelect"
+      :options="degree"
+    />
+    <q-select
+      outlined
+      dense
+      bg-color="white"
+      class="col-sm col-xs-12"
+      label="Semester"
+      v-model="semesterSelect"
+      :options="semester"
+    />
   </div>
+  <div class="q-mt-xl">
+    <q-table
+      row-key="name"
+      :grid="$q.screen.xs"
+      :rows="rows"
+      :columns="columns"
+      :filter="filter"
+    >
+      <template v-slot:body-cell-actions="props">
+        <q-td :props="props">
+          <q-btn
+            dense
+            round
+            flat
+            icon="more_vert"
+            class="q-my-xs"
+            @click="onEdit(props.row)"
+          >
+            <q-menu transition-show="jump-down" transition-hide="jump-up">
+              <q-list separator style="min-width: 140px">
+                <q-item clickable @click="showEditCreateCourse = true">
+                  <q-item-section>Edit Course</q-item-section>
+                </q-item>
+                <q-item clickable>
+                  <q-item-section>Delete Course</q-item-section>
+                </q-item>
+              </q-list>
+            </q-menu>
+          </q-btn>
+        </q-td>
+      </template>
+    </q-table>
+  </div>
+  <EditCreateCourse v-model="showEditCreateCourse" />
 </template>
 
 <script lang="ts">
 import type { QTableProps } from "quasar";
 import { ref } from "vue";
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
+import EditCreateCourse from "../components/CourseEditModal.vue";
 
 const columns: QTableProps["columns"] = [
   {
@@ -126,7 +130,7 @@ const rows = [
 
 export default {
   name: "MyCourses",
-  components: { HeaderLayout },
+  components: { HeaderLayout, EditCreateCourse },
   data() {
     const tableRef = ref(null);
     const navigationActive = ref(false);
@@ -138,8 +142,9 @@ export default {
       rows,
       degreeSelect: ref(null),
       semesterSelect: ref(null),
-      degree: ["Master", "bachelor"],
+      degree: ["Master", "Bachelor"],
       semester: ["WiSe 2022/23", "SoSe 2022", "WiSe 2021/22", "SoSe 2021"],
+      showEditCreateCourse: false,
     };
   },
   methods: {
