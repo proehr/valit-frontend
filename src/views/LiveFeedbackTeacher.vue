@@ -1,6 +1,10 @@
 <template>
   <DashboardTabs :isLive="true" />
-  <HeaderLayout title="Media Programming" primaryButtonTitle="Show QR Code">
+  <HeaderLayout
+    class="q-my-xl"
+    title="Media Programming"
+    primaryButtonTitle="Show QR Code"
+  >
     <template v-slot:subTitle>
       <div class="row q-gutter-md">
         <div class="text-body1">
@@ -15,12 +19,21 @@
     </template>
   </HeaderLayout>
   <DrawerRight />
+  <DashboardStudentFeedback />
 </template>
 
 <script lang="ts">
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
 import DashboardTabs from "../components/DashboardTabs.vue";
 import DrawerRight from "../components/DrawerRight.vue";
+import DashboardStudentFeedback from "@/components/DashboardStudentFeedback.vue";
 
-export default { components: { HeaderLayout, DashboardTabs, DrawerRight } };
+export default {
+  components: {
+    HeaderLayout,
+    DashboardTabs,
+    DrawerRight,
+    DashboardStudentFeedback,
+  },
+};
 </script>
