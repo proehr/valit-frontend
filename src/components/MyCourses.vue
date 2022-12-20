@@ -1,19 +1,13 @@
 <template>
   <div class="my-courses">
-    <HeaderLayout
-      class="q-mb-xl"
-      title="My Courses"
-      primaryButtonTitle="New Course"
-    />
-
-    <div
-      class="filter full-width row no-wrap justify-between items-center content-start"
-    >
+    <HeaderLayout title="My Courses" primaryButtonTitle="New Course" />
+    <div class="filter row q-col-gutter-md">
       <q-input
         outlined
         dense
+        bg-color="white"
         debounce="300"
-        class="col-6 q-gutter-x-lg"
+        class="col-sm-6 col-xs-12"
         placeholder="Search Course"
         v-model="filter"
       >
@@ -21,47 +15,53 @@
           <q-icon name="search" />
         </template>
       </q-input>
-
       <q-select
         outlined
         dense
-        class="col-3"
+        bg-color="white"
+        class="col-sm col-xs-12"
         label="Degree"
-        v-model="model"
+        v-model="degreeSelect"
         :options="degree"
       />
-
       <q-select
         outlined
         dense
-        class="col-3"
-        label="WiSe2022/23"
-        v-model="model1"
+        bg-color="white"
+        class="col-sm col-xs-12"
+        label="Semester"
+        v-model="semesterSelect"
         :options="semester"
       />
     </div>
-    <div class="q-mt-lg">
+    <div class="q-mt-xl">
       <q-table
         row-key="name"
         :grid="$q.screen.xs"
         :rows="rows"
         :columns="columns"
         :filter="filter"
-        :hide-pagination="true"
       >
         <template v-slot:body-cell-actions="props">
           <q-td :props="props">
-            <q-btn flat icon="more_vert" @click="onEdit(props.row)">
+            <q-btn
+              dense
+              round
+              flat
+              icon="more_vert"
+              class="q-my-xs"
+              @click="onEdit(props.row)"
+            >
               <q-menu transition-show="jump-down" transition-hide="jump-up">
-                <q-list style="min-width: 100px">
+                <q-list separator style="min-width: 140px">
                   <q-item clickable>
-                    <q-item-section>Edit</q-item-section>
+                    <q-item-section>Edit Course</q-item-section>
                   </q-item>
                   <q-item clickable>
-                    <q-item-section>Delete</q-item-section>
+                    <q-item-section>Delete Course</q-item-section>
                   </q-item>
-                </q-list></q-menu
-              >
+                </q-list>
+              </q-menu>
             </q-btn>
           </q-td>
         </template>
@@ -69,11 +69,6 @@
     </div>
   </div>
 </template>
-<style scoped>
-.my-courses:deep(.q-field__inner) {
-  background-color: #fff;
-}
-</style>
 
 <script lang="ts">
 import type { QTableProps } from "quasar";
@@ -129,10 +124,6 @@ const rows = [
   },
 ];
 
-const onEdit = (row: any) => {
-  console.log(row);
-};
-
 export default {
   name: "MyCourses",
   components: { HeaderLayout },
@@ -145,12 +136,16 @@ export default {
       filter: ref(""),
       columns,
       rows,
-      onEdit,
-      model: ref(null),
-      model1: ref(null),
+      degreeSelect: ref(null),
+      semesterSelect: ref(null),
       degree: ["Master", "bachelor"],
-      semester: ["WiSE2022/23", "SOSE2022", "WiSE2021/22", "SOSE2021"],
+      semester: ["WiSe 2022/23", "SoSe 2022", "WiSe 2021/22", "SoSe 2021"],
     };
+  },
+  methods: {
+    onEdit(row: any) {
+      console.log(row);
+    },
   },
 };
 </script>
