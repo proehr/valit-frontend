@@ -16,7 +16,7 @@
             class="q-mx-md"
             src="../assets/logo/logo-full.svg"
           />
-          <q-icon v-else name="img:src/assets/logo/brand_w.png" size="lg" />
+          <q-icon v-else name="img:/src/assets/logo/brand_w.png" size="lg" />
         </q-item>
 
         <!-- map all nav buttons -->
