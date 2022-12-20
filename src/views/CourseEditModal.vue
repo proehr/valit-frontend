@@ -1,13 +1,168 @@
+<template>
+  <q-dialog :value="value" @hide="$emit('input', false)">
+    <q-card>
+      <q-form
+        greedy
+        ref="courseForm"
+        autocorrect="off"
+        autocapitalize="off"
+        autocomplete="off"
+        spellcheck="false"
+      >
+        <q-card-section class="courseName q-px-lg">
+          <q-input v-model="name" />
+        </q-card-section>
+        <!-- Time -->
+        <q-card-section class="full-width q-px-lg">
+          <div class="text-subtitle1 q-mb-md">Time</div>
+          <div class="row q-col-gutter-x-md">
+            <div
+              class="col-md-4 col-xs-12"
+              :class="{ 'q-mb-lg': $q.screen.lt.md }"
+            >
+              <q-select
+                dense
+                outlined
+                label="Day"
+                v-model="day"
+                :options="dayDropdown"
+              />
+            </div>
+            <div class="flex row col-md-4 col-xs-12">
+              <div class="col">
+                <q-input
+                  dense
+                  outlined
+                  label="From"
+                  mask="time"
+                  v-model="timeFrom"
+                  :rules="['time']"
+                />
+              </div>
+              <div class="q-mt-sm text-bold q-px-sm">to</div>
+              <div class="col">
+                <q-input
+                  dense
+                  outlined
+                  label="To"
+                  mask="time"
+                  v-model="timeTo"
+                  :rules="['time']"
+                />
+              </div>
+            </div>
+            <div class="col-md col-xs-12">
+              <q-select
+                dense
+                outlined
+                label="Cycle"
+                v-model="cycle"
+                :options="cycleDropdown"
+              />
+            </div>
+          </div>
+        </q-card-section>
+        <!-- Details -->
+        <q-card-section class="q-px-lg q-mb-lg">
+          <div class="text-subtitle1 q-mb-md">Details</div>
+          <div class="row justify-between q-col-gutter-md">
+            <div class="col-md-5 col-xs-12">
+              <q-input outlined v-model="program" label="Program" dense />
+            </div>
+            <div class="col-md-3 col-sm-5 col-xs-12">
+              <q-select
+                dense
+                outlined
+                label="Degree"
+                v-model="degree"
+                :options="degreeDropdown"
+              />
+            </div>
+            <div class="col-md-4 col-sm-7 col-xs-12">
+              <q-select
+                dense
+                outlined
+                label="Semester"
+                v-model="semester"
+                :options="semesterDropdown"
+              />
+            </div>
+            <div class="col-md-4 col-sm-5 col-xs-12">
+              <q-input
+                dense
+                outlined
+                label="Participants"
+                v-model="participants"
+              />
+            </div>
+          </div>
+        </q-card-section>
+        <!-- Semester Evaluation -->
+        <q-card-section class="q-px-lg">
+          <div class="flex items-center q-mb-md">
+            <div class="text-subtitle1">Semester Evaluation</div>
+            <q-icon name="info" color="grey-6" class="q-pa-xs cursor-pointer">
+              <q-tooltip anchor="top middle" self="center middle">
+                <!-- TODO: change text -->
+                Lorem Ipsum Blabla
+              </q-tooltip>
+            </q-icon>
+          </div>
+          <div class="row justify-start q-col-gutter-x-md">
+            <div class="col-md-4 col-sm-5 col-xs-12">
+              <q-input
+                dense
+                outlined
+                mask="date"
+                v-model="date"
+                :rules="['date']"
+              >
+                <template v-slot:append>
+                  <q-icon name="event" class="cursor-pointer">
+                    <q-popup-proxy
+                      cover
+                      transition-show="scale"
+                      transition-hide="scale"
+                    >
+                      <q-date v-model="date">
+                        <div class="row items-center justify-end">
+                          <q-btn
+                            flat
+                            no-caps
+                            v-close-popup
+                            label="Close"
+                            color="grey-9"
+                          />
+                        </div>
+                      </q-date>
+                    </q-popup-proxy>
+                  </q-icon>
+                </template>
+              </q-input>
+            </div>
+          </div>
+        </q-card-section>
+      </q-form>
+      <q-card-actions
+        align="right"
+        class="bg-grey-2 text-white q-pa-md q-mt-xl"
+      >
+        <SecondaryButton v-close-popup label="Cancel" class="q-mr-xs" />
+        <q-btn no-caps label="Save" color="primary" />
+      </q-card-actions>
+    </q-card>
+  </q-dialog>
+</template>
+
 <script lang="ts">
-import { ref, computed } from "vue";
-import SideNav from "../components/SideNav.vue";
+import SecondaryButton from "../components/SecondaryButton.vue";
 
 export default {
-  setup() {
+  components: { SecondaryButton },
+  data() {
     return {
-      layout: ref(false),
-      model: ref(null),
-      day: ref("Monday"),
+      name: "Media Programming",
+      day: "Monday",
       dayDropdown: [
         "Monday",
         "Tuesday",
@@ -17,218 +172,53 @@ export default {
         "Saturday",
         "Sunday",
       ],
-      timeFrom: ref("12:45"),
-      timeTo: ref("14:30"),
-      cycle: ref("Weekly"),
+      timeFrom: "12:45",
+      timeTo: "14:30",
+      cycle: "Weekly",
       cycleDropdown: ["Weekly", "Bi-weekly", "Monthly"],
-      course: ref("Medieninformatik"),
-      degree: ref("Master"),
+      program: "Medieninformatik",
+      degree: "Master",
       degreeDropdown: ["Bachelor", "Master"],
-      semester: ref("WiSe 2022/23"),
+      semester: "WiSe 2022/23",
       semesterDropdown: ["WiSe 2022/23", "SoSe 2023"],
-      participants: ref("20"),
-      date: ref("2022/01/01"),
+      participants: "20",
+      date: "2022/01/01",
     };
+  },
+  props: {
+    value: {
+      type: Boolean,
+    },
+    courseId: {
+      type: Boolean,
+    },
+  },
+  computed: {
+    isCreateMode() {
+      return this.courseId === undefined;
+    },
   },
 };
 </script>
 
-<template>
-  <div class="q-pa-md q-gutter-sm">
-    <q-btn label="Edit Course" color="primary" @click="layout = true" no-caps />
+<style scoped lang="scss">
+.q-card {
+  max-width: 90%;
 
-    <q-dialog v-model="layout">
-      <q-layout
-        view="lhr lpr lFr"
-        container
-        class="bg-white"
-        style="width: 1250px; max-width: 55vw"
-      >
-        <q-header class="bg-transparent">
-          <q-toolbar
-            ><q-space />
-            <q-btn flat v-close-popup round dense icon="close" color="black" />
-          </q-toolbar>
-        </q-header>
+  @media (min-width: $breakpoint-xs) {
+    max-width: 75%;
+  }
+  @media (min-width: $breakpoint-sm) {
+    max-width: 60%;
+  }
+  .courseName {
+    :deep .q-field__native {
+      font-size: 1.5rem;
+    }
+  }
+}
 
-        <q-page-container style="padding-top: 0px">
-          <q-page padding>
-            <h5 class="text-h5" style="margin-top: 0px; margin-bottom: 10px">
-              Media Programming
-            </h5>
-
-            <q-separator inset style="margin-top: 0px; margin-bottom: 10px" />
-
-            <!-- Time -->
-            <div class="q-pa-sm"><p class="bold">Time</p></div>
-            <div class="q-pa-sm">
-              <div class="row justify-between">
-                <div class="col-4">
-                  <q-select
-                    outlined
-                    v-model="day"
-                    label="Day"
-                    :options="dayDropdown"
-                    dense
-                  >
-                  </q-select>
-                </div>
-
-                <div class="col-2">
-                  <q-input
-                    outlined
-                    v-model="timeFrom"
-                    label="From"
-                    mask="time"
-                    :rules="['time']"
-                    dense
-                  ></q-input>
-                </div>
-
-                <div class="column justify-center">
-                  <div class=".col-md-auto">
-                    <p class="bold">to</p>
-                  </div>
-                </div>
-
-                <div class="col-2">
-                  <q-input
-                    outlined
-                    v-model="timeTo"
-                    label="To"
-                    mask="time"
-                    :rules="['time']"
-                    dense
-                  >
-                  </q-input>
-                </div>
-
-                <div class="col-3">
-                  <q-select
-                    outlined
-                    v-model="cycle"
-                    label="Cycle"
-                    :options="cycleDropdown"
-                    dense
-                  >
-                  </q-select>
-                </div>
-              </div>
-            </div>
-
-            <!-- Details -->
-            <div class="q-pa-sm"><p class="bold">Details</p></div>
-            <div class="q-pa-sm">
-              <div class="row justify-between">
-                <div class="col-6">
-                  <q-input outlined v-model="course" label="Course" dense />
-                </div>
-
-                <div class="col-2">
-                  <q-select
-                    outlined
-                    v-model="degree"
-                    label="Degree"
-                    :options="degreeDropdown"
-                    dense
-                  >
-                  </q-select>
-                </div>
-
-                <div class="col-3">
-                  <q-select
-                    outlined
-                    v-model="semester"
-                    label="Semester"
-                    :options="semesterDropdown"
-                    dense
-                  >
-                  </q-select>
-                </div>
-              </div>
-              <br />
-              <div class="row">
-                <div class="col-2">
-                  <q-input
-                    outlined
-                    v-model="participants"
-                    label="Participants"
-                    dense
-                  />
-                </div>
-              </div>
-            </div>
-            <div style="margin-bottom: 20px"></div>
-
-            <!-- Semester Evaluation -->
-            <div class="q-pa-sm row justify-left">
-              <p class="bold">Semester Evaluation</p>
-              <q-icon name="info" color="grey-8" />
-              <q-tooltip anchor="top right" self="top right">
-                Lorem Ipsum Blabla
-              </q-tooltip>
-            </div>
-
-            <div class="q-pa-sm">
-              <div class="row justify-start">
-                <div class="col-4">
-                  <q-input
-                    outlined
-                    v-model="date"
-                    mask="date"
-                    :rules="['date']"
-                    dense
-                  >
-                    <template v-slot:append>
-                      <q-icon name="event" class="cursor-pointer">
-                        <q-popup-proxy
-                          cover
-                          transition-show="scale"
-                          transition-hide="scale"
-                        >
-                          <q-date v-model="date">
-                            <div class="row items-center justify-end">
-                              <q-btn
-                                v-close-popup
-                                label="Close"
-                                color="primary"
-                                flat
-                              />
-                            </div>
-                          </q-date>
-                        </q-popup-proxy>
-                      </q-icon>
-                    </template>
-                  </q-input>
-                </div>
-              </div>
-            </div>
-          </q-page>
-        </q-page-container>
-        <q-footer class="bg-grey-2 text-white">
-          <q-toolbar
-            ><q-space />
-            <div class="q-pa-sm">
-              <div class="row justify-end">
-                <div class="col-2">
-                  <q-btn label="Close" color="secondary" v-close-popup />
-                </div>
-                <q-space />
-                <div class="col-2">
-                  <q-btn label="Save" color="primary" />
-                </div>
-              </div>
-            </div>
-          </q-toolbar>
-        </q-footer>
-      </q-layout>
-    </q-dialog>
-  </div>
-</template>
-
-<style scoped>
-.bold {
-  font-weight: bold;
-  margin-bottom: 5px;
+.secondary-button {
+  border: none;
 }
 </style>
