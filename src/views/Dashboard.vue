@@ -1,4 +1,5 @@
 <template>
+  <DashboardTabs :isLive="true" />
   <HeaderLayout title="Welcome">
     <template v-slot:subTitle>
       <div class="text-body1">
@@ -16,6 +17,9 @@
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
 import DrawerRight from "../components/DrawerRight.vue";
 import LastCourses from "../components/LastCourses.vue";
+import DashboardTabs from "../components/DashboardTabs.vue";
 
-export default { components: { HeaderLayout, DrawerRight, LastCourses } };
+export default {
+  components: { HeaderLayout, DrawerRight, LastCourses, DashboardTabs },
+};
 </script>

@@ -2,6 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import BasisLayout from "@/components/layout/BasisLayout.vue";
 import Dashboard from "../views/Dashboard.vue";
 import Login from "../views/Login.vue";
+import LiveFeedbackTeacher from "../views/LiveFeedbackTeacher.vue";
 
 const routes = [
   {
@@ -19,6 +20,14 @@ const routes = [
       {
         path: "/dashboard",
         component: Dashboard,
+      },
+      {
+        path: "/dashboard/overview",
+        component: Dashboard,
+      },
+      {
+        path: "/dashboard/live-feedback",
+        component: LiveFeedbackTeacher,
       },
       {
         path: "/my-courses",
