@@ -19,7 +19,6 @@ export default {
   <div>
     <!--narrow-indicator => indikator ist nur so breit wie das Wort overview-->
     <q-tabs
-      dense
       active-color="primary"
       align="left"
       class="q-mb-xl"

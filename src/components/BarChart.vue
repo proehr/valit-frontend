@@ -20,7 +20,7 @@ export default {
 
 <template>
   <!-- Chart -->
-  <div class="bar-chart">
+  <div class="bar-chart q-mb-md">
     <div
       class="bar-chart-negative"
       :style="{ width: `${(negative / userAmount) * 100}%` }"
@@ -34,13 +34,23 @@ export default {
   <!-- Amount -->
   <div class="row justify-start q-gutter-x-md q-my-sm">
     <div>
-      <q-icon name="r_sentiment_dissatisfied" size="16px" color="red" />
+      <q-icon
+        name="r_sentiment_dissatisfied"
+        size="16px"
+        color="red"
+        class="q-mr-xs"
+      />
       <div class="inline-block" style="vertical-align: middle">
         {{ negative }}
       </div>
     </div>
     <div>
-      <q-icon name="r_sentiment_satisfied" size="16px" color="green" />
+      <q-icon
+        name="r_sentiment_satisfied"
+        size="16px"
+        color="secondary"
+        class="q-mr-xs"
+      />
       <div class="inline-block" style="vertical-align: middle">
         {{ positive }}
       </div>
