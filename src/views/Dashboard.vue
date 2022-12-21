@@ -13,7 +13,7 @@
 
 <script lang="ts">
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
-import DrawerRight from "../components/DrawerRight.vue";
+import DrawerRight from "../components/dashboard/DrawerRight.vue";
 
 export default { components: { HeaderLayout, DrawerRight } };
 </script>

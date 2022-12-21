@@ -14,19 +14,21 @@
       <SecondaryButton
         v-if="secondaryButtonTitle"
         :label="secondaryButtonTitle"
+        @click="$emit('secondaryActionClick')"
       />
       <q-btn
         v-if="primaryButtonTitle"
         no-caps
         color="primary"
         :label="primaryButtonTitle"
+        @click="$emit('primaryActionClick')"
       />
     </div>
   </div>
 </template>
 
 <script lang="ts">
-import SecondaryButton from "../SecondaryButton.vue";
+import SecondaryButton from "../utils/SecondaryButton.vue";
 
 export default {
   components: { SecondaryButton },
