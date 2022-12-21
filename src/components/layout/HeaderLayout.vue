@@ -1,29 +1,34 @@
 <template>
-  <div class="flex justify-between items-start no-wrap q-pt-sm q-gutter-x-xl">
+  <div
+    class="flex justify-between items-start no-wrap q-pt-sm q-mb-xl"
+    :class="{ 'q-gutter-x-xl': $q.screen.gt.md }"
+  >
     <div :class="{ 'q-mr-xl': secondaryButtonTitle || primaryButtonTitle }">
       <h1 class="q-mb-lg">{{ title }}</h1>
       <slot name="subTitle"></slot>
     </div>
     <div
       v-if="secondaryButtonTitle || primaryButtonTitle"
-      class="flex q-gutter-x-sm no-wrap q-mt-sm"
+      class="flex q-gutter-x-sm no-wrap"
     >
       <SecondaryButton
         v-if="secondaryButtonTitle"
         :label="secondaryButtonTitle"
+        @click="$emit('secondaryActionClick')"
       />
       <q-btn
         v-if="primaryButtonTitle"
         no-caps
         color="primary"
         :label="primaryButtonTitle"
+        @click="$emit('primaryActionClick')"
       />
     </div>
   </div>
 </template>
 
 <script lang="ts">
-import SecondaryButton from "../SecondaryButton.vue";
+import SecondaryButton from "../utils/SecondaryButton.vue";
 
 export default {
   components: { SecondaryButton },

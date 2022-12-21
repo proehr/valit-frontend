@@ -15,9 +15,9 @@
 
 <script lang="ts">
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
-import DrawerRight from "../components/DrawerRight.vue";
 import LastCourses from "../components/LastCourses.vue";
 import DashboardTabs from "../components/DashboardTabs.vue";
+import DrawerRight from "../components/dashboard/DrawerRight.vue";
 
 export default {
   components: { HeaderLayout, DrawerRight, LastCourses, DashboardTabs },

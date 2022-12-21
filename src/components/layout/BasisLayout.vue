@@ -10,7 +10,7 @@
 </template>
 
 <script lang="ts">
-import SideNav from "../SideNav.vue";
+import SideNav from "./SideNav.vue";
 
 export default { components: { SideNav } };
 </script>
