@@ -1,5 +1,4 @@
 <template>
-  <DashboardTabs :isLive="true" />
   <HeaderLayout
     class="q-my-xl"
     title="Media Programming"
@@ -23,10 +22,10 @@
 </template>
 
 <script lang="ts">
-import HeaderLayout from "../components/layout/HeaderLayout.vue";
-import DashboardTabs from "../components/DashboardTabs.vue";
-import DrawerRight from "../components/DrawerRight.vue";
-import DashboardStudentFeedback from "@/components/DashboardStudentFeedback.vue";
+import HeaderLayout from "../layout/HeaderLayout.vue";
+import DashboardTabs from "./Tabs.vue";
+import DrawerRight from "./DrawerRight.vue";
+import DashboardStudentFeedback from "./StudentFeedback.vue";
 
 export default {
   components: {

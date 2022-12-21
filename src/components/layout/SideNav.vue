@@ -14,7 +14,7 @@
             v-if="!miniState"
             style="width: 110px"
             class="q-mx-md"
-            src="src/assets/logo/logo-full.svg"
+            src="/src/assets/logo/logo-full.svg"
           />
           <q-icon v-else name="img:/src/assets/logo/brand_w.png" size="lg" />
         </q-item>

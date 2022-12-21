@@ -44,5 +44,8 @@ export default {
         <q-badge v-if="isLive" color="red" floating></q-badge>
       </q-route-tab>
     </q-tabs>
+    <!-- <transition name="fade" mode="out-in">
+      <router-view :key="$route.fullPath" />
+    </transition> -->
   </div>
 </template>
