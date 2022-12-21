@@ -29,7 +29,6 @@
 
 <script lang="ts">
 import SecondaryButton from "../utils/SecondaryButton.vue";
-
 export default {
   components: { SecondaryButton },
   props: {

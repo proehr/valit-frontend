@@ -58,7 +58,7 @@ export default {
 </script>
 
 <style scoped lang="scss">
-:deep .q-date__header {
+:deep(.q-date__header) {
   background-color: $white;
   padding-left: $space-base / 2;
   padding-right: 0;
@@ -70,11 +70,11 @@ export default {
 }
 
 // make calendar not clickable
-:deep .q-date__calendar-days-container {
+:deep(.q-date__calendar-days-container) {
   pointer-events: none;
 }
 
-:deep .q-date__today {
+:deep(.q-date__today) {
   color: $white !important;
 }
 

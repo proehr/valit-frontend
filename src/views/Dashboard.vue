@@ -1,19 +1,15 @@
 <template>
-  <HeaderLayout title="Welcome">
-    <template v-slot:subTitle>
-      <div class="text-body1">
-        Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy
-        eirmod tempor invidunt ut labore et dolor magna aliquyam erat, sed diam
-        voluptua
-      </div>
-    </template>
-  </HeaderLayout>
-  <DrawerRight />
+  <Tabs :isLive="true" />
+  <router-view />
 </template>
 
 <script lang="ts">
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
+import LastCourses from "../components/dashboard/LastCourses.vue";
+import Tabs from "../components/dashboard/Tabs.vue";
 import DrawerRight from "../components/dashboard/DrawerRight.vue";
 
-export default { components: { HeaderLayout, DrawerRight } };
+export default {
+  components: { HeaderLayout, DrawerRight, LastCourses, Tabs },
+};
 </script>
