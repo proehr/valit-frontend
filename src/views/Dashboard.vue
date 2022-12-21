@@ -1,5 +1,6 @@
 <template>
   <Tabs :isLive="true" />
+  <router-view />
 </template>
 
 <script lang="ts">

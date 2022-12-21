@@ -23,14 +23,12 @@
 
 <script lang="ts">
 import HeaderLayout from "../layout/HeaderLayout.vue";
-import DashboardTabs from "./Tabs.vue";
 import DrawerRight from "./DrawerRight.vue";
 import DashboardStudentFeedback from "./StudentFeedback.vue";
 
 export default {
   components: {
     HeaderLayout,
-    DashboardTabs,
     DrawerRight,
     DashboardStudentFeedback,
   },

@@ -81,7 +81,7 @@ export default {
         {
           title: "Dashboard",
           icon: "r_home",
-          link: "/dashboard",
+          link: "/dashboard/overview",
           separator: true,
         },
         {
