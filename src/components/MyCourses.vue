@@ -70,7 +70,11 @@
       </template>
     </q-table>
   </div>
-  <EditCreateCourse v-model="showEditCreateCourse" />
+  <EditCreateCourse
+    v-model="showEditCreateCourse"
+    :key="editCreateCourseKey"
+    @forceRerender="forceRerenderDialog"
+  />
 </template>
 
 <script lang="ts">
@@ -140,6 +144,7 @@ export default {
       filter: ref(""),
       columns,
       rows,
+      editCreateCourseKey: 0,
       degreeSelect: ref(null),
       semesterSelect: ref(null),
       degree: ["Master", "Bachelor"],
@@ -150,6 +155,9 @@ export default {
   methods: {
     onEdit(row: any) {
       console.log(row);
+    },
+    forceRerenderDialog() {
+      this.editCreateCourseKey += 1;
     },
   },
 };

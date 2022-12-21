@@ -1,5 +1,5 @@
 <template>
-  <q-dialog :value="value" @hide="$emit('input', false)">
+  <q-dialog :value="value" @hide="closeDialog">
     <q-card>
       <q-form
         greedy
@@ -196,6 +196,12 @@ export default {
   computed: {
     isCreateMode() {
       return this.courseId === undefined;
+    },
+  },
+  methods: {
+    closeDialog() {
+      this.$emit("forceRerender");
+      this.$emit("input", false);
     },
   },
 };
