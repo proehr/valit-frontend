@@ -80,8 +80,8 @@
 <script lang="ts">
 import type { QTableProps } from "quasar";
 import { ref } from "vue";
-import HeaderLayout from "../components/layout/HeaderLayout.vue";
-import EditCreateCourse from "../components/CourseEditModal.vue";
+import HeaderLayout from "../layout/HeaderLayout.vue";
+import EditCreateCourse from "../dialogs/CourseEditModal.vue";
 
 const columns: QTableProps["columns"] = [
   {

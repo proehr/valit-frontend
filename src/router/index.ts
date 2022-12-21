@@ -2,7 +2,7 @@ import { createRouter, createWebHistory } from "vue-router";
 import BasisLayout from "@/components/layout/BasisLayout.vue";
 import Dashboard from "../views/Dashboard.vue";
 import Login from "../views/Login.vue";
-import MyCourses from "../components/MyCourses.vue";
+import MyCourses from "../components/myCourses/MyCourses.vue";
 
 const routes = [
   {

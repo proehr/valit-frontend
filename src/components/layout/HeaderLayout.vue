@@ -28,7 +28,7 @@
 </template>
 
 <script lang="ts">
-import SecondaryButton from "../SecondaryButton.vue";
+import SecondaryButton from "../utils/SecondaryButton.vue";
 
 export default {
   components: { SecondaryButton },
