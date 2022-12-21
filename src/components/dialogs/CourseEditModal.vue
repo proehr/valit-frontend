@@ -218,7 +218,7 @@ export default {
     max-width: 60%;
   }
   .courseName {
-    :deep .q-field__native {
+    :deep(.q-field__native) {
       font-size: 1.5rem;
     }
   }
