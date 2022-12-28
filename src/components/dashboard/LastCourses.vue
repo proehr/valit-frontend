@@ -7,21 +7,21 @@ const columns: QTableProps["columns"] = [
     label: "Name",
     field: "name",
     align: "left",
-    headerStyle: "font-weight: bold",
+    headerStyle: "font-weight: 600",
   },
   {
     name: "time",
     label: "Time",
     field: "time",
     align: "left",
-    headerStyle: "font-weight: bold",
+    headerStyle: "font-weight: 600",
   },
   {
     name: "rating",
     label: "Rating",
     field: "rating",
     align: "left",
-    headerStyle: "font-weight: bold",
+    headerStyle: "font-weight: 600",
   },
 ];
 
@@ -57,7 +57,7 @@ const rows: QTableProps["rows"] = [
         <q-td :props="props">
           <q-icon
             size="lg"
-            style="vertical-align: middle"
+            class="rating-icon q-mr-xs"
             :name="
               props.row.rating > 0 ? 'r_arrow_drop_up' : 'r_arrow_drop_down'
             "

@@ -4,12 +4,12 @@
     :class="{ 'q-gutter-x-xl': $q.screen.gt.md }"
   >
     <div :class="{ 'q-mr-xl': secondaryButtonTitle || primaryButtonTitle }">
-      <h1 class="q-mb-lg">{{ title }}</h1>
+      <h1 class="q-mb-lg q-pb-sm">{{ title }}</h1>
       <slot name="subTitle"></slot>
     </div>
     <div
       v-if="secondaryButtonTitle || primaryButtonTitle"
-      class="flex q-gutter-x-sm no-wrap"
+      class="flex q-gutter-sm justify-end"
     >
       <SecondaryButton
         v-if="secondaryButtonTitle"
