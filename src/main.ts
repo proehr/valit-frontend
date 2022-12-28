@@ -7,6 +7,8 @@ import "@quasar/extras/material-icons-round/material-icons-round.css";
 import "@quasar/extras/material-icons-outlined/material-icons-outlined.css";
 import "quasar/src/css/index.sass"; // Import Quasar css
 import router from "./router";
+import VueApexCharts from "vue3-apexcharts";
+
 
 const app = createApp(App);
 
@@ -15,4 +17,5 @@ app.use(Quasar, {
   app,
 });
 app.use(router);
+app.use(VueApexCharts);
 app.mount("#app");
