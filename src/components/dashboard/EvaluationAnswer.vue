@@ -16,13 +16,13 @@
       </q-card-section>
 
       <q-card-section>
-        <q-input standout v-model="text" :dense="dense" readonly />
+        <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
       </q-card-section>
       <q-card-section>
-        <q-input standout v-model="text" :dense="dense" readonly />
+        <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
       </q-card-section>
       <q-card-section>
-        <q-input standout v-model="text" :dense="dense" readonly />
+        <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
       </q-card-section>
     </q-card>
   </div>
