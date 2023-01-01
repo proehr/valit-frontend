@@ -7,6 +7,7 @@
       <q-form @submit="onSubmit">
         <div class="row items-end">
           <div class="column col">
+            <div class="q-my-md text-subtitle1">Your Data</div>
             <div class="col row q-pb-md">
               <q-input
                 outlined
@@ -46,15 +47,15 @@
             </div>
           </div>
 
-          <div class="column col offset-md-1">
+          <div class="column col offset-md-1 q-ml-sm">
             <div class="col">
               <q-btn round>
-                <q-avatar size="167px">
+                <q-avatar size="140px">
                   <img :src="profilImage" />
                 </q-avatar>
               </q-btn>
             </div>
-            <div class="col-2">
+            <div class="col-2 file">
               <q-file
                 v-model="image"
                 label="Edit"
@@ -74,14 +75,15 @@
 <script lang="ts">
 // import SideNav from "../components/SideNav.vue";
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
+import { ref } from "vue";
 export default {
   components: { HeaderLayout },
   name: "myProfil",
   // components: { SideNav },
   data() {
     return {
-      profilImage: "https://cdn.quasar.dev/logo-v2/svg/logo.svg",
-      image: [],
+      profilImage: ref(""),
+      image: ref(null),
       fName: "Thomas",
       lName: "Jung",
       pass: "",
@@ -92,7 +94,7 @@ export default {
     onSubmit: function () {},
     updateFile: function () {
       console.log("xx");
-      // imageUrl.value = URL.createObjectURL(image.value);
+      if (this.image) this.profilImage = URL.createObjectURL(this.image);
     },
   },
 };
