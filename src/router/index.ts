@@ -6,6 +6,8 @@ import MyCourses from "../components/myCourses/MyCourses.vue";
 import LiveFeedback from "../components/dashboard/LiveFeedback.vue";
 import Overview from "../components/dashboard/Overview.vue";
 import CoursDetail from "@/components/myCourses/CoursDetail.vue";
+import EvaluationDetail from "@/components/Evaluation/EvaluationDetail.vue";
+import EvaluationSummary from "@/components/Evaluation/EvaluationSummary.vue";
 
 const routes = [
   {
@@ -47,6 +49,17 @@ const routes = [
         path: "courses",
         component: MyCourses,
       },
+       {
+        path: "/eva",
+        component: EvaluationDetail,
+          children: [
+          {
+            path: "summary",
+            component: EvaluationSummary,
+          },
+        ]
+      },
+
     ],
   },
 ];
