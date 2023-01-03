@@ -54,10 +54,20 @@
                 standout
                 dense
                 input-class="text-black"
+                :type="isPwd ? 'password' : 'text'"
                 bg-color="white"
                 v-model="pass"
                 label="Password"
-              />
+              >
+                <template v-slot:append>
+                  <q-icon
+                    color="grey-3"
+                    :name="isPwd ? 'visibility_off' : 'visibility'"
+                    class="cursor-pointer"
+                    @click="isPwd = !isPwd"
+                  />
+                </template>
+              </q-input>
             </div>
           </div>
 
@@ -117,6 +127,7 @@ export default {
       fName: "Thomas",
       lName: "Jung",
       pass: "",
+      isPwd: true,
       email: "thomas@email.com",
     };
   },
