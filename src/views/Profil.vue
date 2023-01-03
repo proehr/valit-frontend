@@ -124,7 +124,9 @@ export default {
     onSubmit: function (evt: { target: any }) {
       console.log(evt.target);
       let data = [];
-      for (let i = 0; i <= 5; i++) data.push(evt.target[i].value);
+      for (let i = 0; i <= 6; i++) {
+        if (evt.target[i].value) data.push(evt.target[i].value);
+      }
     },
     updateFile: function () {
       if (this.image) this.profilImage = URL.createObjectURL(this.image);
