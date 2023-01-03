@@ -8,20 +8,22 @@
         <div class="row items-end">
           <div class="column col">
             <div class="q-my-md text-subtitle1">Your Data</div>
-            <div class="col row q-pb-md">
+            <div class="col row q-pb-md justify-evenly">
               <q-input
-                outlined
+                standout
                 dense
+                input-class="text-black"
                 bg-color="white"
-                class="col"
+                class="col q-pr-md"
                 v-model="fName"
                 label="First name"
               />
               <q-input
-                outlined
+                standout
                 dense
+                input-class="text-black"
                 bg-color="white"
-                class="col offset-md-1"
+                class="col"
                 v-model="lName"
                 label="Last name"
               />
@@ -29,8 +31,9 @@
 
             <div class="col q-pb-md">
               <q-input
-                outlined
+                standout
                 dense
+                input-class="text-black"
                 bg-color="white"
                 v-model="email"
                 label="Email"
@@ -38,8 +41,9 @@
             </div>
             <div class="col">
               <q-input
-                outlined
+                standout
                 dense
+                input-class="text-black"
                 bg-color="white"
                 v-model="pass"
                 label="Password"
@@ -55,17 +59,30 @@
                 </q-avatar>
               </q-btn>
             </div>
-            <div class="col-2 file">
+            <div class="col-2 file q-pt-md row">
               <q-file
                 v-model="image"
                 label="Edit"
+                accept="image/*"
+                @rejected="onRejected"
                 bg-color="white"
-                outlined
+                standout
+                input-class="text-black"
                 style="width: 100px"
                 @update:model-value="updateFile()"
               />
+              <q-btn
+                :class="{ disabled: !image }"
+                no-caps
+                color="primary"
+                label="Delete"
+                @click="deleteImage"
+              />
             </div>
           </div>
+        </div>
+        <div class="q-pt-md">
+          <q-btn label="Save" type="submit" color="primary" />
         </div>
       </q-form>
     </q-page-container>
@@ -74,10 +91,11 @@
 
 <script lang="ts">
 // import SideNav from "../components/SideNav.vue";
+import SecondaryButton from "../components/utils/SecondaryButton.vue";
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
 import { ref } from "vue";
 export default {
-  components: { HeaderLayout },
+  components: { HeaderLayout, SecondaryButton },
   name: "myProfil",
   // components: { SideNav },
   data() {
@@ -91,10 +109,18 @@ export default {
     };
   },
   methods: {
-    onSubmit: function () {},
+    onSubmit: function (evt: { target: any }) {
+      console.log(evt.target);
+      let data = [];
+      for (let i = 0; i <= 5; i++) data.push(evt.target[i].value);
+    },
     updateFile: function () {
-      console.log("xx");
       if (this.image) this.profilImage = URL.createObjectURL(this.image);
+    },
+    onRejected: function () {},
+    deleteImage: function () {
+      this.profilImage = "";
+      this.image = null;
     },
   },
 };
