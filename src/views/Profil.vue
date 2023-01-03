@@ -6,8 +6,18 @@
     <q-page-container>
       <q-form @submit="onSubmit">
         <div class="row items-end">
-          <div class="column col">
+          <div class="column col-4">
             <div class="q-my-md text-subtitle1">Your Data</div>
+            <div class="col q-pb-md">
+              <q-input
+                standout
+                dense
+                input-class="text-black"
+                bg-color="white"
+                v-model="title"
+                label="Title"
+              />
+            </div>
             <div class="col row q-pb-md justify-evenly">
               <q-input
                 standout
@@ -51,15 +61,15 @@
             </div>
           </div>
 
-          <div class="column col offset-md-1 q-ml-sm">
-            <div class="col">
+          <div class="column col-3 offset-md-1 q-ml-sm">
+            <div class="col self-center">
               <q-btn round>
                 <q-avatar size="140px">
                   <img :src="profilImage" />
                 </q-avatar>
               </q-btn>
             </div>
-            <div class="col-2 file q-pt-md row">
+            <div class="col self-center file q-pt-md row">
               <q-file
                 v-model="image"
                 label="Edit"
@@ -67,6 +77,7 @@
                 @rejected="onRejected"
                 bg-color="white"
                 standout
+                class="q-pr-md"
                 input-class="text-black"
                 style="width: 100px"
                 @update:model-value="updateFile()"
@@ -82,7 +93,7 @@
           </div>
         </div>
         <div class="q-pt-md">
-          <q-btn label="Save" type="submit" color="primary" />
+          <q-btn label="Save" no-caps type="submit" color="primary" />
         </div>
       </q-form>
     </q-page-container>
@@ -102,6 +113,7 @@ export default {
     return {
       profilImage: ref(""),
       image: ref(null),
+      title: "Prof.",
       fName: "Thomas",
       lName: "Jung",
       pass: "",
