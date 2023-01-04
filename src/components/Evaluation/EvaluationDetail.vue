@@ -3,6 +3,7 @@
     class="q-my-xl"
     title="Evaluation kW 45"
     primaryButtonTitle="Edit Evaluation"
+    @primaryActionClick="showEvaluationEditModal = true"
   >
     <template v-slot:subTitle>
       <div class="row q-gutter-lg">
@@ -31,21 +32,25 @@
         to="/Eva/summary"
         name="EvaluationSummary"
         label="Summary"
-        :ripple="true"
+        :ripple="false"
       >
       </q-route-tab>
-
       <q-route-tab
         no-caps
         replace
-        to="/Eva"
-        name=""
-        label="Participant"
+        to="/Eva/"
+        name="EvaluationSummary"
+        label="Paticipant"
         :ripple="false"
       >
       </q-route-tab>
     </q-tabs>
   </div>
+  <EditCreateCourse
+    v-model="showEvaluationEditModal"
+    :key="EvaluationEditModalKey"
+    @forceRerender="forceRerenderDialog"
+  />
 </template>
 <style lang="sass" scoped></style>
 <script lang="ts">
@@ -59,7 +64,14 @@ export default {
   setup() {
     return {
       tab: ref("EvaluationSummary"),
+      showEvaluationEditModal: false,
+      EvaluationEditModalKey: 0,
     };
+  },
+  methods: {
+    forceRerenderDialog() {
+      this.EvaluationEditModalKey += 1;
+    },
   },
 };
 </script>
