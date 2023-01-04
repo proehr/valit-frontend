@@ -1,7 +1,7 @@
 <template>
   <div class="q-pa-md row items-start q-gutter-md">
-    <q-card flat bordered class="q-px-lg full-width">
-      <q-card-section>
+    <q-card flat bordered class="full-width">
+      <q-card-section class="q-pt-lg q-px-lg">
         <div class="text-h6">
           2.What did you like ?
           <SecondaryButton
@@ -15,13 +15,13 @@
         </div>
       </q-card-section>
 
-      <q-card-section>
+      <q-card-section class="q-px-lg">
         <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
       </q-card-section>
-      <q-card-section>
+      <q-card-section class="q-px-lg">
         <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
       </q-card-section>
-      <q-card-section>
+      <q-card-section class="q-px-lg">
         <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
       </q-card-section>
     </q-card>
