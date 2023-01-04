@@ -51,13 +51,17 @@ export default {
 
 <style scoped lang="scss">
 .q-card {
-  max-width: 90%;
-
   @media (min-width: $breakpoint-xs) {
-    max-width: 75%;
+    min-width: 60%;
   }
   @media (min-width: $breakpoint-sm) {
-    max-width: 60%;
+    min-width: 50%;
+  }
+  @media (min-width: $breakpoint-md) {
+    min-width: 40%;
+  }
+  @media (min-width: $breakpoint-lg) {
+    min-width: 30%;
   }
   .courseName {
     :deep(.q-field__native) {
