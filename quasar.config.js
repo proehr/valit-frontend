@@ -5,7 +5,7 @@ module.exports = configure(function (/* ctx */) {
   return {
     boot: ["i18n"],
 
-    css: ["app.sass"],
+    css: ["base.scss"],
 
     extras: [
       // 'ionicons-v4',
@@ -90,8 +90,8 @@ module.exports = configure(function (/* ctx */) {
 
     // https://v2.quasar.dev/quasar-cli-vite/quasar-config-js#sourcefiles
     // sourceFiles: {
-    //   rootComponent: 'src/App.vue',
-    //   router: 'src/router/index',
+    rootComponent: 'src/App.vue',
+    router: 'src/router/index.ts',
     //   store: 'src/store/index',
     //   registerServiceWorker: 'src-pwa/register-service-worker',
     //   serviceWorker: 'src-pwa/custom-service-worker',
