@@ -18,30 +18,30 @@
       </div>
     </template>
   </HeaderLayout>
-  <div>
-    <q-tabs active-color="primary" align="left">
-      <q-separator style="border-bottom: 2px solid #e0e0e0" />
-      <router-view :key="$route.fullPath" />
-      <q-route-tab
-        no-caps
-        replace
-        :to="`/evaluation/${evaluationid}/summary`"
-        name="EvaluationSummary"
-        label="Summary"
-        :ripple="false"
-      >
-      </q-route-tab>
-      <q-route-tab
-        no-caps
-        replace
-        :to="`/evaluation/${evaluationid}/participant`"
-        name="EvaluationParticipant"
-        label="Paticipant"
-        :ripple="false"
-      >
-      </q-route-tab>
-    </q-tabs>
-  </div>
+
+  <q-tabs active-color="primary" align="left">
+    <q-route-tab
+      no-caps
+      replace
+      :to="`/evaluation/${evaluationid}/summary`"
+      name="EvaluationSummary"
+      label="Summary"
+      :ripple="false"
+    >
+    </q-route-tab>
+    <q-route-tab
+      no-caps
+      replace
+      :to="`/evaluation/${evaluationid}/participant`"
+      name="EvaluationParticipant"
+      label="Paticipant"
+      :ripple="false"
+    >
+    </q-route-tab>
+  </q-tabs>
+  <q-separator class="q-mb-lg" />
+  <router-view :key="$route.fullPath" />
+
   <EvaluationEditModal
     v-model="showEvaluationEditModal"
     :key="evaluationEditModalKey"
@@ -60,17 +60,10 @@ export default {
   components: { HeaderLayout, EvaluationSummary, EvaluationEditModal },
   setup() {
     return {
-      tab: ref("EvaluationSummary"),
-      showEvaluationEditModal: false,
+      showEvaluationEditModal: ref(false),
       evaluationEditModalKey: 0,
-      evaluationid: 1,
+      evaluationid: "1",
     };
-  },
-  props: {
-    evaluationid: {
-      type: String,
-      default: 1,
-    },
   },
   methods: {
     forceRerenderDialog() {
