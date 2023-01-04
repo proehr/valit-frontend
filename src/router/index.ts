@@ -8,7 +8,7 @@ import Overview from "../components/dashboard/Overview.vue";
 import CoursDetail from "@/components/myCourses/CoursDetail.vue";
 import EvaluationDetail from "@/components/Evaluation/EvaluationDetail.vue";
 import EvaluationSummary from "@/components/Evaluation/EvaluationSummary.vue";
-import Profile from "../views/Profil.vue";
+import Profile  from "../views/Profile.vue";
 
 const routes = [
   {
@@ -73,8 +73,8 @@ const routes = [
           },
         ]
       },
-      {
-        path: "/my-profil",
+       {
+        path: "/profile",
         component: Profile,
       },
     ],

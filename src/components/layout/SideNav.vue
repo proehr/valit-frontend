@@ -40,10 +40,10 @@
 
         <!-- user profile at the bottom -->
         <q-item
+          class="absolute-bottom"
           clickable
           :active="profilLink.link === route.path"
           :to="profilLink.link"
-          class="absolute-bottom"
         >
           <q-item-section avatar>
             <q-avatar size="42px" class="q-mb-sm">
@@ -86,8 +86,8 @@ export default {
         },
       ],
       profilLink: {
-        title: "My Profile",
-        link: "/my-profil",
+        title: "Profile",
+        link: "/profile",
         separator: true,
       },
       user: {
