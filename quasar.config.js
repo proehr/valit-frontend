@@ -5,7 +5,7 @@ module.exports = configure(function (/* ctx */) {
   return {
     boot: ["i18n"],
 
-    css: ["app.css"],
+    css: ["app.sass"],
 
     extras: [
       // 'ionicons-v4',

@@ -33,7 +33,7 @@ import 'quasar/dist/quasar.css'
 
 
 
-import 'src/css/app.css'
+import 'src/css/app.sass'
 
 
 import createQuasarApp from './app.js'
