@@ -3,6 +3,8 @@
     secondaryButtonTitle="Go to live"
     primaryButtonTitle="Edit Course"
     :title="course.name"
+    @primaryActionClick="showEditCourse = true"
+    @secondaryActionClick="$router.push('/dashboard/live-feedback')"
   >
     <template v-slot:subTitle>
       <div class="row q-gutter-x-lg q-gutter-y-sm">
@@ -50,6 +52,11 @@
       </q-td>
     </template>
   </q-table>
+  <EditCreateCourse
+    v-model="showEditCourse"
+    :key="editCourseKey"
+    @forceRerender="forceRerenderDialog"
+  />
 </template>
 
 <script lang="ts">
@@ -59,6 +66,7 @@ import HeaderLayout from "../../components/layout/HeaderLayout.vue";
 import CoursRatingCard from "./semesterEvaluation/CoursRatingCard.vue";
 import StudentAttendanceCard from "./semesterEvaluation/StudentAttendanceCard.vue";
 import SuggestionsCard from "./semesterEvaluation/SuggestionsCard.vue";
+import EditCreateCourse from "../dialogs/CourseEditModal.vue";
 
 export default {
   components: {
@@ -66,9 +74,12 @@ export default {
     CoursRatingCard,
     StudentAttendanceCard,
     SuggestionsCard,
+    EditCreateCourse,
   },
   data() {
     return {
+      showEditCourse: false,
+      editCourseKey: 1,
       course: {
         name: "Media Programming",
       },
@@ -126,6 +137,11 @@ export default {
           headerStyle: "font-weight: 600",
         },
       ];
+    },
+  },
+  methods: {
+    forceRerenderDialog() {
+      this.editCourseKey += 1;
     },
   },
 };
