@@ -1,6 +1,6 @@
 <template>
   <div class="q-pa-md row items-start q-gutter-md">
-    <q-card flat bordered class="my-card">
+    <q-card flat bordered class="q-px-lg full-width">
       <q-card-section>
         <div class="text-h6">
           2.What did you like ?
@@ -28,11 +28,6 @@
   </div>
 </template>
 
-<style lang="sass" scoped>
-.my-card
-  width: 100%
-</style>
-
 <script lang="ts">
 import SecondaryButton from "../utils/SecondaryButton.vue";
 import { ref } from "vue";
@@ -48,3 +43,5 @@ export default {
   },
 };
 </script>
+
+<style lang="scss" scoped></style>

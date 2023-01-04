@@ -19,17 +19,13 @@
     </template>
   </HeaderLayout>
   <div>
-    <q-tabs
-      active-color="primary"
-      align="left"
-      class="q-mb-xl"
-      style="border-bottom: 2px solid #e0e0e0"
-      v-model="tab"
-    >
+    <q-tabs active-color="primary" align="left">
+      <q-separator style="border-bottom: 2px solid #e0e0e0" />
+      <router-view :key="$route.fullPath" />
       <q-route-tab
         no-caps
         replace
-        to="/Eva/summary"
+        :to="`/evaluation/${evaluationid}/summary`"
         name="EvaluationSummary"
         label="Summary"
         :ripple="false"
@@ -38,40 +34,49 @@
       <q-route-tab
         no-caps
         replace
-        to="/Eva/"
-        name="EvaluationSummary"
+        :to="`/evaluation/${evaluationid}/participant`"
+        name="EvaluationParticipant"
         label="Paticipant"
         :ripple="false"
       >
       </q-route-tab>
     </q-tabs>
   </div>
-  <EditCreateCourse
+  <EvaluationEditModal
     v-model="showEvaluationEditModal"
-    :key="EvaluationEditModalKey"
+    :key="evaluationEditModalKey"
     @forceRerender="forceRerenderDialog"
   />
 </template>
-<style lang="sass" scoped></style>
+
 <script lang="ts">
 import EvaluationSummary from "./EvaluationSummary.vue";
 import HeaderLayout from "../layout/HeaderLayout.vue";
+import EvaluationEditModal from "../dialogs/EvaluationEditModal.vue";
 
 import { ref } from "vue";
 
 export default {
-  components: { HeaderLayout, EvaluationSummary },
+  components: { HeaderLayout, EvaluationSummary, EvaluationEditModal },
   setup() {
     return {
       tab: ref("EvaluationSummary"),
       showEvaluationEditModal: false,
-      EvaluationEditModalKey: 0,
+      evaluationEditModalKey: 0,
+      evaluationid: 1,
     };
+  },
+  props: {
+    evaluationid: {
+      type: String,
+      default: 1,
+    },
   },
   methods: {
     forceRerenderDialog() {
-      this.EvaluationEditModalKey += 1;
+      this.evaluationEditModalKey += 1;
     },
   },
 };
 </script>
+<style lang="sass" scoped></style>

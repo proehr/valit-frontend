@@ -1,10 +1,10 @@
 <template>
   <q-dialog :value="value" @hide="closeDialog">
     <q-card>
-      <q-card-section>
-        <div class="text-h6">Evaluation Kw 45</div>
+      <q-card-section class="courseName q-px-lg">
+        <q-input v-model="name" />
+        <!-- <div class="text-h6">Evaluation Kw 45</div> -->
       </q-card-section>
-      <q-separator inset />
 
       <q-card-actions
         align="right"

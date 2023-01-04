@@ -1,6 +1,6 @@
 <template>
-  <q-dialog :value="value" @hide="closeDialog">
-    <q-card>
+  <q-dialog :value="value">
+    <q-card class="q-px-lg">
       <q-card-section>
         <div class="text-h6">
           2.What did you like ?
@@ -27,13 +27,6 @@
       <q-card-section>
         <div class="bg-grey-1 q-pa-md rounded-borders">{{ text }}</div>
       </q-card-section>
-      <q-card-actions
-        align="right"
-        class="bg-grey-2 text-white q-pa-md q-mt-xl"
-      >
-        <SecondaryButton v-close-popup label="Cancel" class="q-mr-xs" />
-        <q-btn no-caps label="Save changes" color="primary" />
-      </q-card-actions>
     </q-card>
   </q-dialog>
 </template>
