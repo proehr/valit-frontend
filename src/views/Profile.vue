@@ -80,9 +80,7 @@
             label="Edit"
             accept="image/*"
             @rejected="onRejected"
-            outlined
-            class="q-pr-md q-file-op hidden"
-            style="width: 100px"
+            class="hidden"
             @update:model-value="updateFile()"
           />
           <SecondaryButton label="Edit" @click="triggerQFile" />
