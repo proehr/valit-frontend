@@ -1,5 +1,5 @@
 <template>
-  <HeaderLayout title="Profil" />
+  <HeaderLayout title="Profile" />
   <q-form
     @submit="onSubmit"
     greedy
@@ -48,7 +48,7 @@
             outlined
             dense
             :type="isPwd ? 'password' : 'text'"
-            v-model="pass"
+            v-model="password"
             label="Password"
           >
             <template v-slot:append>
@@ -74,17 +74,18 @@
             </q-avatar>
           </q-btn>
         </div>
-        <div class="col self-center file q-pt-md row q-gutter-x-sm">
+        <div class="q-file col self-center file q-pt-md row q-gutter-x-sm">
           <q-file
             v-model="image"
             label="Edit"
             accept="image/*"
             @rejected="onRejected"
             outlined
-            class="q-pr-md"
+            class="q-pr-md q-file-op hidden"
             style="width: 100px"
             @update:model-value="updateFile()"
           />
+          <SecondaryButton label="Edit" @click="triggerQFile" />
           <q-btn
             dense
             :class="{ disabled: !image }"
@@ -116,12 +117,19 @@ export default {
       title: "Prof.",
       fName: "Thomas",
       lName: "Jung",
-      pass: "",
+      password: "",
       isPwd: true,
       email: "thomas@email.com",
     };
   },
   methods: {
+    triggerQFile: function () {
+      var filePickerelement = document.getElementsByClassName(
+        "q-file"
+      )[1] as HTMLElement;
+      filePickerelement.click();
+      console.log("ev");
+    },
     onSubmit: function (evt: { target: any }) {
       console.log(evt.target);
       let data = [];
