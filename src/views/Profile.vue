@@ -87,11 +87,10 @@
           />
           <SecondaryButton label="Edit" @click="triggerQFile" />
           <q-btn
-            dense
             :class="{ disabled: !image }"
             no-caps
             color="primary"
-            label="Delete"
+            label="Remove"
             @click="deleteImage"
           />
         </div>
