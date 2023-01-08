@@ -3,12 +3,10 @@
     <q-card>
       <q-card-section class="courseName q-px-lg">
         <q-input v-model="name" />
-        <!-- <div class="text-h6">Evaluation Kw 45</div> -->
       </q-card-section>
-
       <q-card-actions
         align="right"
-        class="bg-grey-2 text-white q-pa-md q-mt-xl"
+        class="bg-grey-2 text-white q-pa-md q-mt-xl q-px-lg"
       >
         <SecondaryButton v-close-popup label="Cancel" class="q-mr-xs" />
         <q-btn no-caps label="Save changes" color="primary" />

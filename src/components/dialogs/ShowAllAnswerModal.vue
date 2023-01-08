@@ -1,7 +1,7 @@
 <template>
   <q-dialog :value="value">
-    <q-card class="q-px-lg">
-      <q-card-section>
+    <q-card class="q-pt-sm q-pb-lg">
+      <q-card-section class="q-px-lg">
         <div class="text-h6">
           2.What did you like ?
           <q-btn
@@ -11,20 +11,20 @@
             dense
             round
             flat
-          ></q-btn>
+          />
         </div>
-        <div class="text-body1 text-grey-6 flex items-center">
-          <div>10 answers</div>
+        <div class="text-body1 text-grey-6 q-mt-xs flex items-center">
+          10 answers
         </div>
       </q-card-section>
 
-      <q-card-section>
+      <q-card-section class="q-px-lg">
         <div class="bg-grey-1 q-pa-md rounded-borders">{{ text }}</div>
       </q-card-section>
-      <q-card-section>
+      <q-card-section class="q-px-lg">
         <div class="bg-grey-1 q-pa-md rounded-borders">{{ text }}</div>
       </q-card-section>
-      <q-card-section>
+      <q-card-section class="q-px-lg">
         <div class="bg-grey-1 q-pa-md rounded-borders">{{ text }}</div>
       </q-card-section>
     </q-card>

@@ -1,32 +1,30 @@
 <template>
-  <div class="q-pa-md row items-start q-gutter-md">
-    <q-card flat bordered class="full-width">
-      <q-card-section class="q-pt-lg q-px-lg">
-        <div class="text-subtitle1">
-          2.What did you like ?
-          <SecondaryButton
-            v-close-popup
-            label="Show all"
-            class="q-mr-xs float-right"
-            @Click="showAllEvaluationModal = true"
-          />
-        </div>
-        <div class="text-grey-6 flex items-center">
-          <div>10 answers</div>
-        </div>
-      </q-card-section>
+  <q-card class="q-pb-lg full-width">
+    <q-card-section class="q-pt-lg q-px-lg">
+      <div class="text-h6">
+        2. What did you like today?
+        <SecondaryButton
+          v-close-popup
+          label="Show all"
+          class="q-mr-xs float-right"
+          @Click="showAllEvaluationModal = true"
+        />
+      </div>
+      <div class="text-body1 text-grey-6 q-mt-xs flex items-center">
+        10 answers
+      </div>
+    </q-card-section>
 
-      <q-card-section class="q-px-lg">
-        <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
-      </q-card-section>
-      <q-card-section class="q-px-lg">
-        <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
-      </q-card-section>
-      <q-card-section class="q-px-lg">
-        <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
-      </q-card-section>
-    </q-card>
-  </div>
+    <q-card-section class="q-py-sm q-px-lg">
+      <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
+    </q-card-section>
+    <q-card-section class="q-py-sm q-px-lg">
+      <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
+    </q-card-section>
+    <q-card-section class="q-py-sm q-px-lg">
+      <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
+    </q-card-section>
+  </q-card>
 
   <ShowAllAnswerModal
     v-model="showAllEvaluationModal"

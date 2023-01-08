@@ -49,31 +49,29 @@ const routes = [
         path: "courses",
         component: MyCourses,
       },
-       {
+      {
         path: "/evaluation/:evaluationid",
         component: EvaluationDetail,
-          children: [
-             {
-  path: "summary",
-  component: EvaluationSummary,
-  name: "summary"
-},
-{
-  path: "participant",
-  component:EvaluationSummary,
-},
-{
-  path: "question",
-  component:EvaluationSummary,
-},
-{
-  path: "",
-  redirect: {name: "summary"},
-},
-
+        children: [
+            {
+            path: "summary",
+            component: EvaluationSummary,
+            name: "summary"
+          },
+          {
+            path: "participant",
+            component: EvaluationSummary,
+          },
+          {
+            path: "question",
+            component: EvaluationSummary,
+          },
+          {
+            path: "",
+            redirect: {name: "summary"},
+          },
         ]
       },
-
     ],
   },
 ];

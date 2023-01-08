@@ -48,7 +48,7 @@
     >
     </q-route-tab>
   </q-tabs>
-  <q-separator class="q-mb-lg" />
+  <q-separator class="q-mb-xl" />
   <router-view :key="$route.fullPath" />
 
   <EvaluationEditModal
@@ -81,4 +81,5 @@ export default {
   },
 };
 </script>
+
 <style lang="sass" scoped></style>
