@@ -21,7 +21,7 @@
       </div>
 
       <!-- courses Info -->
-      <div class="lecture-info">
+      <div class="lecture-info q-mt-xl">
         <div class="text-subtitle1">Upcoming courses</div>
         <div class="text-caption text-grey-4 q-mt-sm q-mb-md">Today</div>
         <LectureCard :lecture="lecture"> </LectureCard>
