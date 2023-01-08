@@ -5,6 +5,7 @@ import Login from "../views/Login.vue";
 import MyCourses from "../components/myCourses/MyCourses.vue";
 import LiveFeedback from "../components/dashboard/LiveFeedback.vue";
 import Overview from "../components/dashboard/Overview.vue";
+import CoursDetail from "@/components/myCourses/CoursDetail.vue";
 
 const routes = [
   {
@@ -26,15 +27,24 @@ const routes = [
           {
             path: "overview",
             component: Overview,
+            name: "overview"
           },
           {
             path: "live-feedback",
             component: LiveFeedback,
           },
+          {
+            path: "",
+            redirect: { name: "overview" }
+          }
         ],
       },
       {
-        path: "/my-courses",
+        path: "courses/:coursid",
+        component: CoursDetail
+      },
+      {
+        path: "courses",
         component: MyCourses,
       },
     ],

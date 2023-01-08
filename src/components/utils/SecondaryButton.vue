@@ -3,7 +3,7 @@
     no-caps
     color="white"
     text-color="grey-9"
-    class="secondary-button q-mr-xs"
+    class="secondary-button"
     :label="label"
   />
 </template>

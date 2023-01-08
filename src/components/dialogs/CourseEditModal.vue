@@ -145,7 +145,7 @@
       </q-form>
       <q-card-actions
         align="right"
-        class="bg-grey-2 text-white q-pa-md q-mt-xl"
+        class="bg-grey-2 text-white q-py-md q-px-lg q-mt-xl"
       >
         <SecondaryButton v-close-popup label="Cancel" class="q-mr-xs" />
         <q-btn no-caps label="Save" color="primary" />

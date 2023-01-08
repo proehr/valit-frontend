@@ -1,13 +1,7 @@
 <template>
   <div>
     <!--narrow-indicator => indikator ist nur so breit wie das Wort overview-->
-    <q-tabs
-      active-color="primary"
-      align="left"
-      class="q-mb-xl"
-      style="border-bottom: 2px solid #e0e0e0"
-      v-model="tab"
-    >
+    <q-tabs active-color="primary" align="left">
       <q-route-tab
         no-caps
         replace
@@ -26,25 +20,19 @@
         :ripple="false"
         :disable="!isLive"
       >
-        <q-badge v-if="isLive" color="red" floating></q-badge>
+        <q-badge v-if="isLive" color="red" floating />
       </q-route-tab>
     </q-tabs>
+    <q-separator class="q-mb-xl" />
   </div>
 </template>
 
 <script lang="ts">
-import { ref } from "vue";
-
 export default {
   props: {
     isLive: {
       type: Boolean,
     },
-  },
-  setup() {
-    return {
-      tab: ref("overview"),
-    };
   },
 };
 </script>
