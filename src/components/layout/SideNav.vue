@@ -26,7 +26,7 @@
             active-class="bg-grey-8"
             class="rounded-borders q-my-sm"
             :class="miniState ? 'q-mx-xs' : 'q-mx-md'"
-            :active="menuItem.link === route.path"
+            :active="route.path.includes(menuItem.link)"
             :to="menuItem.link"
           >
             <q-item-section avatar class="q-pr-none">
@@ -39,7 +39,12 @@
         </template>
 
         <!-- user profile at the bottom -->
-        <q-item clickable class="absolute-bottom">
+        <q-item
+          class="absolute-bottom"
+          clickable
+          :active="profilLink.link === route.path"
+          :to="profilLink.link"
+        >
           <q-item-section avatar>
             <q-avatar size="42px" class="q-mb-sm">
               <img :src="user.picture" />
@@ -51,18 +56,6 @@
         </q-item>
       </q-list>
     </q-scroll-area>
-
-    <!-- collapse button -->
-    <div class="collapse-nav-button absolute">
-      <q-btn
-        round
-        dense
-        color="white"
-        text-color="grey-9"
-        :icon="miniState ? 'r_chevron_right' : 'r_chevron_left'"
-        @click="toggleLeftDrawer"
-      />
-    </div>
   </q-drawer>
 </template>
 
@@ -76,21 +69,27 @@ export default {
     return {
       route: useRoute(),
       leftDrawerOpen: false,
-      miniState: false,
+      switchToMini: 1300,
+      showMini: false,
       menuList: [
         {
           title: "Dashboard",
           icon: "r_home",
-          link: "/dashboard/overview",
+          link: "/dashboard",
           separator: true,
         },
         {
           title: "My Courses",
           icon: "r_folder",
-          link: "/my-courses",
+          link: "/courses",
           separator: true,
         },
       ],
+      profilLink: {
+        title: "Profile",
+        link: "/profile",
+        separator: true,
+      },
       user: {
         name: "John Doe",
         email: "john.doe@email.com",
@@ -98,10 +97,9 @@ export default {
       },
     };
   },
-
-  methods: {
-    toggleLeftDrawer: function () {
-      this.miniState = !this.miniState;
+  computed: {
+    miniState() {
+      return this.$q.screen.width < this.switchToMini;
     },
   },
 };

@@ -44,6 +44,7 @@
       :rows="rows"
       :columns="columns"
       :filter="filter"
+      @row-click="handleRowClick"
     >
       <template v-slot:body-cell-actions="props">
         <q-td :props="props">
@@ -53,7 +54,7 @@
             flat
             icon="more_vert"
             class="q-my-xs"
-            @click="onEdit(props.row)"
+            @click.stop="onEdit(props.row)"
           >
             <q-menu transition-show="jump-down" transition-hide="jump-up">
               <q-list separator style="min-width: 140px">
@@ -92,6 +93,7 @@ const columns: QTableProps["columns"] = [
     field: row => row.name,
     format: val => `${val}`,
     sortable: true,
+    headerStyle: "font-weight: 600",
   },
 
   {
@@ -100,8 +102,15 @@ const columns: QTableProps["columns"] = [
     align: "left",
     field: "time",
     sortable: true,
+    headerStyle: "font-weight: 600",
   },
-  { name: "program", label: "Program", align: "left", field: "program" },
+  {
+    name: "program",
+    label: "Program",
+    align: "left",
+    field: "program",
+    headerStyle: "font-weight: 600",
+  },
   { name: "actions", label: "", field: "actions" },
 ];
 
@@ -155,6 +164,9 @@ export default {
   methods: {
     onEdit(row: any) {
       console.log(row);
+    },
+    handleRowClick(_evt: any, row: { id: any }, _index: any) {
+      this.$router.push(`/courses/${row.id}`);
     },
     forceRerenderDialog() {
       this.editCreateCourseKey += 1;

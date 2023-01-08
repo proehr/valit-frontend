@@ -19,10 +19,18 @@ h2 {
   font-weight: 500 !important;
 }
 
+.text-subtitle2 {
+  font-weight: 600 !important;
+}
+
 .q-date__view {
   padding: 0 !important;
 }
 
 .q-card--bordered {
   border: solid 1px $grey-1 !important;
+}
+
+.rating-icon {
+  width: 12px !important;
 }

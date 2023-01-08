@@ -5,6 +5,10 @@ import Login from "../views/Login.vue";
 import MyCourses from "../components/myCourses/MyCourses.vue";
 import LiveFeedback from "../components/dashboard/LiveFeedback.vue";
 import Overview from "../components/dashboard/Overview.vue";
+import CoursDetail from "../components/myCourses/CoursDetail.vue";
+import EvaluationDetail from "../components/Evaluation/EvaluationDetail.vue";
+import EvaluationSummary from "../components/Evaluation/EvaluationSummary.vue";
+import Profile from "../views/Profile.vue";
 
 const routes: RouteRecordRaw[] = [
   {
@@ -26,16 +30,52 @@ const routes: RouteRecordRaw[] = [
           {
             path: "overview",
             component: Overview,
+            name: "overview"
           },
           {
             path: "live-feedback",
             component: LiveFeedback,
           },
+          {
+            path: "",
+            redirect: { name: "overview" }
+          }
         ],
       },
       {
-        path: "/my-courses",
+        path: "courses/:coursid",
+        component: CoursDetail
+      },
+      {
+        path: "courses",
         component: MyCourses,
+      },
+      {
+        path: "/evaluation/:evaluationid",
+        component: EvaluationDetail,
+        children: [
+          {
+            path: "summary",
+            component: EvaluationSummary,
+            name: "summary"
+          },
+          {
+            path: "participant",
+            component: EvaluationSummary,
+          },
+          {
+            path: "question",
+            component: EvaluationSummary,
+          },
+          {
+            path: "",
+            redirect: { name: "summary" },
+          },
+        ]
+      },
+      {
+        path: "/profile",
+        component: Profile,
       },
     ],
   },

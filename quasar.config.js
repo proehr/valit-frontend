@@ -3,7 +3,7 @@ const path = require("path");
 
 module.exports = configure(function (/* ctx */) {
   return {
-    boot: ["i18n"],
+    boot: ["i18n", "apexcharts"],
 
     css: ["base.scss"],
 
