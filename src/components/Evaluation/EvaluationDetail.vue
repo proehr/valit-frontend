@@ -7,11 +7,11 @@
   >
     <template v-slot:subTitle>
       <div class="row q-gutter-lg">
-        <div class="text-body1 text-grey-6 flex items-center">
+        <div class="text-grey-6 flex items-center">
           <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
           <div>10 / 20 participants</div>
         </div>
-        <div class="text-body1 text-grey-6 flex items-center">
+        <div class="text-grey-6 flex items-center">
           <q-icon name="r_event" color="grey-5" class="q-mr-sm" />
           07/11/2022
         </div>
