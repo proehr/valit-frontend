@@ -3,7 +3,7 @@
   <q-form
     @submit="onSubmit"
     greedy
-    ref="userForm"
+    ref="profileForm"
     autocorrect="off"
     autocapitalize="off"
     autocomplete="off"
@@ -11,45 +11,52 @@
   >
     <div class="row items-end q-gutter-y-xl">
       <div class="column col-xs-12 col-sm-6">
-        <div class="q-my-md text-subtitle1">Your Data</div>
+        <div class="q-mb-md text-subtitle1">Your Data</div>
         <div class="col q-pb-md">
           <q-input
             outlined
             dense
             bg-color="white"
-            v-model="title"
             label="Title"
+            v-model="title"
           />
         </div>
         <div class="col row q-pb-md justify-evenly">
           <q-input
             outlined
             dense
-            input-class="text-black"
             bg-color="white"
             class="col q-pr-md"
-            v-model="fName"
             label="First name"
+            v-model="fName"
           />
           <q-input
             outlined
             dense
+            bg-color="white"
             class="col"
-            v-model="lName"
             label="Last name"
+            v-model="lName"
           />
         </div>
 
         <div class="col q-pb-md">
-          <q-input outlined dense v-model="email" label="Email" />
+          <q-input
+            outlined
+            dense
+            bg-color="white"
+            label="Email"
+            v-model="email"
+          />
         </div>
         <div class="col">
           <q-input
             outlined
             dense
+            bg-color="white"
+            label="Password"
             :type="isPwd ? 'password' : 'text'"
             v-model="password"
-            label="Password"
           >
             <template v-slot:append>
               <q-icon
@@ -68,27 +75,33 @@
         :class="{ 'order-first': $q.screen.lt.sm }"
       >
         <div class="col self-center">
-          <q-btn color="grey-3" outline round>
-            <q-avatar size="180px">
-              <img :src="profilImage" />
-            </q-avatar>
-          </q-btn>
+          <q-avatar class="profile-image" v-if="profilImage" size="180px">
+            <img :src="profilImage" />
+          </q-avatar>
+          <q-avatar
+            v-else
+            icon="person"
+            size="180px"
+            color="grey-3"
+            text-color="grey-7"
+            class="profile-image"
+          />
         </div>
         <div class="q-file col self-center file q-pt-md row q-gutter-x-sm">
           <q-file
-            v-model="image"
+            class="hidden"
             label="Edit"
             accept="image/*"
+            v-model="image"
             @rejected="onRejected"
-            class="hidden"
             @update:model-value="updateFile()"
           />
           <SecondaryButton label="Edit" @click="triggerQFile" />
           <q-btn
-            :class="{ disabled: !image }"
             no-caps
             color="primary"
             label="Remove"
+            :class="{ disabled: !image }"
             @click="deleteImage"
           />
         </div>
@@ -125,7 +138,6 @@ export default {
         "q-file"
       )[1] as HTMLElement;
       filePickerelement.click();
-      console.log("ev");
     },
     onSubmit: function (evt: { target: any }) {
       console.log(evt.target);
@@ -146,4 +158,11 @@ export default {
 };
 </script>
 
-<style scoped></style>
+<style scoped lang="scss">
+.profile-image {
+  border: 1px solid $grey-3;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+</style>
