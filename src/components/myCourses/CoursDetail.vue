@@ -35,7 +35,12 @@
   </div>
 
   <div class="q-mt-xl q-mb-md text-subtitle1">Recurrent Evaluations</div>
-  <q-table row-key="name" :columns="columnsTable" :rows="evaluations">
+  <q-table
+    row-key="name"
+    :columns="columnsTable"
+    :rows="evaluations"
+    @row-click="handleRowClick"
+  >
     <template v-slot:body-cell-rating="props">
       <q-td :props="props">
         <q-icon
@@ -85,18 +90,21 @@ export default {
       },
       evaluations: [
         {
+          id: "1",
           name: "Evaluation KW 45",
           numberParticipants: "11/20",
           date: "07/11/2022",
           rating: -30,
         },
         {
+          id: "2",
           name: "Evaluation KW 44",
           numberParticipants: "10/20",
           date: "31/10/2022",
           rating: 10,
         },
         {
+          id: "3",
           name: "Evaluation KW 43",
           numberParticipants: "8/20",
           date: "24/10/2022",
@@ -142,6 +150,9 @@ export default {
   methods: {
     forceRerenderDialog() {
       this.editCourseKey += 1;
+    },
+    handleRowClick(_evt: any, row: { id: any }, _index: any) {
+      this.$router.push(`/evaluation/${row.id}/summary`);
     },
   },
 };
