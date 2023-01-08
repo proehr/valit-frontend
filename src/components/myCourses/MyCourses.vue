@@ -54,7 +54,7 @@
             flat
             icon="more_vert"
             class="q-my-xs"
-            @click="onEdit(props.row)"
+            @click.stop="onEdit(props.row)"
           >
             <q-menu transition-show="jump-down" transition-hide="jump-up">
               <q-list separator style="min-width: 140px">
