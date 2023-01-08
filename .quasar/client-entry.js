@@ -160,7 +160,9 @@ createQuasarApp(createApp, quasarUserOptions)
       
       import('boot/i18n'),
       
-      import('boot/apexcharts')
+      import('boot/apexcharts'),
+      
+      import('boot/quasar-lang-pack')
       
     ]).then(bootFiles => {
       const boot = mapFn(bootFiles).filter(entry => typeof entry === 'function')

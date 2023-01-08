@@ -16,13 +16,13 @@
           alt="logo_black.svg"
           size="xl"
         />
-        <h1 class="q-mt-lg text-bold">Sign in to your Account</h1>
+        <h1 class="q-mt-lg text-bold">{{ $t("loginSignin") }}</h1>
         <form class="login-form q-pt-md column q-gutter-y-lg">
           <div>
             <q-input
               outlined
               dense
-              label="Email"
+              :label="$t('loginEmail')"
               type="text"
               id="username"
               class="q-mb-lg"
@@ -32,7 +32,7 @@
             <q-input
               outlined
               dense
-              label="Password"
+              :label="$t('loginPassword')"
               type="password"
               id="password"
               v-model="password"
@@ -42,7 +42,7 @@
             <q-checkbox
               dense
               color="secondary"
-              label="Remember me"
+              :label="$t('loginRememberme')"
               v-model="remeberMe"
             />
           </div>
@@ -56,9 +56,9 @@
           <!--collusion?! no e.preventDefault  in fuction-->
         </form>
         <div class="q-mt-lg q-mx-auto flex justify-center">
-          Don't have an account?&nbsp;
+          {{ $t("loginSignup") }}&nbsp;
           <span class="text-weight-bold cursor-pointer" @click="signUp">
-            Sign up here
+            {{ $t("loginSignupclick") }}
           </span>
         </div>
       </div>

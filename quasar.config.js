@@ -3,7 +3,7 @@ const path = require("path");
 
 module.exports = configure(function (/* ctx */) {
   return {
-    boot: ["i18n", "apexcharts"],
+    boot: ["i18n", "apexcharts", "quasar-lang-pack"],
 
     css: ["base.scss"],
 
