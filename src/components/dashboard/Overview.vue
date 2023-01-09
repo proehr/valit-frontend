@@ -1,5 +1,5 @@
 <template>
-  <HeaderLayout title="Welcome">
+  <HeaderLayout :title="$t('overviewWelcome')">
     <template v-slot:subTitle>
       <div class="text-body1">
         Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy

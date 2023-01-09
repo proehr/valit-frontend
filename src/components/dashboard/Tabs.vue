@@ -7,7 +7,7 @@
         replace
         to="/dashboard/overview"
         name="overview"
-        label="Overview"
+        :label="$t('tabsOverview')"
         :ripple="false"
       >
       </q-route-tab>

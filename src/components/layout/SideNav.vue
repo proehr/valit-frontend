@@ -79,7 +79,7 @@ export default {
           separator: true,
         },
         {
-          title: "My Courses",
+          title: this.$t("sidenavMycourses"),
           icon: "r_folder",
           link: "/courses",
           separator: true,
