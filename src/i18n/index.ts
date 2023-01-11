@@ -1,7 +1,7 @@
-import en from './en';
-import de from './de';
+import enUS from './en-US';
+import deDE from './de-DE';
 
 export default {
-  'en': en,
-  'de': de
+  'en-US': enUS,
+  'de-DE': deDE
 };

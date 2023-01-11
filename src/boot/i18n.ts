@@ -4,7 +4,7 @@ import { createI18n } from 'vue-i18n';
 import messages from 'src/i18n';
 
 export type MessageLanguages = keyof typeof messages;
-export type MessageSchema = typeof messages["en"];
+export type MessageSchema = typeof messages["en-US"];
 
 declare module "vue-i18n" {
   export interface DefineLocaleMessage extends MessageSchema { }
@@ -17,8 +17,8 @@ export default boot(({ app }) => {
     legacy: false,
     globalInjection: true,
     locale: navigator.language, // or "en" to test
-    fallbackLocale: "en",
-    availableLocales: ["en", "de"],
+    fallbackLocale: "en-US",
+    availableLocales: ["en-US", "de-DE"],
     messages: messages,
   });
 
