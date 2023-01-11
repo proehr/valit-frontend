@@ -16,7 +16,7 @@ export default boot(({ app }) => {
   const i18n = createI18n({
     legacy: false,
     globalInjection: true,
-    locale: navigator.language, // or "en" to test
+    locale: navigator.language, // or "en-US" to test
     fallbackLocale: "en-US",
     availableLocales: ["en-US", "de-DE"],
     messages: messages,
