@@ -45,13 +45,13 @@
           :active="profilLink.link === route.path"
           :to="profilLink.link"
         >
-          <q-item-section avatar>
+          <q-item-section avatar v-if="user.picture">
             <q-avatar size="42px" class="q-mb-sm">
               <img :src="user.picture" />
             </q-avatar>
           </q-item-section>
           <q-item-section class="text-white">
-            {{ user.name }}
+            {{ user.username }}
           </q-item-section>
         </q-item>
       </q-list>
@@ -60,11 +60,17 @@
 </template>
 
 <script lang="ts">
+import { useUserStore } from "src/stores/user";
 import { useRoute } from "vue-router";
+import { User } from "src/components/models";
 
 export default {
   name: "sideNav",
   components: {},
+  mounted() {
+    const store = useUserStore();
+    this.user.username = store.user?.username || "--No Name--";
+  },
   data() {
     return {
       route: useRoute(),
@@ -90,11 +96,7 @@ export default {
         link: "/profile",
         separator: true,
       },
-      user: {
-        name: "John Doe",
-        email: "john.doe@email.com",
-        picture: "https://cdn.quasar.dev/img/boy-avatar.png",
-      },
+      user: {} as User,
     };
   },
   computed: {

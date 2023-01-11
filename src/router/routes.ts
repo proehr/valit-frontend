@@ -12,6 +12,7 @@ import EvaluationSummary from "../components/Evaluation/EvaluationSummary.vue";
 import Profile from "../views/Profile.vue";
 import LiveFeedbackStudent from "../views/student/LiveFeedback.vue";
 import EvaluationStudent from "../views/student/Evaluation.vue";
+import Register from "../views/Register.vue";
 
 const routes: RouteRecordRaw[] = [
   {
@@ -21,6 +22,10 @@ const routes: RouteRecordRaw[] = [
   {
     path: "/login",
     component: Login,
+  },
+  {
+    path: "/register",
+    component: Register,
   },
   {
     path: "/",
@@ -33,7 +38,7 @@ const routes: RouteRecordRaw[] = [
           {
             path: "overview",
             component: Overview,
-            name: "overview"
+            name: "overview",
           },
           {
             path: "live-feedback",
@@ -41,13 +46,13 @@ const routes: RouteRecordRaw[] = [
           },
           {
             path: "",
-            redirect: { name: "overview" }
-          }
+            redirect: { name: "overview" },
+          },
         ],
       },
       {
         path: "courses/:coursid",
-        component: CoursDetail
+        component: CoursDetail,
       },
       {
         path: "courses",
@@ -60,7 +65,7 @@ const routes: RouteRecordRaw[] = [
           {
             path: "summary",
             component: EvaluationSummary,
-            name: "summary"
+            name: "summary",
           },
           {
             path: "participant",
@@ -74,7 +79,7 @@ const routes: RouteRecordRaw[] = [
             path: "",
             redirect: { name: "summary" },
           },
-        ]
+        ],
       },
       {
         path: "/profile",

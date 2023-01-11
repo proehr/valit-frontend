@@ -16,26 +16,28 @@
           alt="logo_black.svg"
           size="xl"
         />
-        <h1 class="q-mt-lg text-bold">{{ $t("loginSignin") }}</h1>
+        <h1 class="q-mt-lg text-bold">{{ $t("loginSignIn") }}</h1>
         <form class="login-form q-pt-md column q-gutter-y-lg">
           <div>
             <q-input
               outlined
               dense
-              :label="$t('loginEmail')"
+              :label="$t('email')"
               type="text"
               id="username"
               class="q-mb-lg"
               v-model="email"
               :autofocus="true"
+              :error="isError"
             />
             <q-input
               outlined
               dense
-              :label="$t('loginPassword')"
+              :label="$t('password')"
               type="password"
               id="password"
               v-model="password"
+              :error="isError"
             />
           </div>
           <div class="q-py-sm">
@@ -50,15 +52,16 @@
             no-caps
             color="primary"
             label="Login"
+            :loading="isLoading"
             @submit.prevent="login"
             @click="login"
           />
           <!--collusion?! no e.preventDefault  in fuction-->
         </form>
         <div class="q-mt-lg q-mx-auto flex justify-center">
-          {{ $t("loginSignup") }}&nbsp;
+          {{ $t("loginSignUp") }}&nbsp;
           <span class="text-weight-bold cursor-pointer" @click="signUp">
-            {{ $t("loginSignupclick") }}
+            {{ $t("loginSignUpClick") }}
           </span>
         </div>
       </div>
@@ -67,23 +70,60 @@
 </template>
 
 <script lang="ts">
+import { useQuasar } from "quasar";
+import { useUserStore } from "../stores/user";
 export default {
   name: "login",
   components: {},
+  setup() {
+    const store = useUserStore();
+    const nf = useQuasar();
+    return {
+      store,
+      nf,
+    };
+  },
   data() {
     return {
       email: "",
       password: "",
       remeberMe: false,
+      isLoading: false,
+      isError: false,
     };
   },
 
   methods: {
-    login: function () {
+    login: async function () {
       console.log("login:", this.email, this.password, this.remeberMe);
+      this.isLoading = true;
+      this.isError = false;
+      const response = await fetch("http://localhost:8080/api/auth/signin", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          username: this.email,
+          password: this.password,
+        }),
+      });
+      this.isLoading = false;
+      if (!response.ok) {
+        console.log("error");
+        this.isError = true;
+        this.nf.notify({
+          type: "negative",
+          message: this.$t("errorUnauthorized"),
+        });
+        return;
+      }
+      const data = await response.json();
+      this.store.setUser(data);
+      this.$router.push("/dashboard/overview");
     },
     signUp: function () {
-      console.log("signUp");
+      this.$router.push("/register");
     },
   },
 };
