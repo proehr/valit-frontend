@@ -8,6 +8,7 @@
       </div>
     </template>
   </HeaderLayout>
+  <GaugeChart />
   <DrawerRight />
   <LastCourses />
 </template>
@@ -16,8 +17,8 @@
 import HeaderLayout from "../layout/HeaderLayout.vue";
 import LastCourses from "../dashboard/LastCourses.vue";
 import DrawerRight from "../dashboard/DrawerRight.vue";
-
+import GaugeChart from "../dashboard/GaugeChart.vue";
 export default {
-  components: { HeaderLayout, DrawerRight, LastCourses },
+  components: { HeaderLayout, DrawerRight, LastCourses, GaugeChart },
 };
 </script>
