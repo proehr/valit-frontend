@@ -1,89 +1,36 @@
-import { createRouter, createWebHistory } from "vue-router";
-import BasisLayout from "@/components/layout/BasisLayout.vue";
-import Dashboard from "../views/Dashboard.vue";
-import Login from "../views/Login.vue";
-import MyCourses from "../components/myCourses/MyCourses.vue";
-import LiveFeedback from "../components/dashboard/LiveFeedback.vue";
-import Overview from "../components/dashboard/Overview.vue";
-import CoursDetail from "@/components/myCourses/CoursDetail.vue";
-import EvaluationDetail from "@/components/Evaluation/EvaluationDetail.vue";
-import EvaluationSummary from "@/components/Evaluation/EvaluationSummary.vue";
-import Profile  from "../views/Profile.vue";
+import { route } from 'quasar/wrappers';
+import {
+  createMemoryHistory,
+  createRouter,
+  createWebHashHistory,
+  createWebHistory,
+} from 'vue-router';
 
-const routes = [
-  {
-    path: "/",
-    component: Login,
-  },
-  {
-    path: "/login",
-    component: Login,
-  },
-  {
-    path: "/",
-    component: BasisLayout,
-    children: [
-      {
-        path: "/dashboard",
-        component: Dashboard,
-        children: [
-          {
-            path: "overview",
-            component: Overview,
-            name: "overview"
-          },
-          {
-            path: "live-feedback",
-            component: LiveFeedback,
-          },
-          {
-            path: "",
-            redirect: { name: "overview" }
-          }
-        ],
-      },
-      {
-        path: "courses/:coursid",
-        component: CoursDetail
-      },
-      {
-        path: "courses",
-        component: MyCourses,
-      },
-      {
-        path: "/evaluation/:evaluationid",
-        component: EvaluationDetail,
-        children: [
-            {
-            path: "summary",
-            component: EvaluationSummary,
-            name: "summary"
-          },
-          {
-            path: "participant",
-            component: EvaluationSummary,
-          },
-          {
-            path: "question",
-            component: EvaluationSummary,
-          },
-          {
-            path: "",
-            redirect: {name: "summary"},
-          },
-        ]
-      },
-       {
-        path: "/profile",
-        component: Profile,
-      },
-    ],
-  },
-];
+import routes from './routes';
 
-const router = createRouter({
-  history: createWebHistory(),
-  routes: routes,
+/*
+ * If not building with SSR mode, you can
+ * directly export the Router instantiation;
+ *
+ * The function below can be async too; either use
+ * async/await or return a Promise which resolves
+ * with the Router instance.
+ */
+
+export default route(function (/* { store, ssrContext } */) {
+  const createHistory = process.env.SERVER
+    ? createMemoryHistory
+    : (process.env.VUE_ROUTER_MODE === 'history' ? createWebHistory : createWebHashHistory);
+
+  const Router = createRouter({
+    scrollBehavior: () => ({ left: 0, top: 0 }),
+    routes,
+
+    // Leave this as is and make changes in quasar.conf.js instead!
+    // quasar.conf.js -> build -> vueRouterMode
+    // quasar.conf.js -> build -> publicPath
+    history: createHistory(process.env.VUE_ROUTER_BASE),
+  });
+
+  return Router;
 });
-
-export default router;

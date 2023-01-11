@@ -1,7 +1,7 @@
 <template>
   <HeaderLayout
-    title="My Courses"
-    primaryButtonTitle="New Course"
+    :title="$t('mycoursesMycourses')"
+    :primaryButtonTitle="$t('mycoursesNew')"
     @primaryActionClick="showEditCreateCourse = true"
   />
   <div class="filter row q-col-gutter-md">
@@ -11,7 +11,7 @@
       bg-color="white"
       debounce="300"
       class="col-sm-6 col-xs-12"
-      placeholder="Search Course"
+      :placeholder="$t('mycourseSearch')"
       v-model="filter"
     >
       <template v-slot:prepend>
@@ -23,7 +23,7 @@
       dense
       bg-color="white"
       class="col-sm col-xs-12"
-      label="Degree"
+      :label="$t('mycourseDegree')"
       v-model="degreeSelect"
       :options="degree"
     />
@@ -32,7 +32,7 @@
       dense
       bg-color="white"
       class="col-sm col-xs-12"
-      label="Semester"
+      :label="$t('mycourseSemester')"
       v-model="semesterSelect"
       :options="semester"
     />
@@ -59,10 +59,10 @@
             <q-menu transition-show="jump-down" transition-hide="jump-up">
               <q-list separator style="min-width: 140px">
                 <q-item clickable @click="showEditCreateCourse = true">
-                  <q-item-section>Edit Course</q-item-section>
+                  <q-item-section>{{ $t("mycoursesEditCourse") }}</q-item-section>
                 </q-item>
                 <q-item clickable>
-                  <q-item-section>Delete Course</q-item-section>
+                  <q-item-section>{{ $t("mycoursesDeleteCourse") }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>

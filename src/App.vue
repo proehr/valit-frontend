@@ -3,7 +3,9 @@
 </template>
 
 <script lang="ts">
-export default {};
-</script>
+import { defineComponent } from 'vue';
 
-<style scoped></style>
+export default defineComponent({
+  name: 'App'
+});
+</script>

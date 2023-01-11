@@ -46,7 +46,7 @@ const rows: QTableProps["rows"] = [
 
 <template>
   <div class="q-mx-auto">
-    <div class="q-my-md text-subtitle1">Last Courses</div>
+    <div class="q-my-md text-subtitle1">{{ $t("lastcoursesLastcourses") }}</div>
     <q-table
       row-key="name"
       :rows="rows"
