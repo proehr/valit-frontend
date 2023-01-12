@@ -8,8 +8,16 @@ export interface Meta {
 }
 
 export interface User {
-  username: string;
   token: string;
-  roles: string[];
+  role: UserType;
+  username: string;
   picture?: string;
 }
+
+export const USER_TYPE = {
+  ADMIN: "ADMIN",
+  LECTURER: "LECTURER",
+  STUDENT: "STUDENT",
+} as const;
+
+export type UserType = typeof USER_TYPE[keyof typeof USER_TYPE];

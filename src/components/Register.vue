@@ -122,6 +122,7 @@ import {
   sameAs,
   helpers,
 } from "@vuelidate/validators";
+import { USER_TYPE } from "./models";
 
 export default {
   name: "register",
@@ -208,6 +209,7 @@ export default {
           email: this.email,
           username: this.email,
           password: this.password,
+          accountType: USER_TYPE.LECTURER,
         }),
       });
 
