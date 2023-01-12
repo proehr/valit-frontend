@@ -30,4 +30,9 @@ export default {
 
   errorUnauthorized: "Username or password is incorrect",
   errorInternalServer: "Internal Server Error",
+
+  formErrorRequired: "required",
+  formErrorEmail: "invalid email address",
+  formErrorMinLength: "field must be at least 6 characters long",
+  formErrorPasswordMatch: "passwords do not match",
 };

@@ -13,13 +13,3 @@ export interface User {
   roles: string[];
   picture?: string;
 }
-
-export interface RegisterInput {
-  type: string;
-  isPassword: boolean;
-  label: string;
-  answer?: string | null;
-  isError: boolean;
-  errorMessage?: string | undefined;
-  required?: boolean;
-}

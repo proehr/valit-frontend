@@ -30,4 +30,9 @@ export default {
 
   errorUnauthorized: "Benutzername oder Passwort falsch",
   errorInternalServer: "Interner Server Fehler",
+
+  formErrorRequired: "Pflichtfeld",
+  formErrorEmail: "Ungültige Email-Adresse",
+  formErrorMinLength: "Feld muss mindestens 6 Zeichen lang sein",
+  formErrorPasswordMatch: "Passwörter stimmen nicht überein",
 };
