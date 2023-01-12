@@ -28,8 +28,11 @@ export default {
   mycoursesEditCourse: "Editieren",
   mycoursesDeleteCourse: "Löschen",
 
-  errorUnauthorized: "Benutzername oder Passwort falsch",
-  errorInternalServer: "Interner Server Fehler",
+  errorCode400: "Fehlerhafte Anfrage (400)",
+  errorCode401: "Nicht autorisiert (401)",
+  errorCode403: "Zugriff verweigert (403)",
+  errorCode404: "Nicht gefunden (404)",
+  errorCode500: "Interner Server Fehler (500)",
 
   formErrorRequired: "Pflichtfeld",
   formErrorEmail: "Ungültige Email-Adresse",

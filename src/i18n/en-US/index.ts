@@ -28,8 +28,11 @@ export default {
   mycoursesEditCourse: "Edit Course",
   mycoursesDeleteCourse: "Delete Course",
 
-  errorUnauthorized: "Username or password is incorrect",
-  errorInternalServer: "Internal Server Error",
+  errorCode400: "Bad request (400)",
+  errorCode401: "Unauthorized (401)",
+  errorCode403: "Forbidden (403)",
+  errorCode404: "Not found (404)",
+  errorCode500: "Internal server error (500)",
 
   formErrorRequired: "required",
   formErrorEmail: "invalid email address",

@@ -114,7 +114,7 @@ export default {
         this.isError = true;
         this.nf.notify({
           type: "negative",
-          message: this.$t("errorUnauthorized"),
+          message: this.$t(`errorCode${response.status}`),
         });
         return;
       }

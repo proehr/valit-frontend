@@ -195,31 +195,34 @@ export default {
       this.v$.$validate();
       if (this.v$.$error) return;
 
-      // this.isLoading = true;
-      // this.isError = false;
-      // const response = await fetch("http://localhost:8080/api/auth/signin", {
-      //   method: "POST",
-      //   headers: {
-      //     "Content-Type": "application/json",
-      //   },
-      //   body: JSON.stringify({
-      //     username: this.email,
-      //     password: this.password,
-      //   }),
-      // });
-      // console.log(response);
-      // this.isLoading = false;
-      // if (!response.ok) {
-      //   console.log("error");
-      // this.nf.notify({
-      //   type: "negative",
-      //   message: this.$t("errorInternalServer"),
-      // });
-      //   return;
-      // }
-      // const data = await response.json();
-      // this.store.setUser(data);
-      // this.$router.push("/dashboard/overview");
+      this.isLoading = true;
+      const response = await fetch("http://localhost:8080/api/auth/signup", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          title: this.title,
+          firstName: this.firstName,
+          lastName: this.lastName,
+          email: this.email,
+          username: this.email,
+          password: this.password,
+        }),
+      });
+
+      this.isLoading = false;
+      if (!response.ok) {
+        console.log("error");
+        this.nf.notify({
+          type: "negative",
+          message: this.$t(`errorCode${response.status}`),
+        });
+        return;
+      }
+      const data = await response.json();
+      this.store.setUser(data);
+      this.$router.push("/dashboard/overview");
     },
     validateIsEmpty: function (answer: string): boolean {
       if (answer.trim().length <= 0) return true;
