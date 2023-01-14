@@ -1,0 +1,49 @@
+import { reactive, toRefs } from "vue";
+
+interface State<T> {
+  data: T | null;
+  isLoading: boolean;
+  isError: boolean;
+  errorMessage: string | undefined;
+}
+
+export const useFetch = async <T>(
+  url: string,
+  options?: Record<string, unknown>
+) => {
+  const state = reactive<State<T>>({
+    data: null,
+    isLoading: false,
+    isError: false,
+    errorMessage: undefined,
+  });
+
+  const fetchData = async () => {
+    state.isLoading = true;
+    try {
+      const response = await fetch(url, options);
+
+      if (!response.ok) {
+        state.isError = true;
+        state.errorMessage = `errorCode${response.status}`;
+        // throw new Error(response.statusText);
+      }
+
+      state.data = await response.json();
+    } catch (error: unknown) {
+      if (error instanceof Error) {
+        state.isError = true;
+        state.errorMessage = state.errorMessage ?? "errorCode500";
+        // throw new Error(error.message);
+      }
+    } finally {
+      state.isLoading = false;
+    }
+  };
+
+  await fetchData();
+
+  return {
+    ...toRefs(state),
+  };
+};

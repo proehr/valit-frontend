@@ -11,6 +11,9 @@ export interface User {
   token: string;
   role: UserType;
   username: string;
+  firstName: string;
+  lastName: string;
+  title?: string;
   picture?: string;
 }
 

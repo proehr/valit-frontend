@@ -122,7 +122,8 @@ import {
   sameAs,
   helpers,
 } from "@vuelidate/validators";
-import { USER_TYPE } from "./models";
+import { User, USER_TYPE } from "./models";
+import { useFetch } from "src/hooks/useFetch";
 
 export default {
   name: "register",
@@ -197,34 +198,37 @@ export default {
       if (this.v$.$error) return;
 
       this.isLoading = true;
-      const response = await fetch("http://localhost:8080/api/auth/signup", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          title: this.title,
-          firstName: this.firstName,
-          lastName: this.lastName,
-          email: this.email,
-          username: this.email,
-          password: this.password,
-          accountType: USER_TYPE.LECTURER,
-        }),
-      });
+      const { data, isLoading, isError, errorMessage } = await useFetch<User>(
+        "http://localhost:8080/api/auth/signup",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            title: this.title,
+            firstName: this.firstName,
+            lastName: this.lastName,
+            username: this.email,
+            password: this.password,
+            accountType: USER_TYPE.LECTURER,
+          }),
+        }
+      );
 
-      this.isLoading = false;
-      if (!response.ok) {
-        console.log("error");
+      this.isLoading = isLoading.value;
+      // this.isError = isError.value;
+      if (isError.value) {
         this.nf.notify({
           type: "negative",
-          message: this.$t(`errorCode${response.status}`),
+          message: this.$t(errorMessage.value!),
         });
         return;
       }
-      const data = await response.json();
-      this.store.setUser(data);
-      this.$router.push("/dashboard/overview");
+
+      this.store.setUser(data.value as User);
+      console.log(this.store.user);
+      // this.$router.push("/dashboard/overview");
     },
     validateIsEmpty: function (answer: string): boolean {
       if (answer.trim().length <= 0) return true;

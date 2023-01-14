@@ -72,6 +72,8 @@
 <script lang="ts">
 import { useQuasar } from "quasar";
 import { useUserStore } from "../stores/user";
+import { useFetch } from "../hooks/useFetch";
+import { User } from "./models";
 export default {
   name: "login",
   components: {},
@@ -96,31 +98,35 @@ export default {
   methods: {
     login: async function () {
       console.log("login:", this.email, this.password, this.remeberMe);
+
       this.isLoading = true;
-      this.isError = false;
-      const response = await fetch("http://localhost:8080/api/auth/signin", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          username: this.email,
-          password: this.password,
-        }),
-      });
-      this.isLoading = false;
-      if (!response.ok) {
-        console.log("error");
-        this.isError = true;
+      const { data, isLoading, isError, errorMessage } = await useFetch<User>(
+        "http://localhost:8080/api/auth/signin",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            username: this.email,
+            password: this.password,
+          }),
+        }
+      );
+
+      this.isLoading = isLoading.value;
+      this.isError = isError.value;
+      if (isError.value) {
         this.nf.notify({
           type: "negative",
-          message: this.$t(`errorCode${response.status}`),
+          message: this.$t(errorMessage.value!),
         });
         return;
       }
-      const data = await response.json();
-      this.store.setUser(data);
-      this.$router.push("/dashboard/overview");
+
+      this.store.setUser(data.value as User);
+      console.log(this.store.user);
+      // this.$router.push("/dashboard/overview");
     },
     signUp: function () {
       this.$router.push("/register");
