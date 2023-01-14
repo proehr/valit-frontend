@@ -28,11 +28,15 @@ export default {
   mycoursesEditCourse: "Edit Course",
   mycoursesDeleteCourse: "Delete Course",
 
+  errorUnknown: "An unknown error has occurred",
+
   errorCode400: "Bad request (400)",
   errorCode401: "Unauthorized (401)",
   errorCode403: "Forbidden (403)",
   errorCode404: "Not found (404)",
   errorCode500: "Internal server error (500)",
+
+  errorEmailTaken: "This email is already taken",
 
   formErrorRequired: "required",
   formErrorEmail: "invalid email address",

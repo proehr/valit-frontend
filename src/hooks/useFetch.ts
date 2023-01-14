@@ -25,7 +25,8 @@ export const useFetch = async <T>(
 
       if (!response.ok) {
         state.isError = true;
-        state.errorMessage = `errorCode${response.status}`;
+        state.errorMessage =
+          (await response.json()).message ?? `errorCode${response.status}`;
         // throw new Error(response.statusText);
       }
 

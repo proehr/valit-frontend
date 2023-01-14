@@ -28,11 +28,15 @@ export default {
   mycoursesEditCourse: "Editieren",
   mycoursesDeleteCourse: "Löschen",
 
+  errorUnknown: "Ein unbekannter Fehler ist aufgetreten",
+
   errorCode400: "Fehlerhafte Anfrage (400)",
   errorCode401: "Nicht autorisiert (401)",
   errorCode403: "Zugriff verweigert (403)",
   errorCode404: "Nicht gefunden (404)",
   errorCode500: "Interner Server Fehler (500)",
+
+  errorEmailTaken: "Diese Email ist bereits vergeben",
 
   formErrorRequired: "Pflichtfeld",
   formErrorEmail: "Ungültige Email-Adresse",

@@ -221,7 +221,7 @@ export default {
       if (isError.value) {
         this.nf.notify({
           type: "negative",
-          message: this.$t(errorMessage.value!),
+          message: this.$t(errorMessage.value ?? "errorUnknown"),
         });
         return;
       }
