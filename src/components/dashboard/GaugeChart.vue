@@ -10,6 +10,7 @@
           class="col-sm-2 col-xs-12"
           :options="options"
           label="Year"
+          @update:model-value="updateChart()"
         />
       </div>
     </q-card-section>
@@ -29,7 +30,7 @@ import { ref } from "vue";
 export default {
   data() {
     return {
-      options: ["2022"],
+      options: ["2022", "2023"],
       model: ref("2022"),
       series: [76],
       chartOptions: {
@@ -83,6 +84,13 @@ export default {
         labels: ["Average Results"],
       },
     };
+  },
+  methods: {
+    updateChart: function () {
+      console.log(this.model);
+      if (this.model == "2023") this.series = [90];
+      else this.series = [76];
+    },
   },
 };
 </script>
