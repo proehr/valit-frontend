@@ -69,7 +69,19 @@ export default {
   components: {},
   mounted() {
     const store = useUserStore();
-    this.user.username = store.user?.username || "--No Name--";
+
+    if (store.user) {
+      this.user = store.user;
+      return;
+    }
+
+    const userStringFromLocalStorage: string | null =
+      localStorage.getItem("user");
+    if (userStringFromLocalStorage) {
+      this.user = JSON.parse(userStringFromLocalStorage);
+      return;
+    }
+    this.$router.push("/login");
   },
   data() {
     return {

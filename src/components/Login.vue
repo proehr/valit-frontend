@@ -29,6 +29,7 @@
               v-model="email"
               :autofocus="true"
               :error="isError"
+              @keyup.enter="login"
             />
             <q-input
               outlined
@@ -38,6 +39,7 @@
               id="password"
               v-model="password"
               :error="isError"
+              @keyup.enter="login"
             />
           </div>
           <div class="q-py-sm">
@@ -77,6 +79,11 @@ import { User } from "./models";
 export default {
   name: "login",
   components: {},
+  beforeMount() {
+    const user = localStorage.getItem("user");
+    if (!user) return;
+    this.$router.push("/dashboard/overview");
+  },
   setup() {
     const store = useUserStore();
     const nf = useQuasar();
@@ -124,9 +131,13 @@ export default {
         return;
       }
 
+      if (this.remeberMe) {
+        localStorage.setItem("user", JSON.stringify(data.value));
+      }
+
       this.store.setUser(data.value as User);
       console.log(this.store.user);
-      // this.$router.push("/dashboard/overview");
+      this.$router.push("/dashboard/overview");
     },
     signUp: function () {
       this.$router.push("/register");
