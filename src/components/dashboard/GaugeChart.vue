@@ -1,13 +1,13 @@
 <template>
   <q-card>
-    <q-card-section class="q-pb-none">
+    <q-card-section class="my-cardq-pb-s">
       <div class="row justify-between">
         <div class="text-subtitle2">Course Rating</div>
         <q-select
           dense
           outlined
           v-model="model"
-          class="col-sm-2 col-xs-12"
+          class="col-sm-4 col-xs-12"
           :options="options"
           label="Year"
           @update:model-value="updateChart()"
@@ -15,12 +15,12 @@
       </div>
     </q-card-section>
     <q-card-section class="q-pl-xs q-pr-md q-py-none">
-      <apexchart
-        type="radialBar"
-        height="170"
-        :options="chartOptions"
-        :series="series"
-      />
+      <apexchart type="radialBar" :options="chartOptions" :series="series" />
+    </q-card-section>
+    <q-card-section class="q-pl-xs q-pr-md q-pb-xs">
+      <div class="text-center text-grey-5">
+        of students are content with your teaching
+      </div>
     </q-card-section>
   </q-card>
 </template>
@@ -35,11 +35,8 @@ export default {
       series: [76],
       chartOptions: {
         chart: {
-          type: "radialBar",
           offsetY: -20,
-          sparkline: {
-            enabled: true,
-          },
+          height: 100,
         },
         plotOptions: {
           radialBar: {
@@ -95,4 +92,8 @@ export default {
 };
 </script>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.text-grey-5 {
+  font-weight: 500;
+}
+</style>
