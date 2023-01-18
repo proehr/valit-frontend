@@ -49,7 +49,7 @@
             v-model="email"
           />
         </div>
-        <div class="col">
+        <div class="col q-pb-md">
           <q-input
             outlined
             dense
@@ -68,6 +68,21 @@
             </template>
           </q-input>
         </div>
+        <div class="col">
+          <q-select
+            v-model="locale"
+            :options="localeOptions"
+            label="Language"
+            dense
+            outlined
+            bg-color="white"
+            emit-value
+            map-options
+            options-dense
+            style="min-width: 150px"
+          />
+        </div>
+
       </div>
 
       <div
@@ -116,10 +131,35 @@
 <script lang="ts">
 import SecondaryButton from "../components/utils/SecondaryButton.vue";
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
-import { ref } from "vue";
+import { ref, watch } from "vue";
+import { useI18n } from 'vue-i18n';
+import { useQuasar } from 'quasar';
+
 export default {
   components: { HeaderLayout, SecondaryButton },
   name: "myProfil",
+
+  setup () {
+    const $q = useQuasar();
+    const { locale } = useI18n({ useScope: 'global' })
+
+    watch(locale, val => {
+      import(
+        /* @vite-ignore */
+        'quasar/lang/' + val
+        ).then(lang => {
+          $q.lang.set(lang.default)
+        })
+    })
+
+    return {
+      locale,
+      localeOptions: [
+        { value: 'en-US', label: 'English' },
+        { value: 'de', label: 'German' }
+      ]
+    }
+  },
   data() {
     return {
       profilImage: ref(""),
