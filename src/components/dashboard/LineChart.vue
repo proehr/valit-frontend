@@ -1,20 +1,20 @@
 <template>
   <q-card>
-    <q-card-section class="my-cardq-pb-s">
-      <div class="row justify-between">
-        <div class="text-subtitle2">Number of dial ins</div>
+    <q-card-section class="q-pb-sm">
+      <div class="row justify-between flex-center q-gutter-x-md">
+        <div class="text-subtitle2 col">Number of dial ins</div>
         <q-select
           dense
           outlined
           v-model="model"
-          class="col-sm-4 col-xs-12"
+          class="course-select col"
           :options="options"
           @update:model-value="updateChart()"
         />
       </div>
     </q-card-section>
-    <q-card-section class="q-pl-xs q-pr-md q-pt-none">
-      <apexchart :options="chartOptions" :series="series" />
+    <q-card-section class="q-pl-xs q-pr-md">
+      <apexchart :options="chartOptions" height="185" :series="series" />
     </q-card-section>
   </q-card>
 </template>
@@ -26,16 +26,14 @@ export default {
     return {
       options: ["Media Programming", "Vc1", "Vc3"],
       model: ref("Vc1"),
-
       series: [
         {
           name: "Percent of dial ins",
-          data: [20, 70, 40, 10, 80],
+          data: [20, 70, 40, 10, 80, 60],
         },
       ],
       chartOptions: {
         chart: {
-          height: 350,
           type: "line",
           toolbar: {
             show: true,
@@ -53,7 +51,6 @@ export default {
             },
           },
         },
-
         stroke: {
           width: 5,
           curve: "smooth",
@@ -61,8 +58,8 @@ export default {
         },
         xaxis: {
           type: "category",
-          categories: ["CW 40", "CW 41", "CW 42", "CW 43", "CW 45"],
-          tickAmount: 5,
+          categories: ["CW 40", "CW 41", "CW 42", "CW 43", "CW 44", "CW 45"],
+          tickAmount: 6,
           labels: {
             style: {
               fontSize: "10px",
@@ -85,7 +82,6 @@ export default {
         tooltip: {
           enabled: true,
         },
-
         grid: {
           padding: {
             top: -10,
@@ -94,6 +90,7 @@ export default {
         yaxis: {
           min: 0,
           max: 100,
+          tickAmount: 4,
         },
       },
     };
@@ -108,4 +105,10 @@ export default {
 };
 </script>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.course-select {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+</style>

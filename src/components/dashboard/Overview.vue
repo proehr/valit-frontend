@@ -8,11 +8,10 @@
       </div>
     </template>
   </HeaderLayout>
-  <div class="row q-gutter-md">
-    <GaugeChart class="col-xs-12 col-sm" />
-    <LineChart class="col-xs-12 col-sm" />
+  <div class="row q-gutter-md q-mb-xl">
+    <GaugeChart class="col-xs-12 col-sm-5 col-xl-4" />
+    <LineChart class="col-xs" />
   </div>
-
   <DrawerRight />
   <LastCourses />
 </template>

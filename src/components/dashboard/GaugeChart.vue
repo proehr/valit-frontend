@@ -1,24 +1,28 @@
 <template>
   <q-card>
-    <q-card-section class="my-cardq-pb-s">
-      <div class="row justify-between">
-        <div class="text-subtitle2">Course Rating</div>
+    <q-card-section class="q-pb-sm">
+      <div class="row justify-between flex-center q-gutter-x-sm">
+        <div class="text-subtitle2 col-6">Course Rating</div>
         <q-select
           dense
           outlined
           v-model="model"
-          class="col-sm-4 col-xs-12"
+          class="col"
           :options="options"
-          label="Year"
           @update:model-value="updateChart()"
         />
       </div>
     </q-card-section>
-    <q-card-section class="q-pl-xs q-pr-md q-py-none">
-      <apexchart type="radialBar" :options="chartOptions" :series="series" />
-    </q-card-section>
-    <q-card-section class="q-pl-xs q-pr-md q-pb-xs">
-      <div class="text-center text-grey-5">
+    <q-card-section class="q-pl-xs q-pr-md q-pb-lg">
+      <div>
+        <apexchart
+          type="radialBar"
+          height="300"
+          :options="chartOptions"
+          :series="series"
+        />
+      </div>
+      <div class="text-center text-weight-medium text-grey-5 q-mt-sm">
         of students are content with your teaching
       </div>
     </q-card-section>
@@ -35,17 +39,18 @@ export default {
       series: [76],
       chartOptions: {
         chart: {
+          type: "radialBar",
           offsetY: -20,
-          height: 100,
         },
         plotOptions: {
           radialBar: {
             startAngle: -90,
             endAngle: 90,
+            hollow: {
+              size: "60%",
+            },
             track: {
               background: "#e5e7eb",
-              strokeWidth: "97%",
-              margin: 5, // margin is in pixels
               dropShadow: {
                 enabled: false,
               },
@@ -56,9 +61,9 @@ export default {
               },
               value: {
                 offsetY: -2,
-                fontSize: "22px",
+                fontSize: "38px",
                 fontFamily: "Rubik",
-                fontWeight: 500,
+                fontWeight: 600,
               },
             },
           },
@@ -69,16 +74,11 @@ export default {
           },
         },
         fill: {
-          colors: ["#444bf3"],
-          gradient: {
-            shade: "dark",
-            stops: [0, 50, 53, 91],
-          },
+          colors: ["#444BF3"],
         },
         stroke: {
           lineCap: "round",
         },
-        labels: ["Average Results"],
       },
     };
   },
@@ -93,7 +93,11 @@ export default {
 </script>
 
 <style scoped lang="scss">
-.text-grey-5 {
-  font-weight: 500;
+.vue-apexcharts {
+  min-height: 0 !important;
+  max-height: 150px;
+}
+:deep(.apexcharts-canvas) {
+  height: 100% !important;
 }
 </style>
