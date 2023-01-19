@@ -114,7 +114,7 @@ export default {
           separator: true,
         },
         {
-          title: this.$t("sidenavMycourses"),
+          title: "",
           icon: "r_folder",
           link: "/courses",
           separator: true,
@@ -130,6 +130,7 @@ export default {
   },
   computed: {
     miniState() {
+      this.menuList[1].title = this.$t("sidenavMycourses");
       return this.$q.screen.width < this.switchToMini;
     },
   },

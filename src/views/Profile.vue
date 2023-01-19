@@ -82,7 +82,6 @@
             style="min-width: 150px"
           />
         </div>
-
       </div>
 
       <div
@@ -132,33 +131,33 @@
 import SecondaryButton from "../components/utils/SecondaryButton.vue";
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
 import { ref, watch } from "vue";
-import { useI18n } from 'vue-i18n';
-import { useQuasar } from 'quasar';
+import { useI18n } from "vue-i18n";
+import { useQuasar } from "quasar";
 
 export default {
   components: { HeaderLayout, SecondaryButton },
   name: "myProfil",
 
-  setup () {
+  setup() {
     const $q = useQuasar();
-    const { locale } = useI18n({ useScope: 'global' })
+    const { locale } = useI18n({ useScope: "global" });
 
-    watch(locale, val => {
+    watch(locale, (val) => {
       import(
         /* @vite-ignore */
-        'quasar/lang/' + val
-        ).then(lang => {
-          $q.lang.set(lang.default)
-        })
-    })
+        "quasar/lang/" + val
+      ).then((lang) => {
+        $q.lang.set(lang.default);
+      });
+    });
 
     return {
       locale,
       localeOptions: [
-        { value: 'en-US', label: 'English' },
-        { value: 'de', label: 'German' }
-      ]
-    }
+        { value: "en-US", label: "English" },
+        { value: "de", label: "German" },
+      ],
+    };
   },
   data() {
     return {
