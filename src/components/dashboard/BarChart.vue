@@ -58,7 +58,7 @@ export default {
   </div>
 </template>
 
-<style>
+<style lang="scss" scoped>
 .bar-chart {
   position: relative;
   height: 14px;
@@ -83,7 +83,7 @@ export default {
   top: 0;
   right: -2px;
   height: 100%;
-  background-color: #23d193;
+  background-color: $secondary;
   border-radius: 4px;
 }
 </style>

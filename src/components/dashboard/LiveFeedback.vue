@@ -18,19 +18,24 @@
     </template>
   </HeaderLayout>
   <DrawerRight />
-  <DashboardStudentFeedback />
+  <div class="row q-gutter-md">
+    <DashboardStudentFeedback class="col-xs-12 col-sm-5" />
+    <SurveyLive class="col-xs-12 col-sm" />
+  </div>
 </template>
 
 <script lang="ts">
 import HeaderLayout from "../layout/HeaderLayout.vue";
 import DrawerRight from "./DrawerRight.vue";
 import DashboardStudentFeedback from "./StudentFeedback.vue";
+import SurveyLive from "./SurveyLive.vue";
 
 export default {
   components: {
     HeaderLayout,
     DrawerRight,
     DashboardStudentFeedback,
+    SurveyLive,
   },
 };
 </script>
