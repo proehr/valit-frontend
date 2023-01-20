@@ -19,8 +19,8 @@
   </HeaderLayout>
   <DrawerRight />
   <div class="row q-gutter-md">
-    <div class="col-xs-12 col-sm"><DashboardStudentFeedback /></div>
-    <div class="col-xs-12 col-sm"><SurveyLive /></div>
+    <DashboardStudentFeedback class="col-xs-12 col-sm-5" />
+    <SurveyLive class="col-xs-12 col-sm" />
   </div>
 </template>
 

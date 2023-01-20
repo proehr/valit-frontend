@@ -1,12 +1,12 @@
 <template>
   <q-card>
-    <q-card-section class="q-pb-none">
-      <div class="text-subtitle2">Survey</div>
+    <q-card-section class="q-pb-md">
+      <div class="text-subtitle1">Survey</div>
     </q-card-section>
     <q-card-section class="q-pl-xs q-pr-md q-py-none">
       <apexchart
         type="bar"
-        height="300"
+        height="270"
         :options="chartOptions"
         :series="series"
       ></apexchart>
@@ -24,23 +24,25 @@ export default {
           data: [6, 3, 1, 5],
         },
       ],
-
       chartOptions: {
         chart: {
           type: "bar",
-          height: 300,
-          columnWidth: "10px",
           stacked: true,
-          // TODO: deactivate toolbar menu?
-          // toolbar: {
-          //   show: false,
-          // },
+          toolbar: {
+            show: false,
+          },
         },
-        colors: ["#23d188", "#374151"],
+        colors: [
+          "rgba(13, 193, 139, 1)",
+          "rgba(239, 70, 70, 1)",
+          "rgba(239, 70, 70, 1)",
+          "rgba(239, 70, 70, 1)",
+        ],
         plotOptions: {
           bar: {
             columnWidth: "20px",
             borderRadius: 6,
+            distributed: true,
             borderRadiusOnAllStackedSeries: true,
             dataLabels: {
               total: {
@@ -79,6 +81,7 @@ export default {
             style: {
               fontSize: "22px",
               fontWeight: 600,
+              fontFamily: "Rubik",
               color: "#1E2A3D",
             },
             offsetY: 6,
