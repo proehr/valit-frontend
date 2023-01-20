@@ -1,5 +1,5 @@
 <template>
-  <HeaderLayout title="Profile" />
+  <HeaderLayout :title="$t('profileProfile')" />
   <q-form
     @submit="onSubmit"
     greedy
@@ -11,13 +11,13 @@
   >
     <div class="row items-end q-gutter-y-xl">
       <div class="column col-xs-12 col-sm-6">
-        <div class="q-mb-md text-subtitle1">Your Data</div>
+        <div class="q-mb-md text-subtitle1">{{ $t('profileData') }}</div>
         <div class="col q-pb-md">
           <q-input
             outlined
             dense
             bg-color="white"
-            label="Title"
+            :label="$t('profileTitle')"
             v-model="title"
           />
         </div>
@@ -27,7 +27,7 @@
             dense
             bg-color="white"
             class="col q-pr-md"
-            label="First name"
+            :label="$t('profileFirstName')"
             v-model="fName"
           />
           <q-input
@@ -35,7 +35,7 @@
             dense
             bg-color="white"
             class="col"
-            label="Last name"
+            :label="$t('profileLastName')"
             v-model="lName"
           />
         </div>
@@ -45,7 +45,7 @@
             outlined
             dense
             bg-color="white"
-            label="Email"
+            :label="$t('profileEmail')"
             v-model="email"
           />
         </div>
@@ -54,7 +54,7 @@
             outlined
             dense
             bg-color="white"
-            label="Password"
+            :label="$t('profilePassword')"
             :type="isPwd ? 'password' : 'text'"
             v-model="password"
           >
@@ -90,17 +90,17 @@
         <div class="q-file col self-center file q-pt-md row q-gutter-x-sm">
           <q-file
             class="hidden"
-            label="Edit"
+            :label="$t('profileEdit')"
             accept="image/*"
             v-model="image"
             @rejected="onRejected"
             @update:model-value="updateFile()"
           />
-          <SecondaryButton label="Edit" @click="triggerQFile" />
+          <SecondaryButton :label="$t('profileEdit')" @click="triggerQFile" />
           <q-btn
             no-caps
             color="primary"
-            label="Remove"
+            :label="$t('profileRemove')"
             :class="{ disabled: !image }"
             @click="deleteImage"
           />
@@ -108,7 +108,7 @@
       </div>
     </div>
     <div class="q-pt-md">
-      <q-btn label="Save" no-caps type="submit" color="primary" />
+      <q-btn :label="$t('profileSave')" no-caps type="submit" color="primary" />
     </div>
   </q-form>
 </template>

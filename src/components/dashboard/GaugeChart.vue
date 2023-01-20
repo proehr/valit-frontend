@@ -2,7 +2,7 @@
   <q-card>
     <q-card-section class="q-pb-sm">
       <div class="row justify-between flex-center q-gutter-x-sm">
-        <div class="text-subtitle2 col-6">Course Rating</div>
+        <div class="text-subtitle2 col-6">{{ $t('gaugeCourseRating') }}</div>
         <q-select
           dense
           outlined
@@ -23,7 +23,7 @@
         />
       </div>
       <div class="text-center text-weight-medium text-grey-5 q-mt-sm">
-        of students are content with your teaching
+        {{ $t('gaugeCourseRatingText') }}
       </div>
     </q-card-section>
   </q-card>

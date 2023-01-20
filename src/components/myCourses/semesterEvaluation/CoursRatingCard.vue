@@ -1,7 +1,7 @@
 <template>
   <q-card>
     <q-card-section class="q-pb-none">
-      <div class="text-subtitle2">Course Rating</div>
+      <div class="text-subtitle2">{{ $t('semesterCourseRating') }}</div>
     </q-card-section>
     <q-card-section class="q-pl-xs q-pr-md q-py-none">
       <apexchart
