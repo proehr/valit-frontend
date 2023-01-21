@@ -1,9 +1,9 @@
 <template>
-  <q-card class="q-pa-sm">
+  <q-card class="q-pa-sm" id="capture">
     <!-- header -->
     <q-card-section class="row justify-between items-center">
       <div class="text-subtitle1">Student Feedback</div>
-      <q-btn icon="open_in_new" flat dense />
+      <q-btn icon="open_in_new" flat dense @click="handlePiPRequest" />
     </q-card-section>
 
     <!-- Speed -->
@@ -31,10 +31,28 @@
 
 <script lang="ts">
 import BarChart from "./BarChart.vue";
+import html2canvas from "html2canvas";
 
 export default {
   components: {
     BarChart,
+  },
+  mounted() {
+    // html2canvas(document.querySelector("#capture")!).then((canvas) => {
+    //   // document.body.appendChild(canvas);
+    //   console.log("canvas: ", canvas);
+    //   const video = document.querySelector("video");
+    //   if (video === null) {
+    //     return;
+    //   }
+    //   const stream = canvas.captureStream();
+    //   video.srcObject = stream;
+    //   console.log("video: ", video);
+    //   // video.requestPictureInPicture();
+    // });
+  },
+  setup() {
+    return {};
   },
   data() {
     return {
@@ -44,6 +62,39 @@ export default {
       negativeAudio: 8,
       positiveAudio: 2,
     };
+  },
+  methods: {
+    handlePiPRequest() {
+      html2canvas(document.querySelector("#capture")!).then((canvas) => {
+        const video = document.querySelector("#pip-target") as HTMLVideoElement;
+        if (video === null) {
+          return;
+        }
+
+        const stream = canvas.captureStream();
+        video.srcObject = stream;
+        video.addEventListener("loadedmetadata", () => {
+          this.enterPictureInPicture(video);
+        });
+      });
+    },
+
+    enterPictureInPicture(videoElement: HTMLVideoElement) {
+      if (
+        document.pictureInPictureEnabled &&
+        !videoElement.disablePictureInPicture
+      ) {
+        try {
+          if (document.pictureInPictureElement) {
+            document.exitPictureInPicture();
+          }
+
+          videoElement.requestPictureInPicture();
+        } catch (err) {
+          console.error(err);
+        }
+      }
+    },
   },
 };
 </script>

@@ -1,7 +1,8 @@
 <template>
-  <q-card>
-    <q-card-section class="q-pb-md">
+  <q-card class="q-pa-sm"  id="capture2">
+    <q-card-section class="row justify-between items-center">
       <div class="text-subtitle1">Survey</div>
+      <q-btn icon="open_in_new" flat dense @click="handlePiPRequest" />
     </q-card-section>
     <q-card-section class="q-pl-xs q-pr-md q-py-none">
       <apexchart
@@ -15,6 +16,7 @@
 </template>
 
 <script lang="ts">
+import html2canvas from "html2canvas";
 export default {
   data() {
     return {
@@ -100,6 +102,49 @@ export default {
         },
       },
     };
+  },
+  methods: {
+    handlePiPRequest() {
+      html2canvas(document.querySelector("#capture2")!).then((canvas) => {
+        const video = document.querySelector("#pip-target") as HTMLVideoElement;
+        if (video === null) {
+          return;
+        }
+
+        const stream = canvas.captureStream();
+        video.srcObject = stream;
+        video.addEventListener("loadedmetadata", () => {
+          // if (!document.pictureInPictureElement) {
+          //   video.requestPictureInPicture().catch((error) => {
+          //     // Video failed to enter Picture-in-Picture mode.
+          //   });
+          // } else {
+          //   this.isActivePiP = false;
+          //   document.exitPictureInPicture().catch((error) => {
+          //     // Video failed to leave Picture-in-Picture mode.
+          //   });
+          // }
+
+          this.enterPictureInPicture(video);
+        });
+      });
+    },
+
+    enterPictureInPicture(videoElement: HTMLVideoElement) {
+      if (
+        document.pictureInPictureEnabled &&
+        !videoElement.disablePictureInPicture
+      ) {
+        try {
+          if (document.pictureInPictureElement) {
+            document.exitPictureInPicture();
+          }
+          videoElement.requestPictureInPicture();
+        } catch (err) {
+          console.error(err);
+        }
+      }
+    },
   },
 };
 </script>

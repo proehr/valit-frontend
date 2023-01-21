@@ -21,6 +21,7 @@
   <div class="row q-gutter-md">
     <DashboardStudentFeedback class="col-xs-12 col-sm-5" />
     <SurveyLive class="col-xs-12 col-sm" />
+    <video id="pip-target" autoplay style="display: none"></video>
   </div>
 </template>
 
