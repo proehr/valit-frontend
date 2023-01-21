@@ -59,10 +59,14 @@
             <q-menu transition-show="jump-down" transition-hide="jump-up">
               <q-list separator style="min-width: 140px">
                 <q-item clickable @click="showEditCreateCourse = true">
-                  <q-item-section>{{ $t("mycoursesEditCourse") }}</q-item-section>
+                  <q-item-section>{{
+                    $t("mycoursesEditCourse")
+                  }}</q-item-section>
                 </q-item>
                 <q-item clickable>
-                  <q-item-section>{{ $t("mycoursesDeleteCourse") }}</q-item-section>
+                  <q-item-section>{{
+                    $t("mycoursesDeleteCourse")
+                  }}</q-item-section>
                 </q-item>
               </q-list>
             </q-menu>
@@ -90,8 +94,8 @@ const columns: QTableProps["columns"] = [
     required: true,
     label: "Name",
     align: "left",
-    field: row => row.name,
-    format: val => `${val}`,
+    field: (row) => row.name,
+    format: (val) => `${val}`,
     sortable: true,
     headerStyle: "font-weight: 600",
   },

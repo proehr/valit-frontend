@@ -38,7 +38,7 @@ import ShowAllAnswerModal from "../dialogs/ShowAllAnswerModal.vue";
 import { ref } from "vue";
 
 export default {
-  name: "EvalutionAnswer.vue",
+  name: "EvalutionSummary",
   components: { SecondaryButton, ShowAllAnswerModal },
   data() {
     return {

@@ -23,7 +23,7 @@
     <q-route-tab
       no-caps
       replace
-      :to="`/evaluation/${evaluationid}/summary`"
+      :to="`/courses/${$route.params.course_id}/evaluation/${$route.params.evaluation_id}/summary`"
       name="EvaluationSummary"
       label="Summary"
       :ripple="false"
@@ -32,7 +32,7 @@
     <q-route-tab
       no-caps
       replace
-      :to="`/evaluation/${evaluationid}/participant`"
+      :to="`/courses/${$route.params.course_id}/evaluation/${$route.params.evaluation_id}/participant`"
       name="EvaluationParticipant"
       label="Paticipant"
       :ripple="false"
@@ -41,7 +41,7 @@
     <q-route-tab
       no-caps
       replace
-      :to="`/evaluation/${evaluationid}/question`"
+      :to="`/courses/${$route.params.course_id}/evaluation/${$route.params.evaluation_id}/question`"
       name="EvaluationQuestion"
       label="Question"
       :ripple="false"
@@ -62,10 +62,10 @@
 import EvaluationSummary from "./EvaluationSummary.vue";
 import HeaderLayout from "../layout/HeaderLayout.vue";
 import EvaluationEditModal from "../dialogs/EvaluationEditModal.vue";
-
 import { ref } from "vue";
 
 export default {
+  name: "EvalutionDetail",
   components: { HeaderLayout, EvaluationSummary, EvaluationEditModal },
   setup() {
     return {

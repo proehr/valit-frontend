@@ -27,7 +27,15 @@
       </div>
     </template>
   </HeaderLayout>
-  <div class="q-my-md text-subtitle1">Semester Evaluation</div>
+  <div class="row justify-between">
+    <div class="q-my-md text-subtitle1">Semester Evaluation</div>
+    <div
+      class="q-my-md text-body2 cursor-pointer"
+      @click="goToSemesterEvaluation"
+    >
+      Show details
+    </div>
+  </div>
   <div class="row q-gutter-md">
     <CoursRatingCard class="col-xs-12 col-sm" />
     <StudentAttendanceCard class="col-xs-12 col-sm" />
@@ -119,28 +127,28 @@ export default {
         {
           name: "name",
           label: "Name",
-          field: row => row.name,
+          field: (row) => row.name,
           align: "left",
           headerStyle: "font-weight: 600",
         },
         {
           name: "numberParticipants",
           label: "Number of participants",
-          field: row => row.numberParticipants,
+          field: (row) => row.numberParticipants,
           align: "left",
           headerStyle: "font-weight: 600",
         },
         {
           name: "date",
           label: "Date",
-          field: row => row.date,
+          field: (row) => row.date,
           align: "left",
           headerStyle: "font-weight: 600",
         },
         {
           name: "rating",
           label: "Rating",
-          field: row => row.rating,
+          field: (row) => row.rating,
           align: "left",
           headerStyle: "font-weight: 600",
         },
@@ -152,7 +160,10 @@ export default {
       this.editCourseKey += 1;
     },
     handleRowClick(_evt: any, row: { id: any }, _index: any) {
-      this.$router.push(`/evaluation/${row.id}/summary`);
+      this.$router.push(`${this.$route.path}/evaluation/${row.id}/summary`);
+    },
+    goToSemesterEvaluation() {
+      this.$router.push(`${this.$route.path}/semester-evaluation`);
     },
   },
 };
