@@ -27,8 +27,8 @@
       </div>
     </template>
   </HeaderLayout>
-  <div class="row justify-between">
-    <div class="q-my-md text-subtitle1">Semester Evaluation</div>
+  <div class="row justify-between items-baseline">
+    <div class="q-my-md text-subtitle1">Semesterevaluation</div>
     <div
       class="q-my-md text-body2 cursor-pointer"
       @click="goToSemesterEvaluation"
@@ -163,7 +163,7 @@ export default {
       this.$router.push(`${this.$route.path}/evaluation/${row.id}/summary`);
     },
     goToSemesterEvaluation() {
-      this.$router.push(`${this.$route.path}/semester-evaluation`);
+      this.$router.push(`${this.$route.path}/semesterevaluation`);
     },
   },
 };

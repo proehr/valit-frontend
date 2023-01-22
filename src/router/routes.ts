@@ -57,7 +57,7 @@ const routes: RouteRecordRaw[] = [
         component: CoursDetail,
       },
       {
-        path: "courses/:course_id/semester-evaluation",
+        path: "courses/:course_id/semesterevaluation",
         name: "SemesterEvalutionDetail",
         component: SemesterEvaluationDetail,
         children: [

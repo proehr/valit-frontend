@@ -21,7 +21,7 @@
     <q-route-tab
       no-caps
       replace
-      :to="`/courses/${$route.params.course_id}/semester-evaluation/summary`"
+      :to="`/courses/${$route.params.course_id}/semesterevaluation/summary`"
       name="SemesterEvaluationSummary"
       label="Summary"
       :ripple="false"
@@ -29,7 +29,7 @@
     <q-route-tab
       no-caps
       replace
-      :to="`/courses/${$route.params.course_id}/semester-evaluation/participant`"
+      :to="`/courses/${$route.params.course_id}/semesterevaluation/participant`"
       name="SemesterEvaluationParticipant"
       label="Paticipant"
       :ripple="false"
