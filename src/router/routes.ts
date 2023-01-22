@@ -1,4 +1,4 @@
-import { RouteRecordRaw } from 'vue-router';
+import { RouteRecordRaw } from "vue-router";
 import BasisLayout from "../components/layout/BasisLayout.vue";
 import Dashboard from "../views/Dashboard.vue";
 import Login from "../views/Login.vue";
@@ -12,6 +12,9 @@ import EvaluationSummary from "../components/Evaluation/EvaluationSummary.vue";
 import Profile from "../views/Profile.vue";
 import LiveFeedbackStudent from "../views/student/LiveFeedback.vue";
 import EvaluationStudent from "../views/student/Evaluation.vue";
+import SemesterEvaluationDetail from "../components/Evaluation/SemesterEvaluationDetail.vue";
+import SemesterEvaluationSummary from "../components/Evaluation/SemesterEvaluationSummary.vue";
+import SemesterEvaluationParticipant from "../components/Evaluation/SemesterEvaluationParticipant.vue";
 
 const routes: RouteRecordRaw[] = [
   {
@@ -33,7 +36,7 @@ const routes: RouteRecordRaw[] = [
           {
             path: "overview",
             component: Overview,
-            name: "overview"
+            name: "overview",
           },
           {
             path: "live-feedback",
@@ -41,40 +44,63 @@ const routes: RouteRecordRaw[] = [
           },
           {
             path: "",
-            redirect: { name: "overview" }
-          }
+            redirect: { name: "overview" },
+          },
         ],
-      },
-      {
-        path: "courses/:coursid",
-        component: CoursDetail
       },
       {
         path: "courses",
         component: MyCourses,
       },
       {
-        path: "/evaluation/:evaluationid",
+        path: "courses/:course_id",
+        component: CoursDetail,
+      },
+      {
+        path: "courses/:course_id/semesterevaluation",
+        name: "SemesterEvalutionDetail",
+        component: SemesterEvaluationDetail,
+        children: [
+          {
+            path: "summary",
+            component: SemesterEvaluationSummary,
+            name: "SemesterEvalutionSummary",
+          },
+          {
+            path: "participant",
+            component: SemesterEvaluationParticipant,
+            name: "SemesterEvalutionParticipant",
+          },
+          {
+            path: "",
+            redirect: { name: "SemesterEvalutionSummary" },
+          },
+        ],
+      },
+      {
+        path: "courses/:course_id/evaluation/:evaluation_id",
         component: EvaluationDetail,
         children: [
           {
             path: "summary",
             component: EvaluationSummary,
-            name: "summary"
+            name: "EvaluationSummary",
           },
           {
             path: "participant",
             component: EvaluationSummary,
+            name: "EvaluationParticipant",
           },
           {
             path: "question",
             component: EvaluationSummary,
+            name: "EvaluationQuestion",
           },
           {
             path: "",
-            redirect: { name: "summary" },
+            redirect: { name: "EvaluationSummary" },
           },
-        ]
+        ],
       },
       {
         path: "/profile",
