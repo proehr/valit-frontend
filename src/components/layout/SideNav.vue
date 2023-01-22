@@ -1,4 +1,16 @@
 <template>
+  <q-header elevated>
+    <q-toolbar>
+      <q-btn
+        flat
+        round
+        @click="leftDrawerOpen = !leftDrawerOpen"
+        dense
+        icon="menu"
+      />
+    </q-toolbar>
+  </q-header>
+
   <q-drawer
     bordered
     show-if-above
