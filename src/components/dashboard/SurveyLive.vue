@@ -1,5 +1,5 @@
 <template>
-  <q-card class="q-pa-sm"  id="capture2">
+  <q-card class="q-pa-sm" id="capture-survey">
     <q-card-section class="row justify-between items-center">
       <div class="text-subtitle1">Survey</div>
       <q-btn icon="open_in_new" flat dense @click="handlePiPRequest" />
@@ -19,11 +19,14 @@
 import html2canvas from "html2canvas";
 export default {
   data() {
+    const data: number[] = [6, 3, 1, 5];
+    const highestVoteAmount: number = Math.max(...data);
+
     return {
       series: [
         {
           name: "Votes",
-          data: [6, 3, 1, 5],
+          data: data,
         },
       ],
       chartOptions: {
@@ -34,12 +37,10 @@ export default {
             show: false,
           },
         },
-        colors: [
-          "rgba(13, 193, 139, 1)",
-          "rgba(239, 70, 70, 1)",
-          "rgba(239, 70, 70, 1)",
-          "rgba(239, 70, 70, 1)",
-        ],
+        colors: data.map((voteAmount) => {
+          if (voteAmount === highestVoteAmount) return "rgba(13, 193, 139, 1)";
+          else return "rgba(55, 65, 81, 0.85)";
+        }),
         plotOptions: {
           bar: {
             columnWidth: "20px",
@@ -104,45 +105,59 @@ export default {
     };
   },
   methods: {
-    handlePiPRequest() {
-      html2canvas(document.querySelector("#capture2")!).then((canvas) => {
-        const video = document.querySelector("#pip-target") as HTMLVideoElement;
-        if (video === null) {
-          return;
-        }
-
-        const stream = canvas.captureStream();
-        video.srcObject = stream;
-        video.addEventListener("loadedmetadata", () => {
-          // if (!document.pictureInPictureElement) {
-          //   video.requestPictureInPicture().catch((error) => {
-          //     // Video failed to enter Picture-in-Picture mode.
-          //   });
-          // } else {
-          //   this.isActivePiP = false;
-          //   document.exitPictureInPicture().catch((error) => {
-          //     // Video failed to leave Picture-in-Picture mode.
-          //   });
-          // }
-
-          this.enterPictureInPicture(video);
+    async handlePiPRequest() {
+      const video = document.querySelector("#pip-target") as HTMLVideoElement;
+      if (!video || !document.pictureInPictureEnabled) return;
+      if (document.pictureInPictureElement) {
+        await document.exitPictureInPicture().then(() => {
+          video.pause();
+          video.srcObject = null;
         });
-      });
+        return;
+      }
+
+      const captureSurvey = document.querySelector("#capture-survey");
+      if (!captureSurvey) return;
+      html2canvas(captureSurvey as HTMLElement, { allowTaint: true }).then(
+        (canvas) => {
+          const stream = canvas.captureStream();
+          video.srcObject = stream;
+          video.addEventListener("loadedmetadata", () => {
+            try {
+              this.enterPictureInPicture(video);
+            } catch (error) {
+              console.error(error);
+            }
+          });
+
+          video.addEventListener("leavepictureinpicture", () => {
+            console.log("leavepictureinpicture");
+            video.pause();
+            video.srcObject = null;
+            video.removeEventListener("loadedmetadata", () => {}, true);
+            video.removeEventListener("leavepictureinpicture", () => {}, true);
+          });
+        }
+      );
     },
 
-    enterPictureInPicture(videoElement: HTMLVideoElement) {
-      if (
-        document.pictureInPictureEnabled &&
-        !videoElement.disablePictureInPicture
-      ) {
-        try {
-          if (document.pictureInPictureElement) {
-            document.exitPictureInPicture();
-          }
-          videoElement.requestPictureInPicture();
-        } catch (err) {
-          console.error(err);
-        }
+    async enterPictureInPicture(videoElement: HTMLVideoElement) {
+      try {
+        await videoElement
+          .requestPictureInPicture()
+          .then((pictureInPictureWindow) => {
+            console.log("Entered Picture-in-Picture mode");
+            pictureInPictureWindow.addEventListener(
+              "resize",
+              () => console.log("resized PiP"),
+              false
+            );
+          })
+          .catch((error) => {
+            console.error(error);
+          });
+      } catch (err) {
+        console.error(err);
       }
     },
   },
