@@ -1,5 +1,8 @@
 <template>
-  <q-card class="q-pb-lg full-width">
+    <EvaluationBarChart />
+ <div class="q-pt-xl">
+  <q-card class="q-pb-lg  full-width">
+    
     <q-card-section class="q-pt-lg q-px-lg">
       <div class="text-h6">
         2. What did you like today?
@@ -14,7 +17,6 @@
         10 answers
       </div>
     </q-card-section>
-
     <q-card-section class="q-py-sm q-px-lg">
       <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
     </q-card-section>
@@ -25,7 +27,10 @@
       <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
     </q-card-section>
   </q-card>
-
+</div>
+<div class="q-pt-xl">
+    <EvaluationPieChart />
+  </div>
   <ShowAllAnswerModal
     v-model="showAllEvaluationModal"
     :key="evaluationAllAnswerModalKey"
@@ -35,11 +40,13 @@
 <script lang="ts">
 import SecondaryButton from "../utils/SecondaryButton.vue";
 import ShowAllAnswerModal from "../dialogs/ShowAllAnswerModal.vue";
+import EvaluationBarChart from "./EvaluationBarChart.vue";
+import EvaluationPieChart from "./EvaluationPieChart.vue";
 import { ref } from "vue";
 
 export default {
   name: "EvalutionAnswer.vue",
-  components: { SecondaryButton, ShowAllAnswerModal },
+  components: { SecondaryButton, ShowAllAnswerModal ,EvaluationBarChart ,EvaluationPieChart},
   data() {
     return {
       text: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam.. nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,",

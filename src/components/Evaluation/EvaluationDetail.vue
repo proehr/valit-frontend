@@ -38,7 +38,7 @@
       :ripple="false"
     >
     </q-route-tab>
-    <q-route-tab
+    <!-- <q-route-tab
       no-caps
       replace
       :to="`/evaluation/${evaluationid}/question`"
@@ -46,7 +46,7 @@
       label="Question"
       :ripple="false"
     >
-    </q-route-tab>
+    </q-route-tab> -->
   </q-tabs>
   <q-separator class="q-mb-xl" />
   <router-view :key="$route.fullPath" />

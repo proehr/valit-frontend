@@ -12,7 +12,7 @@ import EvaluationSummary from "../components/Evaluation/EvaluationSummary.vue";
 import Profile from "../views/Profile.vue";
 import LiveFeedbackStudent from "../views/student/LiveFeedback.vue";
 import EvaluationStudent from "../views/student/Evaluation.vue";
-
+import EvaluationParticipant from "../components/Evaluation/EvaluationParticipant.vue";
 const routes: RouteRecordRaw[] = [
   {
     path: "/",
@@ -64,7 +64,7 @@ const routes: RouteRecordRaw[] = [
           },
           {
             path: "participant",
-            component: EvaluationSummary,
+            component: EvaluationParticipant,
           },
           {
             path: "question",
