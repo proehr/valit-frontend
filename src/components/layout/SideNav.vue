@@ -1,16 +1,14 @@
 <template>
-  <q-header elevated>
-    <q-toolbar>
-      <q-btn
-        flat
-        round
-        @click="leftDrawerOpen = !leftDrawerOpen"
-        dense
-        icon="menu"
-      />
-    </q-toolbar>
-  </q-header>
-
+  <q-toolbar>
+    <q-btn
+      class="text-grey-6 mobile-only-button"
+      flat
+      round
+      @click="leftDrawerOpen = !leftDrawerOpen"
+      dense
+      icon="menu"
+    />
+  </q-toolbar>
   <q-drawer
     bordered
     show-if-above
@@ -121,5 +119,10 @@ export default {
 .collapse-nav-button {
   top: 102px;
   right: -17px;
+}
+@media (min-width: 1000px) {
+  .mobile-only-button {
+    display: none;
+  }
 }
 </style>
