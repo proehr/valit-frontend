@@ -2,7 +2,7 @@
   <HeaderLayout
     class="q-my-xl"
     title="Media Programming"
-    primaryButtonTitle="Show QR Code"
+    :primaryButtonTitle="$t('liveFeedbackShowQR')"
   >
     <template v-slot:subTitle>
       <div class="row q-gutter-x-lg q-gutter-y-sm">
@@ -12,7 +12,7 @@
         </div>
         <div class="text-grey-6 flex items-center">
           <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
-          10/20 participants
+          10/20 {{ $t('liveFeedbackParticipants') }}
         </div>
       </div>
     </template>

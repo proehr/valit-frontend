@@ -53,7 +53,7 @@ export default {
           show: false,
         },
         xaxis: {
-          categories: ["Very bad", "Bad", "Neutral", "Good", "Very good"],
+          categories: [this.$t("courseRatingVB"), this.$t("courseRatingB"), this.$t("courseRatingN"), this.$t("courseRatingG"), this.$t("courseRatingVG")],
           labels: {
             style: {
               fontSize: "10px",

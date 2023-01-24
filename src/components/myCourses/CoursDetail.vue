@@ -1,7 +1,7 @@
 <template>
   <HeaderLayout
-    secondaryButtonTitle="Go to live"
-    primaryButtonTitle="Edit Course"
+    :secondaryButtonTitle="$t('liveFeedbackGoToLive')"
+    :primaryButtonTitle="$t('mycoursesEditCourse')"
     :title="course.name"
     @primaryActionClick="showEditCourse = true"
     @secondaryActionClick="$router.push('/dashboard/live-feedback')"
@@ -14,7 +14,7 @@
         </div>
         <div class="text-grey-6 flex items-center">
           <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
-          20 participants
+          20 {{ $t('liveFeedbackParticipants') }}
         </div>
         <div class="text-grey-6 flex items-center">
           <q-icon name="r_school" color="grey-5" class="q-mr-sm" />
@@ -33,7 +33,7 @@
       class="q-my-md text-body2 cursor-pointer"
       @click="goToSemesterEvaluation"
     >
-      Show details
+      {{ $t('liveFeedbackShowDetails') }}
     </div>
   </div>
   <div class="row q-gutter-md">
@@ -42,7 +42,7 @@
     <SuggestionsCard class="col-xs-12 col-sm-12 col-md" />
   </div>
 
-  <div class="q-mt-xl q-mb-md text-subtitle1">Recurrent Evaluations</div>
+  <div class="q-mt-xl q-mb-md text-subtitle1">{{ $t('courseDetailRecurrent') }}</div>
   <q-table
     row-key="name"
     :columns="columnsTable"
@@ -126,28 +126,28 @@ export default {
       return [
         {
           name: "name",
-          label: "Name",
+          label: this.$t("liveFeedbackTableName"),
           field: (row) => row.name,
           align: "left",
           headerStyle: "font-weight: 600",
         },
         {
           name: "numberParticipants",
-          label: "Number of participants",
+          label: this.$t("liveFeedbackTableNr"),
           field: (row) => row.numberParticipants,
           align: "left",
           headerStyle: "font-weight: 600",
         },
         {
           name: "date",
-          label: "Date",
+          label: this.$t("liveFeedbackTableDate"),
           field: (row) => row.date,
           align: "left",
           headerStyle: "font-weight: 600",
         },
         {
           name: "rating",
-          label: "Rating",
+          label: this.$t("liveFeedbackTableRating"),
           field: (row) => row.rating,
           align: "left",
           headerStyle: "font-weight: 600",
