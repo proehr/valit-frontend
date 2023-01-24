@@ -23,7 +23,6 @@
         </q-card-section>
       </q-card>
     </div>
-  
     <div class="q-pt-xl">
       <q-card class="q-pb-lg full-width">
         <q-card-section class="q-pt-lg q-px-lg">

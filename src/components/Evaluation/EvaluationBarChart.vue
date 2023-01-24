@@ -18,7 +18,6 @@
       </q-card-section>
     </q-card>
   </template>
-  
   <script lang="ts">
   export default {
     name: "EvalutionBarChart.vue",

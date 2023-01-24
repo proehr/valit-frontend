@@ -19,10 +19,7 @@
       </q-card-section>
     </q-card>
   </template>
-  
   <script lang="ts">
-  import { ref } from "vue";
-  
   export default {
     name: "EvaluationPieChart.vue",
     components: {},
