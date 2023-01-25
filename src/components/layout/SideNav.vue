@@ -1,10 +1,26 @@
 <template>
+  <q-page-sticky
+    class="mobile-only-button full-width z-top bg-grey-9"
+    position="top-left"
+  >
+    <q-toolbar class="float-left">
+      <q-btn
+        class="text-grey-2"
+        flat
+        round
+        @click="leftDrawerOpen = !leftDrawerOpen"
+        dense
+        icon="menu"
+      />
+    </q-toolbar>
+  </q-page-sticky>
   <q-drawer
     bordered
     show-if-above
     class="bg-grey-9"
     v-model="leftDrawerOpen"
     :mini="!leftDrawerOpen || miniState"
+    :breakpoint="999"
   >
     <q-scroll-area class="fit">
       <q-list>
@@ -109,5 +125,13 @@ export default {
 .collapse-nav-button {
   top: 102px;
   right: -17px;
+}
+@media (min-width: 1000px) {
+  .mobile-only-button {
+    display: none;
+  }
+}
+.q-page-sticky.row.flex-center.fixed-top-left.q-page-sticky--shrink.mobile-only-button.full-width.z-top.bg-grey-9 {
+  justify-content: flex-start;
 }
 </style>
