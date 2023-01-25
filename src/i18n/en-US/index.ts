@@ -35,5 +35,6 @@ export default {
   semesterCourseRating: "Course Rating",
   semesterStudentAttendance: "Student Attendance",
   semesterStudentAttendanceText: "of the registered students attended the course regularly",
-  semesterSuggestions: "Suggestions for improvement"
+  semesterSuggestions: "Suggestions for improvement",
+  participantSelect: "Participant"
 };

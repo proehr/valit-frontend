@@ -7,14 +7,14 @@ import MyCourses from "../components/myCourses/MyCourses.vue";
 import LiveFeedback from "../components/dashboard/LiveFeedback.vue";
 import Overview from "../components/dashboard/Overview.vue";
 import CoursDetail from "../components/myCourses/CoursDetail.vue";
-import EvaluationDetail from "../components/Evaluation/EvaluationDetail.vue";
-import EvaluationSummary from "../components/Evaluation/EvaluationSummary.vue";
+import EvaluationDetail from "../components/evaluation/recurrent/EvaluationDetail.vue";
+import EvaluationSummary from "../components/evaluation/answersSummary/Freetext.vue";
 import Profile from "../views/Profile.vue";
 import LiveFeedbackStudent from "../views/student/LiveFeedback.vue";
 import EvaluationStudent from "../views/student/Evaluation.vue";
-import SemesterEvaluationDetail from "../components/Evaluation/SemesterEvaluationDetail.vue";
-import SemesterEvaluationSummary from "../components/Evaluation/SemesterEvaluationSummary.vue";
-import SemesterEvaluationParticipant from "../components/Evaluation/SemesterEvaluationParticipant.vue";
+import SemesterEvaluationDetail from "../components/evaluation/semester/SemesterEvaluationDetail.vue";
+import SemesterEvaluationSummary from "../components/evaluation/semester/SemesterEvaluationSummary.vue";
+import SemesterEvaluationParticipant from "../components/evaluation/semester/SemesterEvaluationParticipant.vue";
 
 const routes: RouteRecordRaw[] = [
   {
