@@ -20,6 +20,7 @@
     class="bg-grey-9"
     v-model="leftDrawerOpen"
     :mini="!leftDrawerOpen || miniState"
+    :breakpoint="999"
   >
     <q-scroll-area class="fit">
       <q-list>
