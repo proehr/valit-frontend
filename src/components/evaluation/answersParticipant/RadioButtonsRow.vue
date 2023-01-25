@@ -1,0 +1,121 @@
+<template>
+  <q-card class="q-pb-lg full-width">
+    <q-card-section class="q-pt-lg q-px-lg">
+      <div class="text-subtitle1">
+        {{ question.question }}
+      </div>
+    </q-card-section>
+
+    <div :class="{ 'q-pt-sm q-px-xl q-pb-xl': $q.screen.gt.xs }">
+      <q-card-section
+        class="flex-center q-px-sm"
+        :class="{ 'q-px-xl': $q.screen.gt.xs }"
+      >
+        <div
+          class="flex justify-between full-width relative-position"
+          :class="{
+            'vertical-buttons-container content-between': $q.screen.lt.sm,
+          }"
+        >
+          <div
+            v-for="(answer, index) in question.answers"
+            class="relative-position"
+            :class="{ 'row q-gutter-x-md full-width': $q.screen.lt.sm }"
+          >
+            <q-radio
+              dense
+              class="cursor-inherit"
+              v-model="answerSelected"
+              :val="index"
+              :color="radioColor(index)"
+            />
+            <div :class="{ 'label absolute q-mt-sm': $q.screen.gt.xs }">
+              {{ answer }}
+            </div>
+          </div>
+          <q-separator
+            v-if="$q.screen.gt.xs"
+            class="separator absolute full-width"
+          />
+          <q-separator
+            v-if="$q.screen.lt.sm"
+            class="vertical-separator full-height absolute"
+            vertical
+          />
+        </div>
+      </q-card-section>
+    </div>
+  </q-card>
+</template>
+
+<script lang="ts">
+import { ref } from "vue";
+
+export default {
+  name: "RadioButtonsRow",
+  data() {
+    return {
+      answerSelected: ref(4),
+      question: {
+        question: this.$t("question"),
+        answers: [
+          "Stimme überhaupt nicht zu",
+          "Stimme nicht zu",
+          "Neutral",
+          "Stimme zu",
+          "Stimme voll und ganz zu",
+        ],
+      },
+    };
+  },
+  methods: {
+    radioColor(index: number) {
+      switch (index) {
+        case 0:
+          return "red-7";
+        case 1:
+          return "red-5";
+        case 2:
+          return "primary";
+        case 3:
+          return "secondary";
+        case 4:
+          return "accent";
+        default:
+          return "primary";
+      }
+    },
+  },
+};
+</script>
+
+<style lang="scss" scoped>
+.separator {
+  top: 50%;
+}
+
+.vertical-buttons-container {
+  height: 200px;
+}
+
+.vertical-separator {
+  bottom: 0;
+  left: 25px;
+}
+
+.label {
+  left: 50%;
+  width: 150px;
+  text-align: center;
+  transform: translate(-50%, 0);
+}
+
+:deep(.q-radio__bg) {
+  z-index: 100;
+  background: white;
+}
+
+:deep(.q-radio__inner:before) {
+  display: none;
+}
+</style>

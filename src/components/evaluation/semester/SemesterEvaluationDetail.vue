@@ -1,19 +1,14 @@
 <template>
-  <HeaderLayout
-    class="q-my-xl"
-    title="Evaluation kW 45"
-    primaryButtonTitle="Edit Evaluation"
-    @primaryActionClick="showEvaluationEditModal = true"
-  >
+  <HeaderLayout class="q-my-xl" title="Semesterevaluation">
     <template v-slot:subTitle>
       <div class="row q-gutter-lg">
         <div class="text-grey-6 flex items-center">
           <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
-          <div>10 / 20 participants</div>
+          <div>19 / 20 participants</div>
         </div>
         <div class="text-grey-6 flex items-center">
           <q-icon name="r_event" color="grey-5" class="q-mr-sm" />
-          07/11/2022
+          17/01/2023
         </div>
       </div>
     </template>
@@ -23,30 +18,19 @@
     <q-route-tab
       no-caps
       replace
-      :to="`/evaluation/${evaluationid}/summary`"
-      name="EvaluationSummary"
+      :to="`/courses/${$route.params.course_id}/semesterevaluation/summary`"
+      name="SemesterEvaluationSummary"
       label="Summary"
       :ripple="false"
-    >
-    </q-route-tab>
+    />
     <q-route-tab
       no-caps
       replace
-      :to="`/evaluation/${evaluationid}/participant`"
-      name="EvaluationParticipant"
+      :to="`/courses/${$route.params.course_id}/semesterevaluation/participant`"
+      name="SemesterEvaluationParticipant"
       label="Paticipant"
       :ripple="false"
-    >
-    </q-route-tab>
-    <!-- <q-route-tab
-      no-caps
-      replace
-      :to="`/evaluation/${evaluationid}/question`"
-      name="EvaluationQuestion"
-      label="Question"
-      :ripple="false"
-    >
-    </q-route-tab> -->
+    />
   </q-tabs>
   <q-separator class="q-mb-xl" />
   <router-view :key="$route.fullPath" />
@@ -59,13 +43,13 @@
 </template>
 
 <script lang="ts">
-import EvaluationSummary from "./EvaluationSummary.vue";
-import HeaderLayout from "../layout/HeaderLayout.vue";
-import EvaluationEditModal from "../dialogs/EvaluationEditModal.vue";
-
+import EvaluationSummary from "../answersSummary/Freetext.vue";
+import HeaderLayout from "../../layout/HeaderLayout.vue";
+import EvaluationEditModal from "../../dialogs/EvaluationEditModal.vue";
 import { ref } from "vue";
 
 export default {
+  name: "SemesterEvalutionDetail",
   components: { HeaderLayout, EvaluationSummary, EvaluationEditModal },
   setup() {
     return {

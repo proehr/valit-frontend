@@ -37,15 +37,13 @@
 </template>
 
 <script lang="ts">
-import SecondaryButton from "../utils/SecondaryButton.vue";
-import ShowAllAnswerModal from "../dialogs/ShowAllAnswerModal.vue";
-import EvaluationBarChart from "./EvaluationBarChart.vue";
-import EvaluationPieChart from "./EvaluationPieChart.vue";
+import SecondaryButton from "../../utils/SecondaryButton.vue";
+import ShowAllAnswerModal from "../../dialogs/ShowAllAnswerModal.vue";
 import { ref } from "vue";
 
 export default {
-  name: "EvalutionAnswer.vue",
-  components: { SecondaryButton, ShowAllAnswerModal ,EvaluationBarChart ,EvaluationPieChart},
+  name: "EvalutionSummary",
+  components: { SecondaryButton, ShowAllAnswerModal },
   data() {
     return {
       text: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam.. nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,",

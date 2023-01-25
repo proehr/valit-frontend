@@ -30,7 +30,7 @@
           labels: ["Yes", "NO"],
           chart: {
             type: "donut",
-           
+          
           },
   
           colors: ["rgba(13, 193, 139, 1)", "rgba(231, 55, 55, 1)"],
