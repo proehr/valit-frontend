@@ -12,8 +12,10 @@
       class="flex q-gutter-sm justify-end"
     >
       <SecondaryButton
-        v-if="secondaryButtonTitle"
+        v-if="secondaryButtonTitle || secondaryButtonIcon"
         :label="secondaryButtonTitle"
+        :icon="secondaryButtonIcon"
+        :tooltip="secondaryButtonTooltip"
         @click="$emit('secondaryActionClick')"
       />
       <q-btn
@@ -39,10 +41,16 @@ export default {
     subTitle: {
       type: String,
     },
+    primaryButtonTitle: {
+      type: String,
+    },
     secondaryButtonTitle: {
       type: String,
     },
-    primaryButtonTitle: {
+    secondaryButtonIcon: {
+      type: String,
+    },
+    secondaryButtonTooltip: {
       type: String,
     },
   },

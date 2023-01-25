@@ -3,6 +3,10 @@
     class="q-my-xl"
     title="Media Programming"
     primaryButtonTitle="Show QR Code"
+    @primaryActionClick="handleShowQRCode"
+    secondaryButtonIcon="r_picture_in_picture"
+    secondaryButtonTooltip="Open in Picture-in-Picture"
+    @secondaryActionClick="handlePiPRequest"
   >
     <template v-slot:subTitle>
       <div class="row q-gutter-x-lg q-gutter-y-sm">
@@ -18,24 +22,6 @@
     </template>
   </HeaderLayout>
   <DrawerRight />
-  <div class="row justify-end q-my-md">
-    <SecondaryButton
-      icon="r_picture_in_picture"
-      tooltip="Open in Picture-in-Picture"
-      class="q-mr-xs"
-      @click="handlePiPRequest"
-    >
-    </SecondaryButton>
-    <!-- <q-btn
-      icon="r_picture_in_picture"
-      flat
-      dense
-      class="bg-white col-sm-1"
-      @click=""
-    >
-      <q-tooltip>Open in Picture-in-Picture</q-tooltip></q-btn
-    > -->
-  </div>
   <div class="row q-gutter-md" id="capture">
     <StudentFeedbackLive class="col" />
     <SurveyLive class="col" />
@@ -59,7 +45,29 @@ export default {
     SurveyLive,
     SecondaryButton,
   },
+  mounted() {
+    const video = document.querySelector("#pip-target") as HTMLVideoElement;
+    if (!video) return;
+    video.addEventListener("leavepictureinpicture", () => {
+      console.log("leavepictureinpicture");
+      video.pause();
+      video.srcObject = null;
+    });
+  },
+  beforeUnmount() {
+    const video = document.querySelector("#pip-target") as HTMLVideoElement;
+    if (!video) return;
+    video.removeEventListener("leavepictureinpicture", () => {
+      console.log("leavepictureinpicture");
+      video.pause();
+      video.srcObject = null;
+    });
+  },
   methods: {
+    handleShowQRCode() {
+      // TODO: implement
+      console.log("Show QR-Code");
+    },
     async handlePiPRequest() {
       const video = document.querySelector("#pip-target") as HTMLVideoElement;
       if (!video || !document.pictureInPictureEnabled) return;
@@ -71,27 +79,22 @@ export default {
         return;
       }
 
-      const captureLiveFeature = document.querySelector("#capture");
+      const captureLiveFeature = document.getElementById("capture");
       if (!captureLiveFeature) return;
-      html2canvas(captureLiveFeature as HTMLElement, { allowTaint: true }).then(
-        (canvas) => {
-          const stream = canvas.captureStream();
-          video.srcObject = stream;
-          video.addEventListener("loadedmetadata", () => {
-            try {
-              this.enterPictureInPicture(video);
-            } catch (error) {
-              console.error(error);
-            }
-          });
-
-          video.addEventListener("leavepictureinpicture", () => {
-            console.log("leavepictureinpicture");
-            video.pause();
-            video.srcObject = null;
-          });
-        }
-      );
+      html2canvas(captureLiveFeature, {
+        allowTaint: true,
+        scale: 2,
+      }).then((canvas) => {
+        const stream = canvas.captureStream();
+        video.srcObject = stream;
+        video.addEventListener("loadedmetadata", () => {
+          try {
+            this.enterPictureInPicture(video);
+          } catch (error) {
+            console.error(error);
+          }
+        });
+      });
     },
 
     async enterPictureInPicture(videoElement: HTMLVideoElement) {
