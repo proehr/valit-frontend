@@ -1,4 +1,5 @@
 <template>
+  <h1>TODO: implement figma design semester evaluation summary</h1>
   <q-card class="q-pb-lg full-width">
     <q-card-section class="q-pt-lg q-px-lg">
       <div class="text-h6">
@@ -33,12 +34,12 @@
 </template>
 
 <script lang="ts">
-import SecondaryButton from "../utils/SecondaryButton.vue";
-import ShowAllAnswerModal from "../dialogs/ShowAllAnswerModal.vue";
+import SecondaryButton from "../../utils/SecondaryButton.vue";
+import ShowAllAnswerModal from "../../dialogs/ShowAllAnswerModal.vue";
 import { ref } from "vue";
 
 export default {
-  name: "EvalutionSummary",
+  name: "SemesterEvalutionSummary",
   components: { SecondaryButton, ShowAllAnswerModal },
   data() {
     return {
