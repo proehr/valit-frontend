@@ -6,7 +6,7 @@
       </q-card-section>
   
       <q-card-section class="row justify-center q-py-sm q-px-lg">
-        <div class="col-4">
+        <div class="col-3">
           <apexchart
             type="bar"
             height="200"

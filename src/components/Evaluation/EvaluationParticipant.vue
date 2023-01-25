@@ -1,17 +1,26 @@
 <template>
-    <div class="row q-col-gutter-md">
-      <q-select
-        outlined
-        dense
-        bg-color="white"
-        class="col-sm col-xs-6"
-        v-model="participantSelect"
-        :options="participant"
-      />
-      <q-pagination class="col-sm col-xs-6" v-model="current" :max="5" input />
-    </div>
+   
+    <div
+    class="row q-mb-xl q-col-gutter-lg"
+    :class="{ 'flex-center q-mb-lg': $q.screen.lt.sm }"
+  >
+    <q-select
+      outlined
+      dense
+      bg-color="white"
+      class="col-xs-12 col-sm-4 col-md-3"
+      option-label="name"
+      v-model="participant"
+      :options="participants"
+    />
+    <q-pagination
+      v-model="currentParticipant"
+      :max="5"
+      input
+    />
+  </div>
     <div class="q-pt-xl">
-      <EvaluationBarChart />
+      <RadioButtonsRow />
     </div>
     <div class="q-pt-xl">
       <q-card class="q-pb-lg full-width">
@@ -47,17 +56,19 @@
   <script lang="ts">
   import { ref } from "vue";
   import EvaluationBarChart from "./EvaluationBarChart.vue";
+  import RadioButtonsRow from "./answersParticipant/RadioButtonsRow.vue";
   
   export default {
     name: "EvalutionParticipant.vue",
-    components: { EvaluationBarChart },
+    components: { EvaluationBarChart, RadioButtonsRow },
     data() {
       return {
         text: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam.. nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,",
         dense: ref(false),
+        participant:["participant 1"],
         participantSelect: ref(null),
-        participant: ["participant1", "participant2"],
-        current: ref(3),
+        participants: ["participant 1", "participant2"],
+        currentParticipant: ref(3),
       };
     },
   };

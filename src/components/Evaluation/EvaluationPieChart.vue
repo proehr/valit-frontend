@@ -9,7 +9,7 @@
         <div class="text-grey-6 flex items-center">10 answers</div>
       </q-card-section>
       <q-card-section class="row flex justify-center q-py-sm">
-        <div class="col-3">
+        <div class="col-4 q-pl-xl">
           <apexchart
             type="donut"
             :options="chartOptions"
@@ -32,14 +32,13 @@
             type: "donut",
           
           },
-  
           colors: ["rgba(13, 193, 139, 1)", "rgba(231, 55, 55, 1)"],
           responsive: [
             {
               breakpoint:480,
               options: {
                 chart: {
-                  width: 400,
+                  width: 200,
                 },
                 legend: {
                   position: "bottom",
