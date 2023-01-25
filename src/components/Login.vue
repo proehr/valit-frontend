@@ -108,7 +108,7 @@ export default {
 
       this.isLoading = true;
       const { data, isLoading, isError, errorMessage } = await useFetch<User>(
-        "http://localhost:8080/api/auth/signin",
+        "http://localhost:8080/api/auth/signin-as-lecturer",
         {
           method: "POST",
           headers: {

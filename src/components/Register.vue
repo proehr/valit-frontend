@@ -198,9 +198,8 @@ export default {
       if (this.v$.$error) return;
 
       this.isLoading = true;
-      const { data, isLoading, isError, errorMessage } = await useFetch<User>(
-        "http://localhost:8080/api/auth/signup",
-        {
+      const { isError: isRegisterError, errorMessage: registerErrorMessage } =
+        await useFetch<User>("http://localhost:8080/api/auth/full-register", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -213,15 +212,40 @@ export default {
             password: this.password,
             accountType: USER_TYPE.LECTURER,
           }),
+        });
+
+      if (isRegisterError.value) {
+        this.isLoading = false;
+        this.nf.notify({
+          type: "negative",
+          message: this.$t(registerErrorMessage.value ?? "errorUnknown"),
+        });
+        return;
+      }
+
+      const {
+        data,
+        isError: isLoginError,
+        errorMessage: loginErrorMessage,
+      } = await useFetch<User>(
+        "http://localhost:8080/api/auth/signin-as-lecturer",
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            username: this.email,
+            password: this.password,
+          }),
         }
       );
 
-      this.isLoading = isLoading.value;
-      // this.isError = isError.value;
-      if (isError.value) {
+      this.isLoading = false;
+      if (isLoginError.value) {
         this.nf.notify({
           type: "negative",
-          message: this.$t(errorMessage.value ?? "errorUnknown"),
+          message: this.$t(loginErrorMessage.value ?? "errorUnknown"),
         });
         return;
       }
