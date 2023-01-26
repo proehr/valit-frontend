@@ -42,4 +42,23 @@ export default {
   formErrorEmail: "Ungültige Email-Adresse",
   formErrorMinLength: "Feld muss mindestens 6 Zeichen lang sein",
   formErrorPasswordMatch: "Passwörter stimmen nicht überein",
+
+  profileProfile: "Profil",
+  profileData: "Your Data",
+  profileTitle: "Titel",
+  profileFirstName: "Vorname",
+  profileLastName: "Nachname",
+  profileEmail: "Email",
+  profilePassword: "Passwort",
+  profileEdit: "Ändern",
+  profileRemove: "Entfernen",
+  profileSave: "Speichern",
+  gaugeCourseRating: "Kurs Bewertung",
+  gaugeCourseRatingText: "der Studierenden sind mit Ihrem Unterricht zufrieden",
+  lineNrDialIns: "Anzahl der Einwahlen",
+  semesterCourseRating: "Kurs Bewertung",
+  semesterStudentAttendance: "Anwesenheit der Studierenden",
+  semesterStudentAttendanceText: "der eingeschriebenen Studenten besuchten regelmäßig den Kurs",
+  semesterSuggestions: "Vorschläge für Verbesserungen",
+  participantSelect: "Teilnehmer"
 };

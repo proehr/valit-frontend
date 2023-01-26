@@ -33,12 +33,12 @@
 </template>
 
 <script lang="ts">
-import SecondaryButton from "../utils/SecondaryButton.vue";
-import ShowAllAnswerModal from "../dialogs/ShowAllAnswerModal.vue";
+import SecondaryButton from "../../utils/SecondaryButton.vue";
+import ShowAllAnswerModal from "../../dialogs/ShowAllAnswerModal.vue";
 import { ref } from "vue";
 
 export default {
-  name: "EvalutionAnswer.vue",
+  name: "EvalutionSummary",
   components: { SecondaryButton, ShowAllAnswerModal },
   data() {
     return {

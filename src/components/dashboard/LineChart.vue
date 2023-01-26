@@ -2,7 +2,7 @@
   <q-card>
     <q-card-section class="q-pb-sm">
       <div class="row justify-between flex-center q-gutter-x-md">
-        <div class="text-subtitle2 col">Number of dial ins</div>
+        <div class="text-subtitle2 col">{{ $t('lineNrDialIns') }}</div>
         <q-select
           dense
           outlined

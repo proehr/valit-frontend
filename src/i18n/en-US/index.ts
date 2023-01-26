@@ -42,4 +42,23 @@ export default {
   formErrorEmail: "invalid email address",
   formErrorMinLength: "field must be at least 6 characters long",
   formErrorPasswordMatch: "passwords do not match",
+
+  profileProfile: "Profil",
+  profileData: "Your Data",
+  profileTitle: "Title",
+  profileFirstName: "Last Name",
+  profileLastName: "Last Name",
+  profileEmail: "Email",
+  profilePassword: "Password",
+  profileEdit: "Edit",
+  profileRemove: "Remove",
+  profileSave: "Save",
+  gaugeCourseRating: "Course Rating",
+  gaugeCourseRatingText: "of students are content with your teaching",
+  lineNrDialIns: "Number of dial ins",
+  semesterCourseRating: "Course Rating",
+  semesterStudentAttendance: "Student Attendance",
+  semesterStudentAttendanceText: "of the registered students attended the course regularly",
+  semesterSuggestions: "Suggestions for improvement",
+  participantSelect: "Participant"
 };
