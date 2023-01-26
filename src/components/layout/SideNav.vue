@@ -97,7 +97,8 @@ export default {
       this.user = JSON.parse(userStringFromLocalStorage);
       return;
     }
-    this.$router.push("/login");
+    // TODO: redirect to login page, if no user was found
+    // this.$router.push("/login");
   },
   data() {
     return {
