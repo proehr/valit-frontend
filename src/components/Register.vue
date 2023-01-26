@@ -122,7 +122,7 @@ import {
   sameAs,
   helpers,
 } from "@vuelidate/validators";
-import { User, USER_TYPE } from "./models";
+import { User, USER_TYPE } from "../models/user";
 import { useFetch } from "src/hooks/useFetch";
 
 export default {
@@ -158,34 +158,34 @@ export default {
   validations() {
     return {
       firstName: {
-        required: helpers.withMessage(this.$t("formErrorRequired"), required),
+        required: helpers.withMessage(this.$t("form.required"), required),
       },
       lastName: {
-        required: helpers.withMessage(this.$t("formErrorRequired"), required),
+        required: helpers.withMessage(this.$t("form.required"), required),
       },
       email: {
-        required: helpers.withMessage(this.$t("formErrorRequired"), required),
-        email: helpers.withMessage(this.$t("formErrorEmail"), email),
+        required: helpers.withMessage(this.$t("form.required"), required),
+        email: helpers.withMessage(this.$t("form.email"), email),
       },
       password: {
-        required: helpers.withMessage(this.$t("formErrorRequired"), required),
+        required: helpers.withMessage(this.$t("form.required"), required),
         minLength: helpers.withMessage(
-          this.$t("formErrorMinLength"),
+          this.$t("form.minLength"),
           minLength(6)
         ),
         sameAsPassword: helpers.withMessage(
-          this.$t("formErrorPasswordMatch"),
+          this.$t("form.passwordMatch"),
           sameAs(this.passwordRepeat)
         ),
       },
       passwordRepeat: {
-        required: helpers.withMessage(this.$t("formErrorRequired"), required),
+        required: helpers.withMessage(this.$t("form.required"), required),
         minLength: helpers.withMessage(
-          this.$t("formErrorMinLength"),
+          this.$t("form.minLength"),
           minLength(6)
         ),
         sameAsPassword: helpers.withMessage(
-          this.$t("formErrorPasswordMatch"),
+          this.$t("form.passwordMatch"),
           sameAs(this.password)
         ),
       },

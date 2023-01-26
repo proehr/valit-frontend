@@ -28,20 +28,24 @@ export default {
   mycoursesEditCourse: "Editieren",
   mycoursesDeleteCourse: "Löschen",
 
-  errorUnknown: "Ein unbekannter Fehler ist aufgetreten",
+  error: {
+    unknown: "Ein unbekannter Fehler ist aufgetreten",
+    emailTaken: "Diese Email ist bereits vergeben",
+    code: {
+      400: "Fehlerhafte Anfrage (400)",
+      401: "Nicht autorisiert (401)",
+      403: "Zugriff verweigert (403)",
+      404: "Nicht gefunden (404)",
+      500: "Interner Server Fehler (500)",
+    },
+  },
 
-  errorCode400: "Fehlerhafte Anfrage (400)",
-  errorCode401: "Nicht autorisiert (401)",
-  errorCode403: "Zugriff verweigert (403)",
-  errorCode404: "Nicht gefunden (404)",
-  errorCode500: "Interner Server Fehler (500)",
-
-  errorEmailTaken: "Diese Email ist bereits vergeben",
-
-  formErrorRequired: "Pflichtfeld",
-  formErrorEmail: "Ungültige Email-Adresse",
-  formErrorMinLength: "Feld muss mindestens 6 Zeichen lang sein",
-  formErrorPasswordMatch: "Passwörter stimmen nicht überein",
+  form: {
+    required: "Pflichtfeld",
+    email: "Ungültige Email-Adresse",
+    minLength: "Feld muss mindestens 6 Zeichen lang sein",
+    passwordMatch: "Passwörter stimmen nicht überein",
+  },
 
   profileProfile: "Profil",
   profileData: "Your Data",
@@ -58,7 +62,8 @@ export default {
   lineNrDialIns: "Anzahl der Einwahlen",
   semesterCourseRating: "Kurs Bewertung",
   semesterStudentAttendance: "Anwesenheit der Studierenden",
-  semesterStudentAttendanceText: "der eingeschriebenen Studenten besuchten regelmäßig den Kurs",
+  semesterStudentAttendanceText:
+    "der eingeschriebenen Studenten besuchten regelmäßig den Kurs",
   semesterSuggestions: "Vorschläge für Verbesserungen",
-  participantSelect: "Teilnehmer"
+  participantSelect: "Teilnehmer",
 };

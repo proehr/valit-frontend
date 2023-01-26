@@ -28,20 +28,24 @@ export default {
   mycoursesEditCourse: "Edit Course",
   mycoursesDeleteCourse: "Delete Course",
 
-  errorUnknown: "An unknown error has occurred",
+  error: {
+    unknown: "An unknown error has occurred",
+    emailTaken: "This email is already taken",
+    code: {
+      400: "Bad request (400)",
+      401: "Unauthorized (401)",
+      403: "Forbidden (403)",
+      404: "Not found (404)",
+      500: "Internal server error (500)",
+    },
+  },
 
-  errorCode400: "Bad request (400)",
-  errorCode401: "Unauthorized (401)",
-  errorCode403: "Forbidden (403)",
-  errorCode404: "Not found (404)",
-  errorCode500: "Internal server error (500)",
-
-  errorEmailTaken: "This email is already taken",
-
-  formErrorRequired: "required",
-  formErrorEmail: "invalid email address",
-  formErrorMinLength: "field must be at least 6 characters long",
-  formErrorPasswordMatch: "passwords do not match",
+  form: {
+    required: "required",
+    email: "invalid email address",
+    minLength: "field must be at least 6 characters long",
+    passwordMatch: "passwords do not match",
+  },
 
   profileProfile: "Profil",
   profileData: "Your Data",
@@ -58,7 +62,8 @@ export default {
   lineNrDialIns: "Number of dial ins",
   semesterCourseRating: "Course Rating",
   semesterStudentAttendance: "Student Attendance",
-  semesterStudentAttendanceText: "of the registered students attended the course regularly",
+  semesterStudentAttendanceText:
+    "of the registered students attended the course regularly",
   semesterSuggestions: "Suggestions for improvement",
-  participantSelect: "Participant"
+  participantSelect: "Participant",
 };

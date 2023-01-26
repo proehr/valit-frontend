@@ -78,7 +78,7 @@
 <script lang="ts">
 import { useUserStore } from "src/stores/user";
 import { useRoute } from "vue-router";
-import { User } from "src/components/models";
+import { User } from "../../models/user";
 
 export default {
   name: "sideNav",

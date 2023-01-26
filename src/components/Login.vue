@@ -75,7 +75,7 @@
 import { useQuasar } from "quasar";
 import { useUserStore } from "../stores/user";
 import { useFetch } from "../hooks/useFetch";
-import { User } from "./models";
+import { User } from "../models/user";
 export default {
   name: "login",
   components: {},

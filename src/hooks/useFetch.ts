@@ -31,7 +31,7 @@ export const useFetch = async <T>(
           state.errorMessage = (await response.json()).message;
         } catch (error: unknown) {
           if (error instanceof Error) {
-            state.errorMessage = `errorCode${response.status}`;
+            state.errorMessage = `error.code.${response.status}`;
           }
         }
       }
@@ -40,7 +40,7 @@ export const useFetch = async <T>(
     } catch (error: unknown) {
       if (error instanceof Error) {
         state.isError = true;
-        state.errorMessage = state.errorMessage ?? "errorCode500";
+        state.errorMessage = state.errorMessage ?? "error.code.500";
         // throw new Error(error.message);
       }
     } finally {
