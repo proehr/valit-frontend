@@ -12,7 +12,7 @@ export default { components: {} };
 
 <style scoped lang="scss">
 .backround-image {
-  width: 100vw;
+  width: 100%;
   min-height: 20vh;
   // background-image: url("../../assets/images/login-image-student.png");
   // background-repeat: no-repeat;
