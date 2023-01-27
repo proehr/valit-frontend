@@ -12,6 +12,7 @@ import EvaluationSummary from "../components/evaluation/answersSummary/Freetext.
 import Profile from "../views/Profile.vue";
 import LiveFeedbackStudent from "../views/student/LiveFeedback.vue";
 import EvaluationStudent from "../views/student/Evaluation.vue";
+import Register from "../views/Register.vue";
 import SemesterEvaluationDetail from "../components/evaluation/semester/SemesterEvaluationDetail.vue";
 import SemesterEvaluationSummary from "../components/evaluation/semester/SemesterEvaluationSummary.vue";
 import SemesterEvaluationParticipant from "../components/evaluation/semester/SemesterEvaluationParticipant.vue";
@@ -24,6 +25,10 @@ const routes: RouteRecordRaw[] = [
   {
     path: "/login",
     component: Login,
+  },
+  {
+    path: "/register",
+    component: Register,
   },
   {
     path: "/",

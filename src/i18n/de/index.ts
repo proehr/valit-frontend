@@ -1,10 +1,18 @@
 export default {
-  loginSignin: "Bei Valit einloggen",
-  loginSignup: "Sie haben keinen Account?",
-  loginSignupclick: "Registrieren Sie sich hier",
-  loginPassword: "Passwort",
-  loginEmail: "Email",
+  loginSignIn: "Bei Valit einloggen",
+  loginSignUp: "Sie haben keinen Account?",
+  loginSignUpClick: "Registrieren Sie sich hier",
   loginRememberme: "Angemeldet bleiben",
+  register: "Registrieren",
+  title: "Titel",
+  firstName: "Vorname",
+  lastName: "Nachname",
+  email: "Email",
+  password: "Passwort",
+  passwordRepeat: "Passwort wiederholen",
+  registerSignUp: "Erstellen Sie einen Account",
+  registerSignIn: "Sie haben bereits einen Account?",
+  registerSignInClick: "Melden Sie sich hier an",
   sidenavMycourses: "Meine Kurse",
   overviewWelcome: "Willkommen",
   tabsOverview: "Überblick",
@@ -19,6 +27,26 @@ export default {
   mycourseSemester: "Semester",
   mycoursesEditCourse: "Editieren",
   mycoursesDeleteCourse: "Löschen",
+
+  error: {
+    unknown: "Ein unbekannter Fehler ist aufgetreten",
+    emailTaken: "Diese Email ist bereits vergeben",
+    code: {
+      400: "Fehlerhafte Anfrage (400)",
+      401: "Nicht autorisiert (401)",
+      403: "Zugriff verweigert (403)",
+      404: "Nicht gefunden (404)",
+      500: "Interner Server Fehler (500)",
+    },
+  },
+
+  form: {
+    required: "Pflichtfeld",
+    email: "Ungültige Email-Adresse",
+    minLength: "Feld muss mindestens 6 Zeichen lang sein",
+    passwordMatch: "Passwörter stimmen nicht überein",
+  },
+
   profileProfile: "Profil",
   profileData: "Your Data",
   profileTitle: "Titel",
@@ -34,7 +62,8 @@ export default {
   lineNrDialIns: "Anzahl der Einwahlen",
   semesterCourseRating: "Kurs Bewertung",
   semesterStudentAttendance: "Anwesenheit der Studierenden",
-  semesterStudentAttendanceText: "der eingeschriebenen Studenten besuchten regelmäßig den Kurs",
+  semesterStudentAttendanceText:
+    "der eingeschriebenen Studenten besuchten regelmäßig den Kurs",
   semesterSuggestions: "Vorschläge für Verbesserungen",
-  participantSelect: "Teilnehmer"
+  participantSelect: "Teilnehmer",
 };
