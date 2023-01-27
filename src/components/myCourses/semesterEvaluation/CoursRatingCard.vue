@@ -1,7 +1,7 @@
 <template>
-  <q-card>
+  <q-card class="flex full-height column">
     <q-card-section class="q-pb-none">
-      <div class="text-subtitle2">{{ $t('semesterCourseRating') }}</div>
+      <div class="text-subtitle2">{{ $t("semesterCourseRating") }}</div>
     </q-card-section>
     <q-card-section class="q-pl-xs q-pr-md q-py-none">
       <apexchart
@@ -32,7 +32,7 @@ export default {
           },
         },
         colors: [
-          "rgba(231, 55, 55, 1)",
+          "rgba(239, 70, 70, 1)",
           "rgba(255, 98, 98,1)",
           "rgba(68, 75, 243, 1)",
           "rgba(13, 193, 139, 1)",

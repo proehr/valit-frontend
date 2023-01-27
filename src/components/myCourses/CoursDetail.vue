@@ -36,10 +36,16 @@
       Show details
     </div>
   </div>
-  <div class="row q-gutter-md">
-    <CoursRatingCard class="col-xs-12 col-sm" />
-    <StudentAttendanceCard class="col-xs-12 col-sm" />
-    <SuggestionsCard class="col-xs-12 col-sm-12 col-md" />
+  <div class="row q-col-gutter-md">
+    <div class="col-xs-12 col-sm">
+      <CoursRatingCard />
+    </div>
+    <div class="col-xs-12 col-sm">
+      <StudentAttendanceCard />
+    </div>
+    <div class="col-xs-12 col-sm-12 col-md">
+      <SuggestionsCard />
+    </div>
   </div>
 
   <div class="q-mt-xl q-mb-md text-subtitle1">Recurrent Evaluations</div>
