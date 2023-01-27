@@ -8,7 +8,7 @@ import LiveFeedback from "../components/dashboard/LiveFeedback.vue";
 import Overview from "../components/dashboard/Overview.vue";
 import CoursDetail from "../components/myCourses/CoursDetail.vue";
 import EvaluationDetail from "../components/evaluation/recurrent/EvaluationDetail.vue";
-import EvaluationSummary from "../components/evaluation/answersSummary/Freetext.vue";
+import EvaluationSummary from "../components/evaluation/recurrent/EvaluationSummary.vue";
 import Profile from "../views/Profile.vue";
 import LiveFeedbackStudent from "../views/student/LiveFeedback.vue";
 import EvaluationStudent from "../views/student/Evaluation.vue";

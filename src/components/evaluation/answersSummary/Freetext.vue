@@ -1,8 +1,8 @@
 <template>
-  <q-card class="q-pb-lg full-width">
-    <q-card-section class="q-pt-lg q-px-lg">
+  <q-card class="q-my-xl q-pa-lg">
+    <q-card-section>
       <div class="text-h6">
-        2. What did you like today?
+        {{ evaluation.question }}
         <SecondaryButton
           v-close-popup
           label="Show all"
@@ -11,24 +11,22 @@
         />
       </div>
       <div class="text-body1 text-grey-6 q-mt-xs flex items-center">
-        10 answers
+        {{ evaluation.answers.length }} answers
       </div>
     </q-card-section>
 
-    <q-card-section class="q-py-sm q-px-lg">
-      <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
-    </q-card-section>
-    <q-card-section class="q-py-sm q-px-lg">
-      <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
-    </q-card-section>
-    <q-card-section class="q-py-sm q-px-lg">
-      <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ text }}</div>
+    <q-card-section
+      v-for="answer in evaluation.answers.slice(0, 3)"
+      class="q-py-sm q-px-lg"
+    >
+      <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ answer }}</div>
     </q-card-section>
   </q-card>
 
   <ShowAllAnswerModal
     v-model="showAllEvaluationModal"
     :key="evaluationAllAnswerModalKey"
+    :evaluation="evaluation"
   />
 </template>
 
@@ -38,12 +36,17 @@ import ShowAllAnswerModal from "../../dialogs/ShowAllAnswerModal.vue";
 import { ref } from "vue";
 
 export default {
-  name: "EvalutionSummary",
+  name: "FreeText",
+  props: {
+    evaluation: {
+      type: Object,
+      required: true,
+    },
+  },
   components: { SecondaryButton, ShowAllAnswerModal },
   data() {
     return {
-      text: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam.. nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,",
-      dense: ref(false),
+      dense: false,
       showAllEvaluationModal: ref(false),
       evaluationAllAnswerModalKey: 0,
     };
