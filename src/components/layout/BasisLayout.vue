@@ -33,5 +33,10 @@ export default { components: { SideNav } };
     padding-left: $space-base * 3;
     padding-right: $space-base * 3;
   }
+
+  @media (min-width: $breakpoint-lg) {
+    padding-left: $space-base * 4;
+    padding-right: $space-base * 4;
+  }
 }
 </style>
