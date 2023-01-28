@@ -1,5 +1,7 @@
 <template>
-  <div class="relative-position row items-start justify-center q-px-lg q-py-xl">
+  <div
+    class="background-container relative-position row items-start justify-center q-px-lg q-py-xl"
+  >
     <div class="backround-image absolute-top"></div>
     <div class="background absolute-bottom"></div>
     <slot></slot>
@@ -11,8 +13,12 @@ export default { components: {} };
 </script>
 
 <style scoped lang="scss">
+.background-container {
+  flex: 1 1 auto;
+  min-height: 100vh;
+}
 .backround-image {
-  width: 100vw;
+  width: 100%;
   min-height: 20vh;
   // background-image: url("../../assets/images/login-image-student.png");
   // background-repeat: no-repeat;
