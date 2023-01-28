@@ -182,21 +182,13 @@ export default {
 </script>
 
 <style scoped lang="scss">
-@media all and (max-width: $breakpoint-sm-max){
-  .login-card {
-    width: 96%;
-    min-width: 300px;
-    max-width: 1024px;
-    height: 100%;
-  }
-}
+.login-card {
+  flex: 1 1 auto;
 
-@media all and (min-width: $breakpoint-sm-min){
-    .login-card {
-    width: 96%;
-    min-width: 300px;
-    max-width: 1024px;
-  }
+  width: 96%;
+  min-width: 300px;
+  max-width: 1024px;
+  min-height: 100%;
 }
 
 :deep(.qrcode-stream-overlay) {
@@ -204,5 +196,4 @@ export default {
   align-items: center;
   justify-content: center;
 }
-
 </style>
