@@ -58,7 +58,7 @@
 
     <!-- render camera error -->
     <q-card-section v-if="qrError">
-      <p class="text-subtitle1 text-red">tt</p>
+      <p class="text-subtitle1 text-red">{{qrError}}</p>
     </q-card-section>
 
     <!-- render QR code result -->
