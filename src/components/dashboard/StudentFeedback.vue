@@ -1,7 +1,7 @@
 <template>
-  <q-card class="q-pa-sm" id="capture-feedback">
+  <q-card class="full-height q-pa-xs">
     <!-- header -->
-    <q-card-section class="row justify-between items-center">
+    <q-card-section>
       <div class="text-subtitle1">Student Feedback</div>
     </q-card-section>
 
@@ -47,8 +47,4 @@ export default {
 };
 </script>
 
-<style scoped lang="scss">
-#capture-feedback {
-  box-shadow: none;
-}
-</style>
+<style scoped lang="scss"></style>

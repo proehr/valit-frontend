@@ -1,6 +1,6 @@
 <template>
-  <q-card class="q-pa-sm" id="capture-survey">
-    <q-card-section class="row justify-between items-center">
+  <q-card class="full-height q-pa-xs">
+    <q-card-section>
       <div class="text-subtitle1">Survey</div>
     </q-card-section>
     <q-card-section class="q-pl-xs q-pr-md q-py-none">
@@ -42,7 +42,7 @@ export default {
         plotOptions: {
           bar: {
             columnWidth: "20px",
-            borderRadius: 6,
+            borderRadius: 4,
             distributed: true,
             borderRadiusOnAllStackedSeries: true,
             dataLabels: {
@@ -105,8 +105,4 @@ export default {
 };
 </script>
 
-<style scoped lang="scss">
-#capture-survey {
-  box-shadow: none;
-}
-</style>
+<style scoped lang="scss"></style>

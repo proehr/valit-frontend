@@ -2,11 +2,11 @@
   <HeaderLayout
     class="q-my-xl"
     title="Media Programming"
-    primaryButtonTitle="Show QR Code"
-    @primaryActionClick="handleShowQRCode"
     secondaryButtonIcon="r_picture_in_picture"
     secondaryButtonTooltip="Open in Picture-in-Picture"
+    primaryButtonTitle="Show QR Code"
     @secondaryActionClick="handlePiPRequest"
+    @primaryActionClick="handleShowQRCode"
   >
     <template v-slot:subTitle>
       <div class="row q-gutter-x-lg q-gutter-y-sm">
@@ -22,9 +22,13 @@
     </template>
   </HeaderLayout>
   <DrawerRight />
-  <div class="row q-gutter-md" id="capture">
-    <StudentFeedbackLive class="col" />
-    <SurveyLive class="col" />
+  <div class="row q-col-gutter-md" id="capture">
+    <div class="col-xs-12 col-sm-5">
+      <StudentFeedbackLive />
+    </div>
+    <div class="col-xs-12 col-sm">
+      <SurveyLive />
+    </div>
   </div>
   <video id="pip-target" autoplay style="display: none"></video>
 </template>
@@ -84,7 +88,7 @@ export default {
       html2canvas(captureLiveFeature, {
         allowTaint: true,
         scale: 2,
-      }).then((canvas) => {
+      }).then((canvas: { captureStream: () => any }) => {
         const stream = canvas.captureStream();
         video.srcObject = stream;
         video.addEventListener("loadedmetadata", () => {
