@@ -1,7 +1,7 @@
 <template>
-  <q-card class="flex column">
+  <q-card class="flex column full-height">
     <q-card-section>
-      <div class="text-subtitle2">{{ $t('semesterSuggestions') }}</div>
+      <div class="text-subtitle2">{{ $t("semesterSuggestions") }}</div>
     </q-card-section>
     <q-card-section class="q-pt-none" style="flex-grow: 1">
       <q-carousel

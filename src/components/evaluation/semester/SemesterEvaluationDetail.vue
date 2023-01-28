@@ -43,14 +43,13 @@
 </template>
 
 <script lang="ts">
-import EvaluationSummary from "../answersSummary/Freetext.vue";
 import HeaderLayout from "../../layout/HeaderLayout.vue";
 import EvaluationEditModal from "../../dialogs/EvaluationEditModal.vue";
 import { ref } from "vue";
 
 export default {
   name: "SemesterEvalutionDetail",
-  components: { HeaderLayout, EvaluationSummary, EvaluationEditModal },
+  components: { HeaderLayout, EvaluationEditModal },
   setup() {
     return {
       showEvaluationEditModal: ref(false),

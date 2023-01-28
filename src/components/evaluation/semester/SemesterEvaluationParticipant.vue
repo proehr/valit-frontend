@@ -19,18 +19,18 @@
       input
     />
   </div>
-  <RadioButtonsRow />
+  <div class="q-mt-md q-gutter-y-lg">
+    <RadioButtonsRow />
+  </div>
 </template>
 
 <script lang="ts">
-import SecondaryButton from "../../utils/SecondaryButton.vue";
-import ShowAllAnswerModal from "../../dialogs/ShowAllAnswerModal.vue";
 import { ref } from "vue";
 import RadioButtonsRow from "../answersParticipant/RadioButtonsRow.vue";
 
 export default {
   name: "SemesterEvalutionSummary",
-  components: { SecondaryButton, ShowAllAnswerModal, RadioButtonsRow },
+  components: { RadioButtonsRow },
   data() {
     return {
       participants: [
@@ -40,10 +40,6 @@ export default {
         { id: 4, name: "Participant 4" },
       ],
       currentParticipant: ref(1),
-      text: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam.. nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,",
-      dense: ref(false),
-      showAllEvaluationModal: ref(false),
-      evaluationAllAnswerModalKey: 0,
     };
   },
   watch: {
