@@ -106,20 +106,6 @@ export default {
       leftDrawerOpen: false,
       switchToMini: 1300,
       showMini: false,
-      menuList: [
-        {
-          title: "Dashboard",
-          icon: "r_home",
-          link: "/dashboard",
-          separator: true,
-        },
-        {
-          title: "",
-          icon: "r_folder",
-          link: "/courses",
-          separator: true,
-        },
-      ],
       profilLink: {
         title: "Profile",
         link: "/profile",
@@ -128,9 +114,25 @@ export default {
       user: {} as User,
     };
   },
+
   computed: {
+    menuList() {
+      return [
+        {
+          title: "Dashboard",
+          icon: "r_home",
+          link: "/dashboard",
+          separator: true,
+        },
+        {
+          title: this.$t("sidenavMycourses"),
+          icon: "r_folder",
+          link: "/courses",
+          separator: true,
+        },
+      ];
+    },
     miniState() {
-      this.menuList[1].title = this.$t("sidenavMycourses");
       return this.$q.screen.width < this.switchToMini;
     },
   },
