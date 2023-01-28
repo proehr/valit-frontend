@@ -1,9 +1,8 @@
 <template>
-  <q-card class="q-pa-sm">
+  <q-card class="full-height q-pa-xs">
     <!-- header -->
-    <q-card-section class="row justify-between items-center">
+    <q-card-section>
       <div class="text-subtitle1">Student Feedback</div>
-      <q-btn icon="open_in_new" flat dense />
     </q-card-section>
 
     <!-- Speed -->
@@ -47,3 +46,5 @@ export default {
   },
 };
 </script>
+
+<style scoped lang="scss"></style>

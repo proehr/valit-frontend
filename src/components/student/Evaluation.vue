@@ -27,7 +27,7 @@
 </template>
 
 <script lang="ts">
-import type { SurveyQuestion } from "../../types/SurveyQuestion";
+import type { SurveyQuestion } from "../../models/surveyQuestion";
 import SurveyQuestionTemplate from "../form/SurveyQuestion.vue";
 import EvaluationPlaceholder from "../student/EvaluationPlaceholder.vue";
 

@@ -1,6 +1,6 @@
 <template>
-  <q-card>
-    <q-card-section class="row justify-between">
+  <q-card class="full-height">
+    <q-card-section class="row justify-between no-wrap">
       <div>
         <div class="text-subtitle2">{{ $t('semesterStudentAttendance') }}</div>
         <h1 class="attendance-percentage q-ma-none">90%</h1>

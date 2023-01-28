@@ -8,9 +8,13 @@
       </div>
     </template>
   </HeaderLayout>
-  <div class="row q-gutter-md q-mb-xl">
-    <GaugeChart class="col-xs-12 col-sm-5 col-xl-4" />
-    <LineChart class="col-xs" />
+  <div class="row q-col-gutter-md q-mb-xl">
+    <div class="col-xs-12 col-sm-5 col-xl-4">
+      <GaugeChart />
+    </div>
+    <div class="col-xs">
+      <LineChart />
+    </div>
   </div>
   <DrawerRight />
   <LastCourses />

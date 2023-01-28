@@ -1,7 +1,7 @@
 <template>
-  <q-card class="q-my-xl q-pa-lg">
-    <q-card-section>
-      <div class="text-h6">
+  <q-card class="q-pb-lg full-width">
+    <q-card-section class="q-py-lg q-px-lg">
+      <div class="text-subtitle1">
         {{ evaluation.question }}
         <SecondaryButton
           v-close-popup
@@ -10,7 +10,7 @@
           @Click="showAllEvaluationModal = true"
         />
       </div>
-      <div class="text-body1 text-grey-6 q-mt-xs flex items-center">
+      <div class="text-grey-6 q-mt-xs">
         {{ evaluation.answers.length }} answers
       </div>
     </q-card-section>
@@ -33,10 +33,11 @@
 <script lang="ts">
 import SecondaryButton from "../../utils/SecondaryButton.vue";
 import ShowAllAnswerModal from "../../dialogs/ShowAllAnswerModal.vue";
+
 import { ref } from "vue";
 
 export default {
-  name: "FreeText",
+  name: "FreeText", // FreetextSummary
   props: {
     evaluation: {
       type: Object,

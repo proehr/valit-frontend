@@ -4,6 +4,10 @@ body {
   background: $grey-1;
 }
 
+#q-app {
+  display: flex;
+}
+
 .q-page,
 .q-layout {
   min-height: 0px !important;

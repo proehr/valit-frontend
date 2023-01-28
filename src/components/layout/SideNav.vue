@@ -3,13 +3,12 @@
     class="mobile-only-button full-width z-top bg-grey-9"
     position="top-left"
   >
-    <q-toolbar class="float-left">
+    <q-toolbar class="toolbar float-left">
       <q-btn
         class="text-grey-2"
         flat
         round
         @click="leftDrawerOpen = !leftDrawerOpen"
-        dense
         icon="menu"
       />
     </q-toolbar>
@@ -61,13 +60,13 @@
           :active="profilLink.link === route.path"
           :to="profilLink.link"
         >
-          <q-item-section avatar>
+          <q-item-section avatar v-if="user.picture">
             <q-avatar size="42px" class="q-mb-sm">
               <img :src="user.picture" />
             </q-avatar>
           </q-item-section>
           <q-item-section class="text-white">
-            {{ user.name }}
+            {{ user.username }}
           </q-item-section>
         </q-item>
       </q-list>
@@ -76,11 +75,30 @@
 </template>
 
 <script lang="ts">
+import { useUserStore } from "src/stores/user";
 import { useRoute } from "vue-router";
+import { User } from "../../models/user";
 
 export default {
   name: "sideNav",
   components: {},
+  mounted() {
+    const store = useUserStore();
+
+    if (store.user) {
+      this.user = store.user;
+      return;
+    }
+
+    const userStringFromLocalStorage: string | null =
+      localStorage.getItem("user");
+    if (userStringFromLocalStorage) {
+      this.user = JSON.parse(userStringFromLocalStorage);
+      return;
+    }
+    // TODO: redirect to login page, if no user was found
+    // this.$router.push("/login");
+  },
   data() {
     return {
       route: useRoute(),
@@ -106,11 +124,7 @@ export default {
         link: "/profile",
         separator: true,
       },
-      user: {
-        name: "John Doe",
-        email: "john.doe@email.com",
-        picture: "https://cdn.quasar.dev/img/boy-avatar.png",
-      },
+      user: {} as User,
     };
   },
   computed: {
@@ -133,5 +147,13 @@ export default {
 }
 .q-page-sticky.row.flex-center.fixed-top-left.q-page-sticky--shrink.mobile-only-button.full-width.z-top.bg-grey-9 {
   justify-content: flex-start;
+}
+
+.toolbar {
+  padding-left: 6px;
+
+  @media (min-width: $breakpoint-xs) {
+    padding-left: 20px;
+  }
 }
 </style>
