@@ -1,8 +1,8 @@
 <template>
-  <q-card>
+  <q-card class="full-height">
     <q-card-section class="q-pb-sm">
       <div class="row justify-between flex-center q-gutter-x-md">
-        <div class="text-subtitle2 col">{{ $t('lineNrDialIns') }}</div>
+        <div class="text-subtitle2 col">{{ $t("lineNrDialIns") }}</div>
         <q-select
           dense
           outlined

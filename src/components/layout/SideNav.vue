@@ -3,13 +3,12 @@
     class="mobile-only-button full-width z-top bg-grey-9"
     position="top-left"
   >
-    <q-toolbar class="float-left">
+    <q-toolbar class="toolbar float-left">
       <q-btn
         class="text-grey-2"
         flat
         round
         @click="leftDrawerOpen = !leftDrawerOpen"
-        dense
         icon="menu"
       />
     </q-toolbar>
@@ -148,5 +147,13 @@ export default {
 }
 .q-page-sticky.row.flex-center.fixed-top-left.q-page-sticky--shrink.mobile-only-button.full-width.z-top.bg-grey-9 {
   justify-content: flex-start;
+}
+
+.toolbar {
+  padding-left: 6px;
+
+  @media (min-width: $breakpoint-xs) {
+    padding-left: 20px;
+  }
 }
 </style>
