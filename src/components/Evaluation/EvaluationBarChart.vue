@@ -24,7 +24,7 @@ export default {
     return {
       series: [
         {
-          name: "Students: ",
+          name: "Students",
           data: [100, 52, 40, 28, 76],
         },
       ],
@@ -66,8 +66,6 @@ export default {
           },
         },
         yaxis: {
-          min: 0,
-          max: 100,
           tickAmount: 4,
           labels: {
             style: {
