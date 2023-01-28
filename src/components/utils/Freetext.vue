@@ -1,5 +1,5 @@
 <template>
-  <q-card class="q-pb-lg full-width">
+  <q-card class="q-pb-lg full-width q-my-xl">
     <q-card-section class="q-py-lg q-px-lg">
       <div class="text-subtitle1">
         {{ evaluation.question }}
@@ -31,8 +31,8 @@
 </template>
 
 <script lang="ts">
-import SecondaryButton from "../../utils/SecondaryButton.vue";
-import ShowAllAnswerModal from "../../dialogs/ShowAllAnswerModal.vue";
+import SecondaryButton from "./SecondaryButton.vue";
+import ShowAllAnswerModal from "../dialogs/ShowAllAnswerModal.vue";
 
 import { ref } from "vue";
 

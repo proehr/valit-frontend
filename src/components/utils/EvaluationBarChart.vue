@@ -2,7 +2,7 @@
   <q-card-section class="q-pl-xs q-pr-md q-py-none">
     <apexchart
       type="bar"
-      height="270"
+      height="200"
       :options="chartOptions"
       :series="series"
     ></apexchart>
@@ -11,7 +11,7 @@
 
 <script lang="ts">
 export default {
-  name: "ApexBarChart",
+  name: "EvaluationBarChart",
   props: {
     labels: {
       type: Array,
@@ -26,7 +26,7 @@ export default {
     return {
       series: [
         {
-          name: "Votes",
+          name: "Students",
           data: this.data,
         },
       ],
@@ -41,8 +41,8 @@ export default {
         colors: ["#E73737", "#FF6262", "#444BF3", "#0DC18B", "#65EBAB"],
         plotOptions: {
           bar: {
-            columnWidth: "20px",
-            borderRadius: 6,
+            columnWidth: "18px",
+            borderRadius: 4,
             distributed: true,
             borderRadiusOnAllStackedSeries: true,
             dataLabels: {
@@ -95,7 +95,7 @@ export default {
           // tickAmount: 2,
           labels: {
             style: {
-              fontSize: "14px",
+              fontSize: "12px",
             },
           },
         },

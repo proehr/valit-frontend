@@ -20,21 +20,29 @@
     />
   </div>
   <div class="q-mt-md q-gutter-y-lg">
-    <RadioButtonsRow />
-    <FreeText />
-    <Thumbs />
+    <div v-for="evaluation in data">
+      <div v-if="evaluation.type === 'freetext'">
+        <FreetextSingle :evaluation="evaluation" />
+      </div>
+      <q-card v-else-if="evaluation.type === 'radio-row'">
+        <RadioButtonsRow :evaluation="evaluation" />
+      </q-card>
+      <q-card v-else-if="evaluation.type === 'thumbs'">
+        <Thumbs :evaluation="evaluation" />
+      </q-card>
+    </div>
   </div>
 </template>
 
 <script lang="ts">
 import { ref } from "vue";
-import RadioButtonsRow from "../answersParticipant/RadioButtonsRow.vue";
-import FreeText from "../answersParticipant/FreeText.vue";
-import Thumbs from "../answersParticipant/Thumbs.vue";
+import RadioButtonsRow from "../../utils/RadioButtonsRow.vue";
+import FreetextSingle from "../../utils/FreetextSingle.vue";
+import Thumbs from "../../utils/Thumbs.vue";
 
 export default {
   name: "EvalutionParticipant",
-  components: { RadioButtonsRow, FreeText, Thumbs },
+  components: { RadioButtonsRow, FreetextSingle, Thumbs },
   data() {
     return {
       participants: [
@@ -42,6 +50,38 @@ export default {
         { id: 2, name: "Participant 2" },
         { id: 3, name: "Participant 3" },
         { id: 4, name: "Participant 4" },
+      ],
+      data: [
+        {
+          question: "1. How did you like the course today?",
+          labels: ["Very bad", "Bad", "Neutral", "Good", "Very good"],
+          answer: 3,
+          type: "radio-row",
+        },
+        {
+          question: "2. What did you like or not like?",
+          answer:
+            "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam, consetetur sadipscing elitr, sed diam nonumy et dolore magna aliquyam erat, sed diam. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam. Lorem ipsum dolor sit amet, sed diam nonumy eirmod tempor invidunt, sed diam. Lorem ipsum dolor sit amet, sed diam nonumy eirmod tempor invidunt, sed diam.",
+          type: "freetext",
+        },
+        {
+          question: "3. What did you learn today?",
+          answer:
+            "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam, consetetur sadipscing elitr, sed diam nonumy et dolore magna aliquyam erat, sed diam. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam.",
+          type: "freetext",
+        },
+        {
+          question: "4. Do you have any suggestions for improvement?",
+          answer:
+            "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam, consetetur sadipscing elitr, sed diam nonumy et dolore magna aliquyam erat, sed diam. Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam.",
+          type: "freetext",
+        },
+        {
+          question:
+            "5. Are you motivated to spend your free time on todays topic?",
+          answer: 1,
+          type: "thumbs",
+        },
       ],
       currentParticipant: ref(1),
     };
