@@ -16,6 +16,7 @@
     "@vuelidate/validators": "^2.0.0",
     "apexcharts": "^3.36.3",
     "pinia": "^2.0.28",
+    "html2canvas": "^1.4.1",
     "quasar": "^2.6.0",
     "vue": "^3.0.0",
     "vue-i18n": "^9.2.2",
