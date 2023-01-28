@@ -29,7 +29,7 @@
 </template>
 
 <script lang="ts">
-import type { SurveyQuestion } from "@/types/SurveyQuestion";
+import type { SurveyQuestion } from "../../models/surveyQuestion";
 export default {
   props: {
     question: {
