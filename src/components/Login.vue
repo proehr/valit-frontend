@@ -1,5 +1,5 @@
 <template>
-  <div class="login-screen flex row items-center justify-center">
+  <div class="login-screen flex row items-center justify-center full-width">
     <div
       v-if="$q.screen.gt.xs"
       class="col-md-6 col-xs-4 full-height flex items-center justify-center"

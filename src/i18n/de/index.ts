@@ -10,7 +10,7 @@ export default {
   email: "Email",
   password: "Passwort",
   passwordRepeat: "Passwort wiederholen",
-  registerSignUp: "Erstellen Sie einen Account",
+  registerSignUp: "Account erstellen",
   registerSignIn: "Sie haben bereits einen Account?",
   registerSignInClick: "Melden Sie sich hier an",
   sidenavMycourses: "Meine Kurse",
