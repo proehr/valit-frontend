@@ -1,14 +1,19 @@
 <template>
   <q-card class="q-pb-lg full-width q-my-xl">
-    <q-card-section class="q-py-lg q-px-lg">
-      <div class="text-subtitle1">
-        {{ evaluation.question }}
-        <SecondaryButton
-          v-close-popup
-          label="Show all"
-          class="q-mr-xs float-right"
-          @Click="showAllEvaluationModal = true"
-        />
+    <q-card-section class="q-pa-lg">
+      <div class="row no-wrap items-center q-col-gutter-sm">
+        <div class="text-subtitle1 col">
+          {{ evaluation.question }}
+        </div>
+        <q-space />
+        <div>
+          <SecondaryButton
+            v-close-popup
+            label="Show all"
+            class="q-mr-xs float-right"
+            @Click="showAllEvaluationModal = true"
+          />
+        </div>
       </div>
       <div class="text-grey-6 q-mt-xs">
         {{ evaluation.answers.length }} answers
