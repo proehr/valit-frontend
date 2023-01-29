@@ -98,7 +98,6 @@ export default {
     ];
     return {
       data,
-      dense: false,
       showAllEvaluationModal: ref(false),
       evaluationAllAnswerModalKey: 0,
     };

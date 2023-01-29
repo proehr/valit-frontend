@@ -38,7 +38,13 @@ export default {
             show: false,
           },
         },
-        colors: ["#E73737", "#FF6262", "#444BF3", "#0DC18B", "#65EBAB"],
+        colors: [
+          "rgba(239, 70, 70, 1)",
+          "rgba(255, 98, 98,1)",
+          "rgba(68, 75, 243, 1)",
+          "rgba(13, 193, 139, 1)",
+          "rgba(101, 235, 171, 1)",
+        ],
         plotOptions: {
           bar: {
             columnWidth: "18px",
@@ -90,9 +96,6 @@ export default {
           },
         },
         yaxis: {
-          // min: 0,
-          // max: 100,
-          // tickAmount: 2,
           labels: {
             style: {
               fontSize: "12px",

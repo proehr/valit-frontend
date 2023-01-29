@@ -22,13 +22,10 @@
             <q-badge
               rounded
               :color="
-                label === 'Yes'
-                  ? 'secondary'
-                  : label === 'No'
-                  ? 'red-7'
-                  : 'grey'
+                label === 'Yes' ? 'secondary' : label === 'No' ? 'red-7' : ''
               "
               class="q-mr-sm"
+              :style="{backgroundColor: getLabelColor(label as string)}"
             />
             {{ label }}
           </div>
@@ -39,6 +36,7 @@
   </q-card-section>
 </template>
 <script lang="ts">
+import { getLabelColor } from "./ColorGenerator";
 export default {
   name: "EvaluationPieChart",
   components: {},
@@ -51,6 +49,9 @@ export default {
       type: Array,
       required: true,
     },
+  },
+  methods: {
+    getLabelColor,
   },
   data() {
     return {
@@ -76,7 +77,7 @@ export default {
             ? "rgba(13, 193, 139, 1)"
             : label === "No"
             ? "rgba(239, 70, 70, 1)"
-            : "rgba(158, 158, 158)";
+            : getLabelColor(label as string); // "rgba(158, 158, 158)";
         }),
         responsive: [
           {

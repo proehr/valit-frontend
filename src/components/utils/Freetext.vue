@@ -47,7 +47,6 @@ export default {
   components: { SecondaryButton, ShowAllAnswerModal },
   data() {
     return {
-      dense: false,
       showAllEvaluationModal: ref(false),
       evaluationAllAnswerModalKey: 0,
     };
