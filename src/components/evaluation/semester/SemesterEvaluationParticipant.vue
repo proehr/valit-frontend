@@ -19,7 +19,7 @@
       input
     />
   </div>
-  <div class="q-mt-md q-gutter-y-lg">
+  <div class="q-mt-md q-gutter-y-xl">
     <div v-for="evaluation in data">
       <div v-if="evaluation.type === 'freetext'">
         <FreetextSingle :evaluation="evaluation" />

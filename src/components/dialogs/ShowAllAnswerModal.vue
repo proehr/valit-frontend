@@ -2,8 +2,11 @@
   <q-dialog :value="value">
     <q-card class="q-pt-sm q-pb-lg">
       <q-card-section class="q-px-lg">
-        <div class="text-h6">
-          {{ evaluation.question }}
+        <div class="row no-wrap items-start">
+          <div class="text-h6 col-10">
+            {{ evaluation.question }}
+          </div>
+          <q-space />
           <q-btn
             icon="close"
             class="q-mr-xs float-right"
@@ -63,13 +66,11 @@ export default {
 
 <style scoped lang="scss">
 .q-card {
-  max-width: 90%;
+  width: 96%;
 
-  @media (min-width: $breakpoint-xs) {
-    max-width: 75%;
-  }
   @media (min-width: $breakpoint-sm) {
     max-width: 60%;
+    min-width: 60%;
   }
   .courseName {
     :deep(.q-field__native) {

@@ -1,13 +1,13 @@
 <template>
   <q-card class="q-pb-lg full-width q-my-xl">
-    <q-card-section class="q-py-lg q-px-lg">
+    <q-card-section class="q-pa-lg">
       <div class="text-subtitle1">
         {{ evaluation.question }}
       </div>
     </q-card-section>
 
-    <q-card-section class="q-py-sm q-px-lg">
-      <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">
+    <q-card-section class="q-pt-none q-pb-sm q-px-lg">
+      <div class="bg-grey-1 q-pa-md rounded-borders">
         {{ evaluation.answer }}
       </div>
     </q-card-section>
