@@ -1,5 +1,5 @@
 <template>
-  <HeaderLayout class="q-my-xl" title="Semesterevaluation">
+  <HeaderLayout title="Semesterevaluation">
     <template v-slot:subTitle>
       <div class="row q-gutter-lg">
         <div class="text-grey-6 flex items-center">
