@@ -3,11 +3,8 @@
     <div v-if="evaluation.type === 'freetext'">
       <Freetext :evaluation="evaluation" />
     </div>
-    <q-card
-      v-else-if="evaluation.type === 'bar-chart'"
-      class="row items-start justify-start q-my-xl q-pa-lg"
-    >
-      <div class="col-4">
+    <q-card v-else-if="evaluation.type === 'bar-chart'" class="row full-width">
+      <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
         <div class="text-subtitle1">
           {{ evaluation.question }}
         </div>
@@ -20,11 +17,10 @@
           }}
           answers
         </div>
-      </div>
+      </q-card-section>
       <EvaluationBarChart
         :labels="evaluation.labels!"
         :data="evaluation.answers"
-        class="col-6"
       />
     </q-card>
     <q-card v-else-if="evaluation.type === 'pie-chart'" class="row full-width">

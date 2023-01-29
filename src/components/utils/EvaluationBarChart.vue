@@ -1,11 +1,13 @@
 <template>
-  <q-card-section class="q-pl-xs q-pr-md q-py-none">
-    <apexchart
-      type="bar"
-      height="200"
-      :options="chartOptions"
-      :series="series"
-    ></apexchart>
+  <q-card-section class="col row" :class="{ 'q-mt-md': $q.screen.gt.xs }">
+    <div class="col-xs-12 col-sm-11 col-md-10 col-lg-9">
+      <apexchart
+        type="bar"
+        height="200"
+        :options="chartOptions"
+        :series="series"
+      ></apexchart>
+    </div>
   </q-card-section>
 </template>
 
@@ -38,7 +40,13 @@ export default {
             show: false,
           },
         },
-        colors: ["#E73737", "#FF6262", "#444BF3", "#0DC18B", "#65EBAB"],
+        colors: [
+          "rgba(239, 70, 70, 1)",
+          "rgba(255, 98, 98,1)",
+          "rgba(68, 75, 243, 1)",
+          "rgba(13, 193, 139, 1)",
+          "rgba(101, 235, 171, 1)",
+        ],
         plotOptions: {
           bar: {
             columnWidth: "18px",
@@ -60,12 +68,47 @@ export default {
         },
         responsive: [
           {
-            breakpoint: 480,
+            breakpoint: 880,
             options: {
               legend: {
+                show: true,
                 position: "bottom",
                 offsetX: -10,
                 offsetY: 0,
+              },
+              xaxis: {
+                labels: {
+                  show: false,
+                },
+              },
+            },
+          },
+          {
+            breakpoint: 600,
+            options: {
+              legend: {
+                show: false,
+              },
+              xaxis: {
+                labels: {
+                  show: true,
+                },
+              },
+            },
+          },
+          {
+            breakpoint: 480,
+            options: {
+              legend: {
+                show: true,
+                position: "bottom",
+                offsetX: -10,
+                offsetY: 0,
+              },
+              xaxis: {
+                labels: {
+                  show: false,
+                },
               },
             },
           },
@@ -80,13 +123,11 @@ export default {
           categories: this.labels,
           labels: {
             style: {
-              fontSize: "14px",
-              fontWeight: 500,
-              fontFamily: "Rubik",
+              fontSize: "12px",
               color: "#6B7280",
             },
-            offsetY: 6,
-            maxHeight: 50,
+            offsetY: 2,
+            maxHeight: 80,
           },
         },
         yaxis: {
