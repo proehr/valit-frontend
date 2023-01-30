@@ -1,5 +1,5 @@
 <template>
-  <div class="register-screen flex row items-center justify-center">
+  <div class="register-screen flex row items-center justify-center full-width">
     <div
       v-if="$q.screen.gt.xs"
       class="col-md-6 col-xs-4 full-height flex items-center justify-center"
@@ -17,12 +17,14 @@
           size="xl"
         />
         <h1 class="q-mt-lg text-bold">{{ $t("registerSignUp") }}</h1>
-        <form class="register-form q-pt-md column q-gutter-y-lg">
+        <form class="register-form q-pt-md column q-gutter-y-md">
           <!-- title -->
+
           <q-input
             outlined
             dense
             type="text"
+            class="q-pb-lg q-mb-md"
             v-model="title"
             :label="$t('title')"
             :autofocus="true"
@@ -169,10 +171,7 @@ export default {
       },
       password: {
         required: helpers.withMessage(this.$t("form.required"), required),
-        minLength: helpers.withMessage(
-          this.$t("form.minLength"),
-          minLength(6)
-        ),
+        minLength: helpers.withMessage(this.$t("form.minLength"), minLength(6)),
         sameAsPassword: helpers.withMessage(
           this.$t("form.passwordMatch"),
           sameAs(this.passwordRepeat)
@@ -180,10 +179,7 @@ export default {
       },
       passwordRepeat: {
         required: helpers.withMessage(this.$t("form.required"), required),
-        minLength: helpers.withMessage(
-          this.$t("form.minLength"),
-          minLength(6)
-        ),
+        minLength: helpers.withMessage(this.$t("form.minLength"), minLength(6)),
         sameAsPassword: helpers.withMessage(
           this.$t("form.passwordMatch"),
           sameAs(this.password)
@@ -275,7 +271,7 @@ export default {
       };
     },
     signIn: function () {
-      this.$router.push("/");
+      this.$router.push("/login");
     },
   },
 };

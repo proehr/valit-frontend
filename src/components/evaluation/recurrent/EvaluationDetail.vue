@@ -1,6 +1,5 @@
 <template>
   <HeaderLayout
-    class="q-my-xl"
     title="Evaluation kW 45"
     primaryButtonTitle="Edit Evaluation"
     @primaryActionClick="showEvaluationEditModal = true"

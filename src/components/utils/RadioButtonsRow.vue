@@ -2,7 +2,7 @@
   <q-card class="q-pb-lg full-width">
     <q-card-section class="q-pt-lg q-px-lg">
       <div class="text-subtitle1">
-        {{ question.question }}
+        {{ evaluation.question }}
       </div>
     </q-card-section>
 
@@ -18,19 +18,19 @@
           }"
         >
           <div
-            v-for="(answer, index) in question.answers"
+            v-for="(label, index) in evaluation.labels"
             class="relative-position"
             :class="{ 'row q-gutter-x-md full-width': $q.screen.lt.sm }"
           >
             <q-radio
               dense
               class="cursor-inherit"
-              v-model="answerSelected"
+              v-model="evaluation.answer"
               :val="index"
               :color="radioColor(index)"
             />
             <div :class="{ 'label absolute q-mt-sm': $q.screen.gt.xs }">
-              {{ answer }}
+              {{ label }}
             </div>
           </div>
           <q-separator
@@ -53,6 +53,12 @@ import { ref } from "vue";
 
 export default {
   name: "RadioButtonsRow",
+  props: {
+    evaluation: {
+      type: Object,
+      required: true,
+    },
+  },
   data() {
     return {
       answerSelected: ref(4),

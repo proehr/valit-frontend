@@ -1,18 +1,16 @@
 <template>
   <q-card class="q-pb-lg full-width">
     <q-card-section class="q-pt-lg q-px-lg">
-      <div class="text-subtitle1">
-        5.Are you Motivated to spend free time on todays topic ?
-      </div>
+      <div class="text-subtitle1">{{ evaluation.question }}</div>
     </q-card-section>
     <q-card-section class="row justify-center q-gutter-x-xl">
       <div class="flex-center flex">
         <div
           class="thumb-icon q-mr-md flex items-center justify-center bg-grey-1 row"
-          :class="{ 'yes-icon': answer == 1 }"
+          :class="{ 'yes-icon': evaluation.answer == 1 }"
         >
           <q-icon
-            v-if="answer == 1"
+            v-if="evaluation.answer == 1"
             name="thumb_up"
             size="md"
             color="secondary"
@@ -21,7 +19,7 @@
         </div>
         <div
           class="flex items-center text-weight-medium"
-          :class="{ 'text-weight-bold text-secondary': answer == 1 }"
+          :class="{ 'text-weight-bold text-secondary': evaluation.answer == 1 }"
         >
           Yes
         </div>
@@ -29,10 +27,10 @@
       <div class="flex flex-center">
         <div
           class="thumb-icon q-mr-md flex items-center justify-center bg-grey-1"
-          :class="{ 'no-icon': answer == 0 }"
+          :class="{ 'no-icon': evaluation.answer == 0 }"
         >
           <q-icon
-            v-if="answer == 0"
+            v-if="evaluation.answer == 0"
             name="thumb_down"
             size="md"
             color="red-7"
@@ -41,7 +39,7 @@
         </div>
         <div
           class="flex items-center text-weight-medium"
-          :class="{ 'text-weight-bold text-red-7': answer == 0 }"
+          :class="{ 'text-weight-bold text-red-7': evaluation.answer == 0 }"
         >
           No
         </div>
@@ -51,14 +49,16 @@
 </template>
 
 <script lang="ts">
-import { ref } from "vue";
-
 export default {
   name: "Thumbs",
+  props: {
+    evaluation: {
+      type: Object,
+      required: true,
+    },
+  },
   data() {
-    return {
-      answer: 1, // 0 = false
-    };
+    return {};
   },
 };
 </script>
