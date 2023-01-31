@@ -132,25 +132,13 @@ import SecondaryButton from "../components/utils/SecondaryButton.vue";
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
 import { ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
-import { useQuasar } from "quasar";
 
 export default {
   components: { HeaderLayout, SecondaryButton },
   name: "myProfil",
 
   setup() {
-    const $q = useQuasar();
     const { locale } = useI18n({ useScope: "global" });
-
-    watch(locale, (val) => {
-      import(
-        /* @vite-ignore */
-        "quasar/lang/" + val
-      ).then((lang) => {
-        $q.lang.set(lang.default);
-      });
-    });
-
     return {
       locale,
       localeOptions: [
@@ -180,10 +168,21 @@ export default {
     },
     onSubmit: function (evt: { target: any }) {
       console.log(evt.target);
+
+      watch(this.locale, (val) => {
+          import(
+            /* @vite-ignore */
+            "quasar/lang/" + val
+          ).then((lang) => {
+            this.$q.lang.set(lang.default);
+          });
+          });
+
       let data = [];
-      for (let i = 0; i <= 6; i++) {
+      for (let i = 0; i <= 5; i++) {
         if (evt.target[i].value) data.push(evt.target[i].value);
       }
+      console.log(data);
     },
     updateFile: function () {
       if (this.image) this.profilImage = URL.createObjectURL(this.image);
