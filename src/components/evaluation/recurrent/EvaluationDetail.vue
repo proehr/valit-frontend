@@ -3,6 +3,7 @@
     title="Evaluation kW 45"
     primaryButtonTitle="Edit Evaluation"
     @primaryActionClick="showEvaluationEditModal = true"
+    :goBack="true"
   >
     <template v-slot:subTitle>
       <div class="row q-gutter-lg">

@@ -1,5 +1,5 @@
 <template>
-  <HeaderLayout title="Semesterevaluation">
+  <HeaderLayout title="Semesterevaluation" :goBack="true">
     <template v-slot:subTitle>
       <div class="row q-gutter-lg">
         <div class="text-grey-6 flex items-center">
