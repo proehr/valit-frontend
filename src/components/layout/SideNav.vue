@@ -54,60 +54,69 @@
         </template>
 
         <!-- user profile at the bottom -->
-        <q-item
-          class="absolute-bottom"
-          clickable
-        >
-        <!-- drawer-->
-        <q-menu anchor="bottom middle" self="top left" :offset="[-20, 0]">
-          <q-list style="width: 100%">
-            <q-item clickable
-            dense
-            :active="profilLink.link === route.path"
-            :to="profilLink.link">
-              <q-item-section>Edit Profile</q-item-section>
-            </q-item>
-            <q-separator />
-            <q-item clickable dense>
-              <q-item-section>Language</q-item-section>
-              <q-item-section side>
-                <q-icon name="keyboard_arrow_right" />
-              </q-item-section>
+        <q-item class="absolute-bottom" clickable>
+          <!-- drawer-->
+          <q-menu anchor="bottom middle" self="top left" :offset="[-20, 0]">
+            <q-list style="width: 100%">
+              <q-item
+                clickable
+                dense
+                :active="profilLink.link === route.path"
+                :to="profilLink.link"
+              >
+                <q-item-section>Edit Profile</q-item-section>
+              </q-item>
+              <q-separator />
+              <q-item clickable dense>
+                <q-item-section>Language</q-item-section>
+                <q-item-section side>
+                  <q-icon name="keyboard_arrow_right" />
+                </q-item-section>
 
-              <q-menu anchor="top end" self="top start">
-                <q-list>
-                  <q-item
-                  class="row flex-center"
-                    clickable dense @click="switchLangDE" v-close-popup
-                  >
-                    <q-item-section>Deutsch</q-item-section>
-                    <div class="q-ml-sm">
-                      <q-icon v-if="locale==='de'" name="done" size="xs" />
-                    </div>
-                  </q-item>
-
-                  <q-item
-                  class="row flex-center"
-                    clickable dense @click="switchLangEN" v-close-popup
-                  >
-                    <q-item-section>English</q-item-section>
+                <q-menu
+                  anchor="top end"
+                  self="top start"
+                  :style="{ 'min-width': '120px' }"
+                >
+                  <q-list>
+                    <q-item
+                      class="row flex-center"
+                      clickable
+                      dense
+                      @click="switchLangDE"
+                    >
+                      <q-item-section>Deutsch</q-item-section>
                       <div class="q-ml-sm">
-                      <q-icon v-if="locale==='en-US'" name="done" size="xs"/>
+                        <q-icon v-if="locale === 'de'" name="done" size="xs" />
                       </div>
+                    </q-item>
 
-                  </q-item>
-                </q-list>
-              </q-menu>
+                    <q-item
+                      class="row flex-center"
+                      clickable
+                      dense
+                      @click="switchLangEN"
+                    >
+                      <q-item-section>English</q-item-section>
+                      <div class="q-ml-sm">
+                        <q-icon
+                          v-if="locale === 'en-US'"
+                          name="done"
+                          size="xs"
+                        />
+                      </div>
+                    </q-item>
+                  </q-list>
+                </q-menu>
+              </q-item>
+              <q-separator />
+              <q-item clickable dense>
+                <q-item-section>Logout</q-item-section>
+              </q-item>
+            </q-list>
+          </q-menu>
 
-            </q-item>
-            <q-separator />
-            <q-item clickable dense>
-              <q-item-section>Logout</q-item-section>
-            </q-item>
-          </q-list>
-        </q-menu>
-
-          <q-item-section avatar>
+          <q-item-section avatar v-if="user.picture">
             <q-avatar size="42px" class="q-mb-sm">
               <img :src="user.picture" />
             </q-avatar>
@@ -116,9 +125,8 @@
             {{ user.username }}
           </q-item-section>
           <q-item-section side>
-            <q-icon name="more_vert" size="sm" class="text-white " />
+            <q-icon name="more_vert" size="sm" class="text-white" />
           </q-item-section>
-
         </q-item>
       </q-list>
     </q-scroll-area>
@@ -129,9 +137,9 @@
 import { useUserStore } from "src/stores/user";
 import { useRoute } from "vue-router";
 import { User } from "../../models/user";
-import { useI18n } from 'vue-i18n';
-import { useQuasar } from 'quasar'
-import { ref, watch } from 'vue'
+import { useI18n } from "vue-i18n";
+import { useQuasar } from "quasar";
+import { ref, watch } from "vue";
 
 export default {
   name: "sideNav",
@@ -191,29 +199,31 @@ export default {
     },
   },
 
-  setup () {
-    const { locale } = useI18n({ useScope: 'global' })
-    const $q = useQuasar()
-    const lang = ref($q.lang.isoName)
+  setup() {
+    const { locale } = useI18n({ useScope: "global" });
+    const $q = useQuasar();
+    const lang = ref($q.lang.isoName);
 
-    return {locale, $q, lang}
+    return { locale, $q, lang };
   },
 
   methods: {
-  	switchLangDE () {
-    	this.locale = "de";
+    switchLangDE() {
+      this.locale = "de";
 
-      import('quasar/lang/de').then(lang => {
-          this.$q.lang.set(lang.default)})
+      import("quasar/lang/de").then((lang) => {
+        this.$q.lang.set(lang.default);
+      });
     },
 
-    switchLangEN () {
-    	this.locale = "en-US";
+    switchLangEN() {
+      this.locale = "en-US";
 
-      import('quasar/lang/en-US').then(lang => {
-          this.$q.lang.set(lang.default)})
-    }
-  }
+      import("quasar/lang/en-US").then((lang) => {
+        this.$q.lang.set(lang.default);
+      });
+    },
+  },
 };
 </script>
 
