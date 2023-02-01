@@ -7,7 +7,7 @@ const langList = import.meta.glob('../../node_modules/quasar/lang/*.mjs')
 // import.meta.glob('../../node_modules/quasar/lang/(de|fr).mjs')
 
 export default async () => {
-  const langIso = 'en-US' // LANGUAGE DETECTION
+  const langIso = navigator.language // LANGUAGE DETECTION
 
   try {
     langList[`../../node_modules/quasar/lang/${langIso}.mjs`]().then(lang => {

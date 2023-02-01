@@ -68,20 +68,6 @@
             </template>
           </q-input>
         </div>
-        <div class="col">
-          <q-select
-            v-model="locale"
-            :options="localeOptions"
-            label="Language"
-            dense
-            outlined
-            bg-color="white"
-            emit-value
-            map-options
-            options-dense
-            style="min-width: 150px"
-          />
-        </div>
       </div>
 
       <div
@@ -137,16 +123,6 @@ export default {
   components: { HeaderLayout, SecondaryButton },
   name: "myProfil",
 
-  setup() {
-    const { locale } = useI18n({ useScope: "global" });
-    return {
-      locale,
-      localeOptions: [
-        { value: "en-US", label: "English" },
-        { value: "de", label: "German" },
-      ],
-    };
-  },
   data() {
     return {
       profilImage: ref(""),
@@ -168,16 +144,6 @@ export default {
     },
     onSubmit: function (evt: { target: any }) {
       console.log(evt.target);
-
-      watch(this.locale, (val) => {
-          import(
-            /* @vite-ignore */
-            "quasar/lang/" + val
-          ).then((lang) => {
-            this.$q.lang.set(lang.default);
-          });
-          });
-
       let data = [];
       for (let i = 0; i <= 5; i++) {
         if (evt.target[i].value) data.push(evt.target[i].value);
