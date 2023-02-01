@@ -1,33 +1,70 @@
 <template>
-  <HeaderLayout>
-    <Evaluation v-if="isEvaluationStarted" />
+  <BackgroundLayout v-if="showEvaluationQuestionaire">
+    <Evaluation v-if="recurrentEvaluation" @sendEvaluation="sendEvaluation" />
+    <SemesterEvaluation v-else @sendEvaluation="sendEvaluation" />
+  </BackgroundLayout>
+  <HeaderLayout v-else>
     <EvaluationPlaceholder
+      v-if="!evaluationUnlocked"
       icon="edit_document"
       headline="Please come back later"
       description="The evaluation starts 10 minutes before the class ends."
+    />
+    <EvaluationPlaceholder
+      v-else-if="evaluationSent"
+      success
+      icon="task"
+      headline="Evaluation sent"
+      description="Thanks for your feedback. It will help to improve the lecture."
+    />
+    <EvaluationPlaceholder
       v-else
+      evaluationUnlocked
+      icon="description"
+      headline="Evaluation unlocked"
+      description="Click below to start the evaluation containing 5 questions."
+      @startEvaluation="startEvaluation"
     />
   </HeaderLayout>
 </template>
 
 <script lang="ts">
 import HeaderLayout from "../../components/student/layout/HeaderLayout.vue";
+import BackgroundLayout from "../../components/student/layout/BackgroundLayout.vue";
 import EvaluationPlaceholder from "../../components/student/EvaluationPlaceholder.vue";
 import Evaluation from "../../components/student/Evaluation.vue";
+import SemesterEvaluation from "../../components/student/SemesterEvaluation.vue";
 
 export default {
   name: "EvaluationView",
-  components: { HeaderLayout, EvaluationPlaceholder, Evaluation },
+  components: {
+    HeaderLayout,
+    BackgroundLayout,
+    EvaluationPlaceholder,
+    Evaluation,
+    SemesterEvaluation,
+  },
   setup() {},
   data() {
     return {
-      isEvaluationStarted: false,
+      showEvaluationQuestionaire: false,
+      evaluationUnlocked: false,
+      evaluationSent: false,
+      recurrentEvaluation: false,
     };
   },
   mounted() {
-    this.isEvaluationStarted = true;
+    this.evaluationUnlocked = true;
   },
-  methods: {},
+  methods: {
+    startEvaluation() {
+      this.showEvaluationQuestionaire = true;
+    },
+    sendEvaluation() {
+      this.showEvaluationQuestionaire = false;
+      this.evaluationSent = true;
+    },
+  },
 };
 </script>
 
