@@ -165,11 +165,10 @@ export default {
   methods: {
     update: async function (evt: { target: any }) {
       this.isLoading = true;
-      debugger;
       const { isError: isRegisterError, errorMessage: updateErrormessage } =
         await useFetch<User>("http://localhost:8080/api/lecturer", {
           method: "POST",
-          mode: "no_cors",
+          // mode: "no_cors",
           headers: {
             "Content-Type": "application/json",
           },
@@ -210,7 +209,7 @@ export default {
     },
     onRejected: function () {},
     deleteImage: function () {
-      this.profilImage = "";
+      this.user.picture = "";
       this.image = null;
     },
   },
