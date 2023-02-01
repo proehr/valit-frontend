@@ -1,7 +1,8 @@
 <template>
+  {{ user }}
   <HeaderLayout :title="$t('profileProfile')" />
   <q-form
-    @submit="onSubmit"
+    @submit="update"
     greedy
     ref="profileForm"
     autocorrect="off"
@@ -11,14 +12,14 @@
   >
     <div class="row items-end q-gutter-y-xl">
       <div class="column col-xs-12 col-sm-6">
-        <div class="q-mb-md text-subtitle1">{{ $t('profileData') }}</div>
+        <div class="q-mb-md text-subtitle1">{{ $t("profileData") }}</div>
         <div class="col q-pb-md">
           <q-input
             outlined
             dense
             bg-color="white"
             :label="$t('profileTitle')"
-            v-model="title"
+            v-model="user.title"
           />
         </div>
         <div class="col row q-pb-md justify-evenly">
@@ -28,7 +29,7 @@
             bg-color="white"
             class="col q-pr-md"
             :label="$t('profileFirstName')"
-            v-model="fName"
+            v-model="user.firstName"
           />
           <q-input
             outlined
@@ -36,7 +37,7 @@
             bg-color="white"
             class="col"
             :label="$t('profileLastName')"
-            v-model="lName"
+            v-model="user.lastName"
           />
         </div>
 
@@ -46,7 +47,7 @@
             dense
             bg-color="white"
             :label="$t('profileEmail')"
-            v-model="email"
+            v-model="user.username"
           />
         </div>
         <div class="col q-pb-md">
@@ -75,8 +76,8 @@
         :class="{ 'order-first': $q.screen.lt.sm }"
       >
         <div class="col self-center">
-          <q-avatar class="profile-image" v-if="profilImage" size="180px">
-            <img :src="profilImage" />
+          <q-avatar class="profile-image" v-if="user.picture" size="180px">
+            <img :src="user.picture" />
           </q-avatar>
           <q-avatar
             v-else
@@ -116,8 +117,11 @@
 <script lang="ts">
 import SecondaryButton from "../components/utils/SecondaryButton.vue";
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
-import { ref, watch } from "vue";
-import { useI18n } from "vue-i18n";
+import { useUserStore } from "src/stores/user";
+import { User } from "../models/user";
+import { useFetch } from "src/hooks/useFetch";
+import { useQuasar } from "quasar";
+import { ref } from "vue";
 
 export default {
   components: { HeaderLayout, SecondaryButton },
@@ -125,17 +129,68 @@ export default {
 
   data() {
     return {
+      store: useUserStore(),
+      nf: useQuasar(),
+      userModel: {} as User,
       profilImage: ref(""),
       image: ref(null),
-      title: "Prof.",
-      fName: "Thomas",
-      lName: "Jung",
+      isLoading: false,
       password: "",
       isPwd: true,
       email: "thomas@email.com",
     };
   },
+  created() {
+    if (this.store.user) {
+      this.userModel = this.store.user;
+      return;
+    }
+
+    const userStringFromLocalStorage: string | null =
+      localStorage.getItem("user");
+    if (userStringFromLocalStorage) {
+      this.userModel = JSON.parse(userStringFromLocalStorage);
+      return;
+    }
+    return this.userModel;
+  },
+  computed: {
+    user: function () {
+      if (this.store.user) {
+        this.userModel = this.store.user;
+      }
+      return this.userModel;
+    },
+  },
   methods: {
+    update: async function (evt: { target: any }) {
+      this.isLoading = true;
+      debugger;
+      const { isError: isRegisterError, errorMessage: updateErrormessage } =
+        await useFetch<User>("http://localhost:8080/api/lecturer", {
+          method: "POST",
+          mode: "no_cors",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            title: this.user.title,
+            firstName: this.user.firstName,
+            lastName: this.user.lastName,
+            username: this.user.username,
+            password: this.password,
+            picture: this.user.picture,
+          }),
+        });
+
+      if (isRegisterError.value) {
+        this.isLoading = false;
+
+        // store.setUser(data.value as User);
+        // console.log(store.user);
+        return;
+      }
+    },
     triggerQFile: function () {
       var filePickerelement = document.getElementsByClassName(
         "q-file"
@@ -151,7 +206,7 @@ export default {
       console.log(data);
     },
     updateFile: function () {
-      if (this.image) this.profilImage = URL.createObjectURL(this.image);
+      if (this.image) this.user.picture = URL.createObjectURL(this.image);
     },
     onRejected: function () {},
     deleteImage: function () {
