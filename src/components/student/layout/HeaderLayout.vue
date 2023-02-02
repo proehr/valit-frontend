@@ -1,6 +1,6 @@
 <template>
   <BackgroundLayout>
-    <q-card class="live-card column q-px-md">
+    <q-card class="live-card column q-px-lg">
       <div
         class="flex justify-center items-center q-gutter-xs q-mt-lg text-center"
       >
@@ -11,7 +11,7 @@
         <div class="countdown bg-grey-2 q-pa-xs">{{ seconds }}</div>
       </div>
 
-      <q-card-section class="q-mb-sm">
+      <q-card-section class="q-px-none q-mb-sm">
         <div class="text-h5 text-weight-bold text-center">
           Media Programming
         </div>
@@ -72,7 +72,7 @@ export default {
     },
     startTimer(duration: any) {
       var timer: any = duration;
-      this.intervalId = setInterval(() => {
+      this.intervalId = window.setInterval(() => {
         var hours = parseInt((timer / 3600).toString(), 10);
         var minutes = parseInt(((timer % 3600) / 60).toString(), 10);
         var seconds = parseInt((timer % 60).toString(), 10);

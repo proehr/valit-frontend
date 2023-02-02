@@ -8,7 +8,7 @@
   >
     {{ question.question }}
   </div>
-  <div class="q-gutter-md q-mb-lg" v-if="question.type === 'radio'">
+  <div class="column q-gutter-md q-mb-lg" v-if="question.type === 'radio'">
     <q-radio
       v-for="(option, index) in question.options"
       dense
