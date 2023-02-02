@@ -54,37 +54,7 @@
     :columns="columnsTable"
     :rows="evaluations"
     @row-click="handleRowClick"
-  >
-    <template v-slot:body-cell-rating="props">
-      <q-td :props="props">
-        <q-icon
-          :size="!props.row.rating || props.row.rating === 0 ? 'xs' : 'lg'"
-          class="rating-icon q-mr-xs"
-          :name="
-            props.row.rating > 0
-              ? 'r_arrow_drop_up'
-              : props.row.rating < 0
-              ? 'r_arrow_drop_down'
-              : 'r_horizontal_rule'
-          "
-          :color="
-            props.row.rating > 0
-              ? 'green'
-              : props.row.rating < 0
-              ? 'red'
-              : 'grey-5'
-          "
-        />
-        {{
-          props.row.rating
-            ? props.row.rating > 0
-              ? `+${props.row.rating}%`
-              : `${props.row.rating}%`
-            : "No rating"
-        }}
-      </q-td>
-    </template>
-  </q-table>
+  />
   <EditCreateCourse
     v-model="showEditCourse"
     :key="editCourseKey"
@@ -119,29 +89,6 @@ export default {
         name: "Media Programming",
       },
       evaluations: [],
-      // evaluations: [
-      //   {
-      //     id: "1",
-      //     name: "Evaluation KW 45",
-      //     numberParticipants: "11/20",
-      //     date: "07/11/2022",
-      //     rating: -30,
-      //   },
-      //   {
-      //     id: "2",
-      //     name: "Evaluation KW 44",
-      //     numberParticipants: "10/20",
-      //     date: "31/10/2022",
-      //     rating: 10,
-      //   },
-      //   {
-      //     id: "3",
-      //     name: "Evaluation KW 43",
-      //     numberParticipants: "8/20",
-      //     date: "24/10/2022",
-      //     rating: 0,
-      //   },
-      // ],
     };
   },
   async mounted() {
@@ -173,13 +120,15 @@ export default {
           field: (row) => row.title, // row.name
           align: "left",
           headerStyle: "font-weight: 600",
+          style: "width: 400px",
         },
         {
           name: "numberParticipants",
           label: "Number of participants",
-          field: (row) => row.questions.length, // row.numberParticipants
+          field: (row) => row.numberParticipants, // row.numberParticipants
           align: "left",
           headerStyle: "font-weight: 600",
+          style: "width: 200px",
         },
         {
           name: "date",
@@ -187,13 +136,7 @@ export default {
           field: (row) => row.date,
           align: "left",
           headerStyle: "font-weight: 600",
-        },
-        {
-          name: "rating",
-          label: "Rating",
-          field: (row) => row.rating,
-          align: "left",
-          headerStyle: "font-weight: 600",
+          style: "width: 200px",
         },
       ];
     },
