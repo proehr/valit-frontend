@@ -73,5 +73,9 @@ export default {
     neutral: "Neutral",
     good: "Good",
     very_good: "Very good"
+  },
+
+  evaluation: {
+    answersNumbers: "0 answers | 1 answer | {count} answers"
   }
 };

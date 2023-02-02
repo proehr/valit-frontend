@@ -16,7 +16,7 @@
         </div>
       </div>
       <div class="text-grey-6 q-mt-xs">
-        {{ evaluation.answers.length }} {{ $t("evaluation.answersNumber") }}
+        {{ $t("evaluation.answersNumber") }}
       </div>
     </q-card-section>
 

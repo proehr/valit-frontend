@@ -22,7 +22,6 @@
             {{ evaluation.questionKey }}
           </div>
           <div class="text-grey-6 q-mt-xs">
-            {{ evaluation.answers.length }}
             {{ $t("evaluation.answersNumber") }}
           </div>
         </q-card-section>
@@ -55,7 +54,7 @@ import EvaluationBarChart from "../../utils/EvaluationBarChart.vue";
 import { ref } from "vue";
 
 import { useUserStore } from "src/stores/user";
-import { Evaluation } from "../../../models/evaluation";
+import { Question } from "../../../models/question";
 
 export default {
   name: "SemesterEvalutionSummary",
@@ -69,7 +68,7 @@ export default {
     return {
       showAllEvaluationModal: ref(false),
       evaluationAllAnswerModalKey: 0,
-      questions: [] as Evaluation[],
+      questions: [] as Question[],
       currentPage: 1,
       isLoading: true,
     };
@@ -109,6 +108,7 @@ export default {
         },
       };
 
+      //TODO URL anpassen
       axios
         .get("http://localhost:8080/api/evaluations/2/summary", config)
         .then((response) => {

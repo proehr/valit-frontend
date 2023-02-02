@@ -1,64 +1,66 @@
 <template>
-  <div v-for="evaluation in data">
-    <div v-if="evaluation.type === 'freetext'">
-      <Freetext :evaluation="evaluation" />
+  <template v-if="!isLoading">
+    <div v-for="evaluation in questions">
+      <div v-if="evaluation.questionType === 'TEXT'">
+        <Freetext :evaluation="evaluation" />
+      </div>
+      <q-card
+        v-else-if="evaluation.questionType === 'SCALE'"
+        class="row full-width q-my-xl"
+      >
+        <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
+          <div class="text-subtitle1">
+            {{ evaluation.questionKey }}
+          </div>
+          <div class="text-grey-6 q-mt-xs">
+            {{ $tc("evaluation.answersNumber", evaluation.answers.length) }}
+          </div>
+        </q-card-section>
+        <EvaluationBarChart
+          :labels="choicesLabels(evaluation.choices)"
+          :data="mergeAnswers(evaluation.answers)"
+        />
+      </q-card>
+      <q-card
+        v-else-if="evaluation.questionType === 'SCALE'"
+        class="row full-width"
+      >
+        <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
+          <div class="text-subtitle1">
+            {{ evaluation.questionKey }}
+          </div>
+          <div class="text-grey-6 q-mt-xs">
+            {{ $tc("evaluation.answersNumber", evaluation.answers.length) }}
+          </div>
+        </q-card-section>
+        <EvaluationPieChart
+          :labels="choicesLabels(evaluation.choices)"
+          :data="mergeAnswers(evaluation.answers)"
+        />
+      </q-card>
     </div>
-    <q-card v-else-if="evaluation.type === 'bar-chart'" class="row full-width">
-      <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
-        <div class="text-subtitle1">
-          {{ evaluation.question }}
-        </div>
-        <div class="text-grey-6 q-mt-xs">
-          {{
-            (evaluation.answers as number[]).reduce(
-              (partialSum, a) => partialSum + a,
-              0
-            )
-          }}
-          answers
-        </div>
-      </q-card-section>
-      <EvaluationBarChart
-        :labels="evaluation.labels!"
-        :data="evaluation.answers"
-      />
-    </q-card>
-    <q-card v-else-if="evaluation.type === 'pie-chart'" class="row full-width">
-      <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
-        <div class="text-subtitle1">
-          {{ evaluation.question }}
-        </div>
-        <div class="text-grey-6 q-mt-xs">
-          {{
-            (evaluation.answers as number[]).reduce(
-              (partialSum, a) => partialSum + a,
-              0
-            )
-          }}
-          answers
-        </div>
-      </q-card-section>
-      <EvaluationPieChart
-        :labels="evaluation.labels!"
-        :data="evaluation.answers"
-      />
-    </q-card>
+  </template>
+  <div v-else class="flex flex-center full-height q-pt-xl">
+    <q-spinner-pie color="secondary" size="6em" />
   </div>
-
   <ShowAllAnswerModal
     v-model="showAllEvaluationModal"
     :key="evaluationAllAnswerModalKey"
-    :evaluation="data"
+    :evaluation="questions"
   />
 </template>
 
 <script lang="ts">
+import axios from "axios";
+
 import SecondaryButton from "../../utils/SecondaryButton.vue";
 import ShowAllAnswerModal from "../../dialogs/ShowAllAnswerModal.vue";
-import { ref } from "vue";
 import Freetext from "../../utils/Freetext.vue";
 import EvaluationBarChart from "../../utils/EvaluationBarChart.vue";
 import EvaluationPieChart from "../../utils/EvaluationPieChart.vue";
+import { ref } from "vue";
+import { useUserStore } from "src/stores/user";
+import { Question } from "src/models/question";
 
 export default {
   name: "EvalutionSummary",
@@ -70,47 +72,58 @@ export default {
     EvaluationPieChart,
   },
   data() {
-    const data = [
-      {
-        question: "1. How did you like the course today?",
-        answers: [1, 2, 2, 4, 2],
-        labels: ["Very bad", "Bad", "Neutral", "Good", "Very good"],
-        type: "bar-chart",
-      },
-      {
-        question: "2.What did you like or not like?",
-        answers: ["like 1", "like 2", "like 3", "like 4", "like 5", "like 6"],
-        type: "freetext",
-      },
-      {
-        question: "3.What did you learn today?",
-        answers: ["learn 1", "learn 2", "learn 3", "learn 4"],
-        type: "freetext",
-      },
-      {
-        question: "4. Do you have any suggestions for improvements?",
-        answers: [
-          "improvement 1",
-          "improvement 2",
-          "improvement 3",
-          "improvement 4",
-          "improvement 5",
-        ],
-        type: "freetext",
-      },
-      {
-        question:
-          "5. Are you motivated to spend your free time on todays topic?",
-        answers: [8, 1],
-        labels: ["Yes", "No"],
-        type: "pie-chart",
-      },
-    ];
     return {
-      data,
+      questions: [] as Question[],
       showAllEvaluationModal: ref(false),
       evaluationAllAnswerModalKey: 0,
+      isLoading: true,
     };
+  },
+  methods: {
+    mergeAnswers(answers: any[]) {
+      var mergedAnswers = [0, 0, 0, 0, 0];
+      answers.forEach(function (element) {
+        mergedAnswers[element.value] = (mergedAnswers[element.value] || 0) + 1;
+      });
+      return mergedAnswers;
+    },
+    choicesLabels(choices: any[]) {
+      return choices
+        .sort((a: any, b: any) => {
+          return a.choiceValue - b.choiceValue;
+        })
+        .map((a: any) => a.choiceKey);
+    },
+    getEvaluation() {
+      const store = useUserStore();
+
+      const config = {
+        headers: {
+          Authorization: `Bearer ${store.user?.token}`,
+        },
+      };
+
+      axios
+        .get(
+          `http://localhost:8080/api/evaluations/${this.$route.params.evaluation_id}/summary`,
+          config
+        )
+        .then((response) => {
+          this.questions = response.data.questions;
+        })
+        .catch((error) => {
+          this.$q.notify({
+            message: error.message,
+            color: "red-7",
+          });
+        })
+        .finally(() => {
+          this.isLoading = false;
+        });
+    },
+  },
+  mounted() {
+    this.getEvaluation();
   },
 };
 </script>
