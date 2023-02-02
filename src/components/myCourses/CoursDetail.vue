@@ -54,23 +54,7 @@
     :columns="columnsTable"
     :rows="evaluations"
     @row-click="handleRowClick"
-  >
-    <template v-slot:body-cell-rating="props">
-      <q-td :props="props">
-        <q-icon
-          size="lg"
-          class="rating-icon q-mr-xs"
-          :name="props.row.rating > 0 ? 'r_arrow_drop_up' : 'r_arrow_drop_down'"
-          :color="props.row.rating > 0 ? 'green' : 'red'"
-        />
-        {{
-          props.row.rating > 0
-            ? `+${props.row.rating}%`
-            : `${props.row.rating}%`
-        }}
-      </q-td>
-    </template>
-  </q-table>
+  />
   <EditCreateCourse
     v-model="showEditCourse"
     :key="editCourseKey"
@@ -86,6 +70,8 @@ import CoursRatingCard from "./semesterEvaluation/CoursRatingCard.vue";
 import StudentAttendanceCard from "./semesterEvaluation/StudentAttendanceCard.vue";
 import SuggestionsCard from "./semesterEvaluation/SuggestionsCard.vue";
 import EditCreateCourse from "../dialogs/CourseEditModal.vue";
+import { useFetch } from "../../hooks/useFetch";
+import { useUserStore } from "src/stores/user";
 
 export default {
   components: {
@@ -102,30 +88,28 @@ export default {
       course: {
         name: "Media Programming",
       },
-      evaluations: [
-        {
-          id: "1",
-          name: "Evaluation KW 45",
-          numberParticipants: "11/20",
-          date: "07/11/2022",
-          rating: -30,
-        },
-        {
-          id: "2",
-          name: "Evaluation KW 44",
-          numberParticipants: "10/20",
-          date: "31/10/2022",
-          rating: 10,
-        },
-        {
-          id: "3",
-          name: "Evaluation KW 43",
-          numberParticipants: "8/20",
-          date: "24/10/2022",
-          rating: -30,
-        },
-      ],
+      evaluations: [],
     };
+  },
+  async mounted() {
+    const store = useUserStore();
+    if (!store.user) return;
+
+    const url = `http://localhost:8080/api/courses/${this.$route.params.course_id}/all-evaluations`;
+    const { data, isError, errorMessage } = await useFetch(url, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${store.user.token}`,
+      },
+    });
+
+    if (isError.value) {
+      console.log(errorMessage.value);
+      return;
+    }
+
+    this.evaluations = data.value as [];
   },
   computed: {
     columnsTable(): QTableProps["columns"] {
@@ -133,16 +117,18 @@ export default {
         {
           name: "name",
           label: "Name",
-          field: (row) => row.name,
+          field: (row) => row.title, // row.name
           align: "left",
           headerStyle: "font-weight: 600",
+          style: "width: 400px",
         },
         {
           name: "numberParticipants",
           label: "Number of participants",
-          field: (row) => row.numberParticipants,
+          field: (row) => row.numberParticipants, // row.numberParticipants
           align: "left",
           headerStyle: "font-weight: 600",
+          style: "width: 200px",
         },
         {
           name: "date",
@@ -150,13 +136,7 @@ export default {
           field: (row) => row.date,
           align: "left",
           headerStyle: "font-weight: 600",
-        },
-        {
-          name: "rating",
-          label: "Rating",
-          field: (row) => row.rating,
-          align: "left",
-          headerStyle: "font-weight: 600",
+          style: "width: 200px",
         },
       ];
     },
