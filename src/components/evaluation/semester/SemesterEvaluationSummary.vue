@@ -113,9 +113,6 @@ export default {
         .get("http://localhost:8080/api/evaluations/2/summary", config)
         .then((response) => {
           this.questions = response.data.questions;
-          console.log(JSON.parse(JSON.stringify(this.questions)));
-          let result = this.questions[0].choices.map((a: any) => a.choiceKey);
-          console.log(result);
         })
         .catch((error) => {
           this.$q.notify({

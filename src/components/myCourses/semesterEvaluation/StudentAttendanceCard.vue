@@ -2,8 +2,8 @@
   <q-card class="full-height">
     <q-card-section class="row justify-between no-wrap">
       <div>
-        <div class="text-subtitle2">{{ $t('semesterStudentAttendance') }}</div>
-        <h1 class="attendance-percentage q-ma-none">90%</h1>
+        <div class="text-subtitle2">{{ $t("semesterStudentAttendance") }}</div>
+        <h1 class="attendance-percentage q-ma-none">{{ attendance }}%</h1>
       </div>
       <div
         class="attendance-icon q-pa-md bg-indigo-1 rounded-borders flex items-center justify-center"
@@ -12,13 +12,20 @@
       </div>
     </q-card-section>
     <q-card-section class="q-pt-none text-grey-6">
-      {{ $t('semesterStudentAttendanceText') }}
+      {{ $t("semesterStudentAttendanceText") }}
     </q-card-section>
   </q-card>
 </template>
 
 <script lang="ts">
-export default {};
+export default {
+  props: {
+    attendance: {
+      type: Number,
+      require: true,
+    },
+  },
+};
 </script>
 
 <style scoped lang="scss">

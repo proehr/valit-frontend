@@ -66,4 +66,12 @@ export default {
     "der eingeschriebenen Studenten besuchten regelmäßig den Kurs",
   semesterSuggestions: "Vorschläge für Verbesserungen",
   participantSelect: "Teilnehmer",
+
+  choices: {
+    very_bad: "Sehr schlecht",
+    bad: "Schlecht",
+    neutral: "Neutral",
+    good: "Gut",
+    very_good: "Sehr gut"
+  }
 };
