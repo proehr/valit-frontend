@@ -45,7 +45,7 @@
   <DrawerRight />
   <ShowQRCode
     v-model="showQRCodeModal"
-    :url="imgUrl"
+    :data="qrCodeData"
     :key="qrCodeModalKey"
     @forceRerender="forceRerenderDialog"
   />
@@ -77,7 +77,7 @@ export default {
     return {
       isCourseLive: true,
       showQRCodeModal: false,
-      imgUrl: "",
+      qrCodeData: {},
       qrCodeModalKey: 0,
     };
   },
@@ -113,14 +113,11 @@ export default {
         headers: {
           Authorization: `Bearer ${store.user?.token}`,
         },
-        responseType: "blob" as any,
       };
       axios
         .request(config)
         .then((response) => {
-          console.log(response);
-
-          this.imgUrl = URL.createObjectURL(response.data);
+          this.qrCodeData = response.data;
           this.showQRCodeModal = true;
         })
         .catch((error) => {

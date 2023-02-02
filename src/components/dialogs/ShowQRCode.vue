@@ -2,10 +2,14 @@
   <q-dialog :value="value" @hide="closeDialog">
     <q-card class="q-py-xl">
       <q-card-section class="q-pb-lg flex flex-center">
-        <q-img class="qr-code" :src="url" width="450px" />
+        <q-img
+          class="qr-code"
+          :src="`data:image/png;base64,${data.byteArray}`"
+          width="450px"
+        />
       </q-card-section>
       <q-card-section class="q-pt-xl q-pb-lg flex flex-center text-h6">
-        {{ shortcode }}
+        {{ data.shortcode }}
       </q-card-section>
     </q-card>
   </q-dialog>
@@ -17,11 +21,10 @@ export default {
     value: {
       type: Boolean,
     },
-    url: {
-      type: String,
-    },
-    shortcode: {
-      type: String,
+    data: {
+      type: Object,
+      require: true,
+      default: {},
     },
   },
   methods: {
