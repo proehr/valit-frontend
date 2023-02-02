@@ -1,43 +1,61 @@
 <template>
-  <div v-for="evaluation in data">
-    <div v-if="evaluation.type === 'freetext'">
-      <Freetext :evaluation="evaluation" />
+  <template v-if="!isLoading">
+    <div class="text-h6">{{ sectionHeadline }}</div>
+    <div v-for="evaluation in questions">
+      <div
+        v-if="
+          evaluation.questionType === 'TEXT' &&
+          evaluation.sectionNumber == currentPage
+        "
+      >
+        <Freetext :evaluation="evaluation" />
+      </div>
+      <q-card
+        v-else-if="
+          evaluation.questionType === 'SCALE' &&
+          evaluation.sectionNumber == currentPage
+        "
+        class="row full-width q-my-xl"
+      >
+        <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
+          <div class="text-subtitle1">
+            {{ evaluation.questionKey }}
+          </div>
+          <div class="text-grey-6 q-mt-xs">
+            {{ evaluation.answers.length }}
+            {{ $t("evaluation.answersNumber") }}
+          </div>
+        </q-card-section>
+        <EvaluationBarChart
+          :labels="choicesLabels(evaluation.choices)"
+          :data="mergeAnswers(evaluation.answers)"
+        />
+      </q-card>
     </div>
-    <q-card v-else-if="evaluation.type === 'bar-chart'" class="row full-width q-my-xl">
-      <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
-        <div class="text-subtitle1">
-          {{ evaluation.question }}
-        </div>
-        <div class="text-grey-6 q-mt-xs">
-          {{
-            (evaluation.answers as number[]).reduce(
-              (partialSum, a) => partialSum + a,
-              0
-            )
-          }}
-          answers
-        </div>
-      </q-card-section>
-      <EvaluationBarChart
-        :labels="evaluation.labels!"
-        :data="evaluation.answers"
-      />
-    </q-card>
+    <div class="flex flex-center">
+      <q-pagination v-model="currentPage" :max="4" />
+    </div>
+  </template>
+  <div v-else class="flex flex-center full-height q-pt-xl">
+    <q-spinner-pie color="secondary" size="6em" />
   </div>
-
   <ShowAllAnswerModal
     v-model="showAllEvaluationModal"
     :key="evaluationAllAnswerModalKey"
-    :evaluation="data"
+    :evaluation="questions"
   />
 </template>
 
 <script lang="ts">
+import axios from "axios";
 import SecondaryButton from "../../utils/SecondaryButton.vue";
 import ShowAllAnswerModal from "../../dialogs/ShowAllAnswerModal.vue";
 import Freetext from "../../utils/Freetext.vue";
 import EvaluationBarChart from "../../utils/EvaluationBarChart.vue";
 import { ref } from "vue";
+
+import { useUserStore } from "src/stores/user";
+import { Evaluation } from "../../../models/evaluation";
 
 export default {
   name: "SemesterEvalutionSummary",
@@ -48,55 +66,70 @@ export default {
     EvaluationBarChart,
   },
   data() {
-    const data = [
-      {
-        question: "1. How would you rate the course overall?",
-        answers: [4, 1, 5, 8, 2],
-        labels: ["Very bad", "Bad", "Neutral", "Good", "Very good"],
-        type: "bar-chart",
-      },
-      {
-        question: "2. Was the work for this class easy or hard?",
-        answers: [2, 7, 5, 1, 1],
-        labels: ["Very hard", "Hard", "Neutral", "Easy", "Very easy"],
-        type: "bar-chart",
-      },
-      {
-        question: "3. How do you assess your learning progress?",
-        answers: [1, 1, 5, 8, 4],
-        labels: ["Very bad", "Bad", "Neutral", "Good", "Very good"],
-        type: "bar-chart",
-      },
-      {
-        question: "4. What improvements would you make to this course?",
-        answers: [
-          "improvement 1",
-          "improvement 2",
-          "improvement 3",
-          "improvement 4",
-          "improvement 5",
-          "improvement 6",
-        ],
-        type: "freetext",
-      },
-      {
-        question: "5. What did you like about this course?",
-        answers: ["like 1", "like 2", "like 3", "like 4"],
-        type: "freetext",
-      },
-      {
-        question:
-          "6. How useful were the course materials (readings, lectures, assignments)?",
-        answers: [1, 12, 3, 0, 3],
-        labels: ["Very useless", "Useless", "Neutral", "Useful", "Very Useful"],
-        type: "bar-chart",
-      },
-    ];
     return {
-      data,
       showAllEvaluationModal: ref(false),
       evaluationAllAnswerModalKey: 0,
+      questions: [] as Evaluation[],
+      currentPage: 1,
+      isLoading: true,
     };
+  },
+  computed: {
+    sectionHeadline() {
+      return this.currentPage == 1
+        ? this.$t("evaluation.headlines.generalCourseQuestions")
+        : this.currentPage == 2
+        ? this.$t("evaluation.headlines.courseTopics")
+        : this.currentPage == 3
+        ? this.$t("evaluation.headlines.teacherFeedback")
+        : this.$t("evaluation.headlines.studentProfile");
+    },
+  },
+  methods: {
+    mergeAnswers(answers: any[]) {
+      var mergedAnswers = [0, 0, 0, 0, 0];
+      answers.forEach(function (element) {
+        mergedAnswers[element.value] = (mergedAnswers[element.value] || 0) + 1;
+      });
+      return mergedAnswers;
+    },
+    choicesLabels(choices: any[]) {
+      return choices
+        .sort((a: any, b: any) => {
+          return a.choiceValue - b.choiceValue;
+        })
+        .map((a: any) => a.choiceKey);
+    },
+    getSemesterEvaluation() {
+      const store = useUserStore();
+
+      const config = {
+        headers: {
+          Authorization: `Bearer ${store.user?.token}`,
+        },
+      };
+
+      axios
+        .get("http://localhost:8080/api/evaluations/2/summary", config)
+        .then((response) => {
+          this.questions = response.data.questions;
+          console.log(JSON.parse(JSON.stringify(this.questions)));
+          let result = this.questions[0].choices.map((a: any) => a.choiceKey);
+          console.log(result);
+        })
+        .catch((error) => {
+          this.$q.notify({
+            message: error.message,
+            color: "red-7",
+          });
+        })
+        .finally(() => {
+          this.isLoading = false;
+        });
+    },
+  },
+  mounted() {
+    this.getSemesterEvaluation();
   },
 };
 </script>

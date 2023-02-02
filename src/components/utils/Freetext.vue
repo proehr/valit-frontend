@@ -3,7 +3,7 @@
     <q-card-section class="q-pa-lg">
       <div class="row no-wrap items-center q-col-gutter-sm">
         <div class="text-subtitle1 col">
-          {{ evaluation.question }}
+          {{ evaluation.questionKey }}
         </div>
         <q-space />
         <div>
@@ -16,7 +16,7 @@
         </div>
       </div>
       <div class="text-grey-6 q-mt-xs">
-        {{ evaluation.answers.length }} answers
+        {{ evaluation.answers.length }} {{ $t("evaluation.answersNumber") }}
       </div>
     </q-card-section>
 
@@ -24,7 +24,9 @@
       v-for="answer in evaluation.answers.slice(0, 3)"
       class="q-py-sm q-px-lg"
     >
-      <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">{{ answer }}</div>
+      <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">
+        {{ answer.value }}
+      </div>
     </q-card-section>
   </q-card>
 
