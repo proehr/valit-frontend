@@ -6,6 +6,7 @@
     :title="course.name"
     @primaryActionClick="showEditCourse = true"
     @secondaryActionClick="$router.push('/dashboard/live-feedback')"
+    :goBack="true"
   >
     <template v-slot:subTitle>
       <div class="row q-gutter-x-lg q-gutter-y-sm">
