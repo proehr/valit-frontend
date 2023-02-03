@@ -16,13 +16,14 @@
 </template>
 
 <script lang="ts">
+import type { QRCodeData } from "../../models/models";
 export default {
   props: {
     value: {
       type: Boolean,
     },
     data: {
-      type: Object,
+      type: Object as () => QRCodeData,
       require: true,
       default: {},
     },

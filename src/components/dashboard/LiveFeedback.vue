@@ -59,10 +59,9 @@ import StudentFeedbackLive from "./StudentFeedback.vue";
 import SurveyLive from "./SurveyLive.vue";
 import SecondaryButton from "../utils/SecondaryButton.vue";
 import ShowQRCode from "../dialogs/ShowQRCode.vue";
-
 import { useUserStore } from "src/stores/user";
-
 import html2canvas from "html2canvas";
+import { QRCodeData } from "src/models/models";
 
 export default {
   components: {
@@ -77,7 +76,7 @@ export default {
     return {
       isCourseLive: true,
       showQRCodeModal: false,
-      qrCodeData: {},
+      qrCodeData: {} as () => QRCodeData,
       qrCodeModalKey: 0,
     };
   },
@@ -116,11 +115,11 @@ export default {
       };
       axios
         .request(config)
-        .then((response) => {
+        .then((response: { data: () => QRCodeData }) => {
           this.qrCodeData = response.data;
           this.showQRCodeModal = true;
         })
-        .catch((error) => {
+        .catch((error: { message: any }) => {
           this.$q.notify({
             message: error.message,
             color: "red-7",
