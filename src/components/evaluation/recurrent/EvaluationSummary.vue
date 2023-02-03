@@ -17,7 +17,7 @@
           </div>
         </q-card-section>
         <EvaluationBarChart
-          :labels="choicesLabels(evaluation.choices)"
+          :labels="choicesLabels(evaluation.choices ?? {} as Choice[])"
           :data="mergeAnswers(evaluation.answers)"
         />
       </q-card>
@@ -34,7 +34,7 @@
           </div>
         </q-card-section>
         <EvaluationPieChart
-          :labels="choicesLabels(evaluation.choices)"
+          :labels="choicesLabels(evaluation.choices ?? {} as Choice[])"
           :data="mergeAnswers(evaluation.answers)"
         />
       </q-card>
@@ -60,7 +60,7 @@ import EvaluationBarChart from "../../utils/EvaluationBarChart.vue";
 import EvaluationPieChart from "../../utils/EvaluationPieChart.vue";
 import { ref } from "vue";
 import { useUserStore } from "src/stores/user";
-import { Question } from "src/models/question";
+import { Answer, Choice, Question } from "src/models/question";
 
 export default {
   name: "EvalutionSummary",
@@ -80,19 +80,20 @@ export default {
     };
   },
   methods: {
-    mergeAnswers(answers: any[]) {
+    mergeAnswers(answers: Answer[]) {
       var mergedAnswers = [0, 0, 0, 0, 0];
       answers.forEach(function (element) {
-        mergedAnswers[element.value] = (mergedAnswers[element.value] || 0) + 1;
+        mergedAnswers[element.value as number] =
+          (mergedAnswers[element.value as number] || 0) + 1;
       });
       return mergedAnswers;
     },
-    choicesLabels(choices: any[]) {
+    choicesLabels(choices: Choice[]) {
       return choices
-        .sort((a: any, b: any) => {
+        .sort((a: Choice, b: Choice) => {
           return a.choiceValue - b.choiceValue;
         })
-        .map((a: any) => a.choiceKey);
+        .map((a: Choice) => a.choiceKey);
     },
     getEvaluation() {
       const store = useUserStore();
@@ -103,6 +104,7 @@ export default {
         },
       };
 
+      console.log(this.$route.params.evaluation_id);
       axios
         .get(
           `http://localhost:8080/api/evaluations/${this.$route.params.evaluation_id}/summary`,

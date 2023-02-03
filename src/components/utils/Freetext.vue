@@ -42,12 +42,13 @@ import SecondaryButton from "./SecondaryButton.vue";
 import ShowAllAnswerModal from "../dialogs/ShowAllAnswerModal.vue";
 
 import { ref } from "vue";
+import { Question } from "src/models/question";
 
 export default {
   name: "FreeText", // FreetextSummary
   props: {
     evaluation: {
-      type: Object,
+      type: Object as () => Question,
       required: true,
     },
   },

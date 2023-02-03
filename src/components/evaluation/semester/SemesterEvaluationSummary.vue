@@ -26,7 +26,7 @@
           </div>
         </q-card-section>
         <EvaluationBarChart
-          :labels="choicesLabels(evaluation.choices)"
+          :labels="choicesLabels(evaluation.choices ?? {} as Choice[])"
           :data="mergeAnswers(evaluation.answers)"
         />
       </q-card>
@@ -54,7 +54,7 @@ import EvaluationBarChart from "../../utils/EvaluationBarChart.vue";
 import { ref } from "vue";
 
 import { useUserStore } from "src/stores/user";
-import { Question } from "../../../models/question";
+import { Answer, Choice, Question } from "../../../models/question";
 
 export default {
   name: "SemesterEvalutionSummary",
@@ -85,19 +85,20 @@ export default {
     },
   },
   methods: {
-    mergeAnswers(answers: any[]) {
+    mergeAnswers(answers: Answer[]): number[] {
       var mergedAnswers = [0, 0, 0, 0, 0];
       answers.forEach(function (element) {
-        mergedAnswers[element.value] = (mergedAnswers[element.value] || 0) + 1;
+        mergedAnswers[element.value as number] =
+          (mergedAnswers[element.value as number] || 0) + 1;
       });
       return mergedAnswers;
     },
-    choicesLabels(choices: any[]) {
+    choicesLabels(choices: Choice[]): string[] {
       return choices
-        .sort((a: any, b: any) => {
+        .sort((a: Choice, b: Choice) => {
           return a.choiceValue - b.choiceValue;
         })
-        .map((a: any) => a.choiceKey);
+        .map((a: Choice) => a.choiceKey);
     },
     getSemesterEvaluation() {
       const store = useUserStore();
@@ -108,9 +109,11 @@ export default {
         },
       };
 
-      //TODO URL anpassen
       axios
-        .get("http://localhost:8080/api/evaluations/2/summary", config)
+        .get(
+          `http://localhost:8080/api/evaluations/${this.$route.params.course_id}/summary`,
+          config
+        )
         .then((response) => {
           this.questions = response.data.questions;
         })

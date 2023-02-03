@@ -57,6 +57,10 @@ export default {
       evaluationid: "1",
     };
   },
+  mounted() {
+    // TODO:
+    console.log("mounted");
+  },
   methods: {
     forceRerenderDialog() {
       this.evaluationEditModalKey += 1;

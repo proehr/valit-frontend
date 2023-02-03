@@ -39,7 +39,7 @@
     </div>
     <div class="row q-col-gutter-md">
       <div class="col-xs-12 col-sm">
-        <CoursRatingCard :answers="mergedRatingAnswers" />
+        <CoursRatingCard :answers="mergedRatingAnswers ?? []" />
       </div>
       <div class="col-xs-12 col-sm">
         <StudentAttendanceCard :attendance="attendancePercentage" />
@@ -76,6 +76,8 @@ import SuggestionsCard from "./semesterEvaluation/SuggestionsCard.vue";
 import EditCreateCourse from "../dialogs/CourseEditModal.vue";
 import { useFetch } from "../../hooks/useFetch";
 import { useUserStore } from "src/stores/user";
+import { Evaluation } from "src/models/evaluation";
+import { Answer, Question } from "src/models/question";
 
 export default {
   components: {
@@ -92,8 +94,8 @@ export default {
       course: {
         name: "Media Programming",
       },
-      recurrentEvaluations: [],
-      semesterEvaluation: {} as any,
+      recurrentEvaluations: [] as Evaluation[],
+      semesterEvaluation: {} as Evaluation,
       isLoading: true,
     };
   },
@@ -102,7 +104,7 @@ export default {
     if (!store.user) return;
 
     const url = `http://localhost:8080/api/courses/${this.$route.params.course_id}/all-evaluations`;
-    const { data, isError, errorMessage } = await useFetch(url, {
+    const { data, isError, errorMessage } = await useFetch<Evaluation[]>(url, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -116,33 +118,36 @@ export default {
     }
     this.isLoading = false;
 
-    const evaluations = data.value as [];
+    const evaluations = data.value as Evaluation[];
     this.recurrentEvaluations = evaluations.filter(
-      (evaluation: any) => evaluation.type === "REGULAR"
+      (evaluation: Evaluation) => evaluation.type === "REGULAR"
     );
     this.semesterEvaluation = evaluations.filter(
-      (evaluation: any) => evaluation.type === "FINAL"
+      (evaluation: Evaluation) => evaluation.type === "FINAL"
     )[0];
   },
   computed: {
     mergedRatingAnswers() {
       const courseRatingQuestion = this.semesterEvaluation.questions.filter(
-        (question: any) => question.questionPosition == 1
+        (question: Question) => question.questionPosition == 1
       )[0];
 
-      var mergedAnswers = [0, 0, 0, 0, 0];
-      courseRatingQuestion.answers?.forEach(function (element: any) {
-        mergedAnswers[element.value] = (mergedAnswers[element.value] || 0) + 1;
+      if (!courseRatingQuestion) return;
+      const mergedAnswers = [0, 0, 0, 0, 0];
+      courseRatingQuestion.answers.forEach(function (element: Answer) {
+        mergedAnswers[element.value as number] =
+          (mergedAnswers[element.value as number] || 0) + 1;
       });
       return mergedAnswers;
     },
     attendancePercentage() {
       const courseAttendanceQuestion = this.semesterEvaluation.questions.filter(
-        (question: any) => question.questionPosition == 19
+        (question: Question) => question.questionPosition == 19
       )[0];
 
-      const visitedOften = courseAttendanceQuestion.answers?.filter(
-        (answer: any) => {
+      if (!courseAttendanceQuestion) return;
+      const visitedOften = courseAttendanceQuestion.answers.filter(
+        (answer: Answer) => {
           return answer.value === 3 || answer.value === 4;
         }
       );
@@ -153,10 +158,11 @@ export default {
     suggestions() {
       const courseSuggestionsQuestion =
         this.semesterEvaluation.questions.filter(
-          (question: any) => question.questionPosition == 4
+          (question: Question) => question.questionPosition == 4
         )[0];
 
-      return courseSuggestionsQuestion.answers?.slice(0, 3);
+      if (!courseSuggestionsQuestion) return;
+      return courseSuggestionsQuestion.answers.slice(0, 3);
     },
     columnsTable(): QTableProps["columns"] {
       return [
@@ -191,7 +197,8 @@ export default {
     forceRerenderDialog() {
       this.editCourseKey += 1;
     },
-    handleRowClick(_evt: any, row: { id: any }, _index: any) {
+    handleRowClick(_evt: Event, row: { id: any }, _index: number) {
+      console.log(row);
       this.$router.push(`${this.$route.path}/evaluation/${row.id}/summary`);
     },
     goToSemesterEvaluation() {

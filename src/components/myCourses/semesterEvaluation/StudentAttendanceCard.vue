@@ -3,7 +3,9 @@
     <q-card-section class="row justify-between no-wrap">
       <div>
         <div class="text-subtitle2">{{ $t("semesterStudentAttendance") }}</div>
-        <h1 class="attendance-percentage q-ma-none">{{ attendance }}%</h1>
+        <h1 class="attendance-percentage q-ma-none">
+          {{ attendance ? `${attendance}%` : "0" }}
+        </h1>
       </div>
       <div
         class="attendance-icon q-pa-md bg-indigo-1 rounded-borders flex items-center justify-center"
@@ -12,7 +14,7 @@
       </div>
     </q-card-section>
     <q-card-section class="q-pt-none text-grey-6">
-      {{ $t("semesterStudentAttendanceText") }}
+      {{ attendance ? $t("semesterStudentAttendanceText") : "" }}
     </q-card-section>
   </q-card>
 </template>
