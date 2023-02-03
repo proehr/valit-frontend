@@ -1,5 +1,6 @@
 <template>
   <HeaderLayout
+    v-if="Object.keys(course).length > 0"
     secondaryButtonTitle="Go to live"
     primaryButtonTitle="Edit Course"
     :title="course.name"
@@ -10,19 +11,19 @@
       <div class="row q-gutter-x-lg q-gutter-y-sm">
         <div class="text-grey-6 flex items-center">
           <q-icon name="r_schedule" color="grey-5" class="q-mr-sm" />
-          <div>Mo, 14:00-15:30 | weekly</div>
+          <div>{{ courseDateFormatted }}</div>
         </div>
         <div class="text-grey-6 flex items-center">
           <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
-          20 participants
+          {{ course.studentCount }} participants
         </div>
         <div class="text-grey-6 flex items-center">
           <q-icon name="r_school" color="grey-5" class="q-mr-sm" />
-          Mediendesigninformatik
+          {{ course.degree }}
         </div>
         <div class="text-grey-6 flex items-center">
           <q-icon name="r_calendar_today" color="grey-5" class="q-mr-sm" />
-          WiSe 2022/23
+          {{ course.semester?.semesterName }}
         </div>
       </div>
     </template>
@@ -55,6 +56,7 @@
     :rows="evaluations"
     @row-click="handleRowClick"
   />
+
   <EditCreateCourse
     v-model="showEditCourse"
     :key="editCourseKey"
@@ -64,7 +66,6 @@
 
 <script lang="ts">
 import type { QTableProps } from "quasar";
-
 import HeaderLayout from "../../components/layout/HeaderLayout.vue";
 import CoursRatingCard from "./semesterEvaluation/CoursRatingCard.vue";
 import StudentAttendanceCard from "./semesterEvaluation/StudentAttendanceCard.vue";
@@ -72,6 +73,7 @@ import SuggestionsCard from "./semesterEvaluation/SuggestionsCard.vue";
 import EditCreateCourse from "../dialogs/CourseEditModal.vue";
 import { useFetch } from "../../hooks/useFetch";
 import { useUserStore } from "src/stores/user";
+import { Course, formatWeekday, Weekday } from "../../models/course";
 
 export default {
   components: {
@@ -85,18 +87,21 @@ export default {
     return {
       showEditCourse: false,
       editCourseKey: 1,
-      course: {
-        name: "Media Programming",
-      },
+      course: {} as Course,
       evaluations: [],
+      courseDateFormatted: "",
     };
   },
   async mounted() {
     const store = useUserStore();
     if (!store.user) return;
 
-    const url = `http://localhost:8080/api/courses/${this.$route.params.course_id}/all-evaluations`;
-    const { data, isError, errorMessage } = await useFetch(url, {
+    const courseUrl = `http://localhost:8080/api/courses/${this.$route.params.course_id}`;
+    const {
+      data: courseData,
+      isError: courseIsError,
+      errorMessage: courseErrorMessage,
+    } = await useFetch(courseUrl, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -104,12 +109,39 @@ export default {
       },
     });
 
-    if (isError.value) {
-      console.log(errorMessage.value);
+    if (courseIsError.value) {
+      console.log(courseErrorMessage.value);
       return;
     }
 
-    this.evaluations = data.value as [];
+    this.course = courseData.value as Course;
+    this.courseDateFormatted = `
+    ${this.formatWeekday(this.course.weekday)}
+              ${this.course.timeStart}
+              -
+              ${this.course.timeEnd}
+               |
+               ${this.course.interval.toLocaleLowerCase()}`;
+
+    const evaluationsUrl = `http://localhost:8080/api/courses/${this.$route.params.course_id}/all-evaluations`;
+    const {
+      data: evaluationData,
+      isError: evaluationIsError,
+      errorMessage: evaluationErrorMessage,
+    } = await useFetch(evaluationsUrl, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${store.user.token}`,
+      },
+    });
+
+    if (evaluationIsError.value) {
+      console.log(evaluationErrorMessage.value);
+      return;
+    }
+
+    this.evaluations = evaluationData.value as [];
   },
   computed: {
     columnsTable(): QTableProps["columns"] {
@@ -125,7 +157,8 @@ export default {
         {
           name: "numberParticipants",
           label: "Number of participants",
-          field: (row) => row.numberParticipants, // row.numberParticipants
+          field: (row) => `${row.questions.length}/${this.course.studentCount}`,
+          // row.numberParticipants
           align: "left",
           headerStyle: "font-weight: 600",
           style: "width: 200px",
@@ -150,6 +183,9 @@ export default {
     },
     goToSemesterEvaluation() {
       this.$router.push(`${this.$route.path}/semesterevaluation`);
+    },
+    formatWeekday(weekday: string) {
+      return formatWeekday(weekday as Weekday);
     },
   },
 };
