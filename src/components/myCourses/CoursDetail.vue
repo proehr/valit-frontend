@@ -74,6 +74,7 @@ import EditCreateCourse from "../dialogs/CourseEditModal.vue";
 import { useFetch } from "../../hooks/useFetch";
 import { useUserStore } from "src/stores/user";
 import { Course, formatWeekday, Weekday } from "../../models/course";
+import moment from "moment";
 
 export default {
   components: {
@@ -115,11 +116,13 @@ export default {
     }
 
     this.course = courseData.value as Course;
+    const timeStart = moment(this.course.timeStart, "HH:mm:ss").format("hh:mm");
+    const timeEnd = moment(this.course.timeEnd, "HH:mm:ss").format("hh:mm");
     this.courseDateFormatted = `
     ${this.formatWeekday(this.course.weekday)}
-              ${this.course.timeStart}
+              ${timeStart}
               -
-              ${this.course.timeEnd}
+              ${timeEnd}
                |
                ${this.course.interval.toLocaleLowerCase()}`;
 
