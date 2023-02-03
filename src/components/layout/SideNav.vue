@@ -140,6 +140,7 @@ import { User } from "../../models/user";
 import { useI18n } from "vue-i18n";
 import { useQuasar } from "quasar";
 import { ref, watch } from "vue";
+import { useLanguageStore } from 'stores/lang';
 
 export default {
   name: "sideNav",
@@ -203,13 +204,15 @@ export default {
     const { locale } = useI18n({ useScope: "global" });
     const $q = useQuasar();
     const lang = ref($q.lang.isoName);
+    const languageStore = useLanguageStore();
 
-    return { locale, $q, lang };
+    return { locale, $q, lang, languageStore };
   },
 
   methods: {
     switchLangDE() {
       this.locale = "de";
+      this.languageStore.$patch({language: "de"});
 
       import("quasar/lang/de").then((lang) => {
         this.$q.lang.set(lang.default);
@@ -218,6 +221,7 @@ export default {
 
     switchLangEN() {
       this.locale = "en-US";
+      this.languageStore.$patch({language: "en-US"});
 
       import("quasar/lang/en-US").then((lang) => {
         this.$q.lang.set(lang.default);
