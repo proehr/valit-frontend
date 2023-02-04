@@ -3,6 +3,7 @@
     <q-card class="q-py-xl">
       <q-card-section class="q-pb-lg flex flex-center">
         <q-img
+          v-if="data.byteArray"
           class="qr-code"
           :src="`data:image/png;base64,${data.byteArray}`"
           width="450px"
@@ -16,6 +17,7 @@
 </template>
 
 <script lang="ts">
+import { PropType } from "vue";
 import type { QRCodeData } from "../../models/models";
 export default {
   props: {
@@ -23,7 +25,7 @@ export default {
       type: Boolean,
     },
     data: {
-      type: Object as () => QRCodeData,
+      type: Object as PropType<QRCodeData>,
       require: true,
       default: {},
     },

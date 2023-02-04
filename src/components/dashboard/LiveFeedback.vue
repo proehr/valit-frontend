@@ -76,7 +76,7 @@ export default {
     return {
       isCourseLive: true,
       showQRCodeModal: false,
-      qrCodeData: {} as () => QRCodeData,
+      qrCodeData: {} as QRCodeData,
       qrCodeModalKey: 0,
     };
   },
@@ -114,7 +114,7 @@ export default {
       };
       axios
         .request(config)
-        .then((response: { data: () => QRCodeData }) => {
+        .then((response: { data: QRCodeData }) => {
           this.qrCodeData = response.data;
           this.showQRCodeModal = true;
         })
