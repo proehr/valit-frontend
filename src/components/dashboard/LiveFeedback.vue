@@ -104,7 +104,6 @@ export default {
     },
     showQRCode() {
       this.$q.loading.show();
-
       const store = useUserStore();
       const config = {
         url: "http://localhost:8080/api/courses/1/qr-code",
