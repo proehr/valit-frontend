@@ -33,26 +33,44 @@
     <div class="row justify-between items-baseline">
       <div class="q-my-md text-subtitle1">Semesterevaluation</div>
       <div
+        v-if="semesterEvaluation && Object.keys(semesterEvaluation).length > 0"
         class="q-my-md text-body2 cursor-pointer"
         @click="goToSemesterEvaluation"
       >
         Show details
       </div>
     </div>
-    <div class="row q-col-gutter-md">
-      <div class="col-xs-12 col-sm">
-        <CoursRatingCard :answers="mergedRatingAnswers ?? []" />
+    <template
+      v-if="semesterEvaluation && Object.keys(semesterEvaluation).length > 0"
+    >
+      <div class="row q-col-gutter-md">
+        <div class="col-xs-12 col-sm">
+          <CoursRatingCard :answers="mergedRatingAnswers ?? []" />
+        </div>
+        <div class="col-xs-12 col-sm">
+          <StudentAttendanceCard :attendance="attendancePercentage" />
+        </div>
+        <div class="col-xs-12 col-sm-12 col-md">
+          <SuggestionsCard :suggestions="suggestions" />
+        </div>
       </div>
-      <div class="col-xs-12 col-sm">
-        <StudentAttendanceCard :attendance="attendancePercentage" />
-      </div>
-      <div class="col-xs-12 col-sm-12 col-md">
-        <SuggestionsCard :suggestions="suggestions" />
+    </template>
+    <div
+      v-else
+      class="empty-semester rounded-borders q-py-lg flex items-center column"
+    >
+      <div class="text-bold q-mb-sm">No semester evluation data available</div>
+      <div class="text-grey-5 q-mb-sm">
+        The semester evaluation did not take place yet. At the end of the
+        semester, your students' answers will be visible here.
       </div>
     </div>
+
     <div class="q-mt-xl q-mb-md text-subtitle1">Recurrent Evaluations</div>
     <q-table
       row-key="name"
+      class="evaluation-table"
+      :grid="$q.screen.xs"
       :columns="columnsTable"
       :rows="recurrentEvaluations"
       @row-click="handleRowClick"
@@ -83,7 +101,6 @@ import {
   formatWeekday,
   Weekday,
 } from "../../models/course";
-import moment from "moment";
 import { Evaluation } from "src/models/evaluation";
 import { Answer, Question } from "src/models/question";
 
@@ -207,8 +224,8 @@ export default {
           label: "Name",
           field: (row: Evaluation) => row.title, // row.name
           align: "left",
-          headerStyle: "font-weight: 600",
-          style: "width: 400px",
+          headerStyle: "font-weight: 700",
+          style: "max-width: 300px; min-width: 300px; font-weight: 600",
         },
         {
           name: "numberParticipants",
@@ -217,16 +234,16 @@ export default {
             `${row.questions.length}/${this.course.studentCount}`,
           // row.numberParticipants
           align: "left",
-          headerStyle: "font-weight: 600",
-          style: "width: 200px",
+          headerStyle: "font-weight: 700",
+          style: "max-width: 100px; min-width: 100px; color: #4B5563",
         },
         {
           name: "date",
           label: "Date",
           field: (row: Evaluation) => row.date,
           align: "left",
-          headerStyle: "font-weight: 600",
-          style: "width: 200px",
+          headerStyle: "font-weight: 700",
+          style: "max-width: 150px; min-width: 150px; color: #4B5563",
         },
       ];
     },
@@ -251,3 +268,17 @@ export default {
   },
 };
 </script>
+
+<style scoped lang="scss">
+.empty-semester {
+  border: 1px solid $grey-3;
+  background-color: #c9d1db31;
+}
+
+.evaluation-table {
+  &:deep(td) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+</style>

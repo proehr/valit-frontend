@@ -42,19 +42,19 @@ export type Weekday = typeof WEEKDAY_TYPE[keyof typeof WEEKDAY_TYPE];
 export function formatWeekday(weekday: Weekday) {
   switch (weekday) {
     case WEEKDAY_TYPE.MONDAY:
-      return "Mo.";
+      return "Mo,";
     case WEEKDAY_TYPE.TUESDAY:
-      return "Di.";
+      return "Di,";
     case WEEKDAY_TYPE.WEDNESDAY:
-      return "Mi.";
+      return "Mi,";
     case WEEKDAY_TYPE.THURSDAY:
-      return "Do.";
+      return "Do,";
     case WEEKDAY_TYPE.FRIDAY:
-      return "Fr.";
+      return "Fr,";
     case WEEKDAY_TYPE.SATURDAY:
-      return "Sa.";
+      return "Sa,";
     case WEEKDAY_TYPE.SUNDAY:
-      return "So.";
+      return "So,";
     default:
       return weekday;
   }
