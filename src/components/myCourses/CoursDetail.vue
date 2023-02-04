@@ -1,29 +1,31 @@
 <template>
   <template v-if="!isLoading">
     <HeaderLayout
+      v-if="Object.keys(course).length > 0"
       secondaryButtonTitle="Go to live"
       primaryButtonTitle="Edit Course"
       :title="course.name"
       @primaryActionClick="showEditCourse = true"
       @secondaryActionClick="$router.push('/dashboard/live-feedback')"
+      :goBack="true"
     >
       <template v-slot:subTitle>
         <div class="row q-gutter-x-lg q-gutter-y-sm">
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_schedule" color="grey-5" class="q-mr-sm" />
-            <div>Mo, 14:00-15:30 | weekly</div>
+            <div>{{ courseDateFormatted }}</div>
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
-            20 participants
+            {{ course.studentCount }} participants
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_school" color="grey-5" class="q-mr-sm" />
-            Mediendesigninformatik
+            {{ course.degree }}
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_calendar_today" color="grey-5" class="q-mr-sm" />
-            WiSe 2022/23
+            {{ course.semester?.semesterName }}
           </div>
         </div>
       </template>
@@ -68,7 +70,6 @@
 
 <script lang="ts">
 import type { QTableProps } from "quasar";
-
 import HeaderLayout from "../../components/layout/HeaderLayout.vue";
 import CoursRatingCard from "./semesterEvaluation/CoursRatingCard.vue";
 import StudentAttendanceCard from "./semesterEvaluation/StudentAttendanceCard.vue";
@@ -76,6 +77,8 @@ import SuggestionsCard from "./semesterEvaluation/SuggestionsCard.vue";
 import EditCreateCourse from "../dialogs/CourseEditModal.vue";
 import { useFetch } from "../../hooks/useFetch";
 import { useUserStore } from "src/stores/user";
+import { Course, formatWeekday, Weekday } from "../../models/course";
+import moment from "moment";
 import { Evaluation } from "src/models/evaluation";
 import { Answer, Question } from "src/models/question";
 
@@ -91,9 +94,8 @@ export default {
     return {
       showEditCourse: false,
       editCourseKey: 1,
-      course: {
-        name: "Media Programming",
-      },
+      course: {} as Course,
+      courseDateFormatted: "",
       recurrentEvaluations: [] as Evaluation[],
       semesterEvaluation: {} as Evaluation,
       isLoading: true,
@@ -101,10 +103,17 @@ export default {
   },
   async mounted() {
     const store = useUserStore();
-    if (!store.user) return;
+    if (!store.user) {
+      this.isLoading = false;
+      return;
+    }
 
-    const url = `http://localhost:8080/api/courses/${this.$route.params.course_id}/all-evaluations`;
-    const { data, isError, errorMessage } = await useFetch<Evaluation[]>(url, {
+    const courseUrl = `http://localhost:8080/api/courses/${this.$route.params.course_id}`;
+    const {
+      data: courseData,
+      isError: courseIsError,
+      errorMessage: courseErrorMessage,
+    } = await useFetch<Course>(courseUrl, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -112,19 +121,51 @@ export default {
       },
     });
 
-    if (isError.value) {
-      console.log(errorMessage.value);
+    if (courseIsError.value) {
+      console.log(courseErrorMessage.value);
+      this.isLoading = false;
       return;
     }
-    this.isLoading = false;
 
-    const evaluations = data.value as Evaluation[];
+    this.course = courseData.value as Course;
+    const timeStart = moment(this.course.timeStart, "HH:mm:ss").format("hh:mm");
+    const timeEnd = moment(this.course.timeEnd, "HH:mm:ss").format("hh:mm");
+    this.courseDateFormatted = `
+    ${this.formatWeekday(this.course.weekday)}
+              ${timeStart}
+              -
+              ${timeEnd}
+               |
+               ${this.course.interval.toLocaleLowerCase()}`;
+
+    const evaluationsUrl = `http://localhost:8080/api/courses/${this.$route.params.course_id}/all-evaluations`;
+    const {
+      data: evaluationData,
+      isError: evaluationIsError,
+      errorMessage: evaluationErrorMessage,
+    } = await useFetch<Evaluation[]>(evaluationsUrl, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${store.user.token}`,
+      },
+    });
+
+    if (evaluationIsError.value) {
+      console.log(evaluationErrorMessage.value);
+      this.isLoading = false;
+      return;
+    }
+
+    const evaluations = evaluationData.value as Evaluation[];
     this.recurrentEvaluations = evaluations.filter(
       (evaluation: Evaluation) => evaluation.type === "REGULAR"
     );
     this.semesterEvaluation = evaluations.filter(
       (evaluation: Evaluation) => evaluation.type === "FINAL"
     )[0];
+
+    this.isLoading = false;
   },
   computed: {
     mergedRatingAnswers() {
@@ -177,7 +218,8 @@ export default {
         {
           name: "numberParticipants",
           label: "Number of participants",
-          field: (row) => row.numberParticipants, // row.numberParticipants
+          field: (row) => `${row.questions.length}/${this.course.studentCount}`,
+          // row.numberParticipants
           align: "left",
           headerStyle: "font-weight: 600",
           style: "width: 200px",
@@ -203,6 +245,9 @@ export default {
     },
     goToSemesterEvaluation() {
       this.$router.push(`${this.$route.path}/semesterevaluation`);
+    },
+    formatWeekday(weekday: string) {
+      return formatWeekday(weekday as Weekday);
     },
   },
 };
