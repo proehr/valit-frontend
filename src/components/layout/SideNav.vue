@@ -87,7 +87,11 @@
                     >
                       <q-item-section>Deutsch</q-item-section>
                       <div class="q-ml-sm">
-                        <q-icon v-if="locale === 'de'" name="done" size="xs" />
+                        <q-icon
+                          v-if="locale === 'de-DE' || locale === 'de'"
+                          name="done"
+                          size="xs"
+                        />
                       </div>
                     </q-item>
 
@@ -140,7 +144,7 @@ import { User } from "../../models/user";
 import { useI18n } from "vue-i18n";
 import { useQuasar } from "quasar";
 import { ref, watch } from "vue";
-import { useLanguageStore } from 'stores/lang';
+import { useLanguageStore } from "stores/lang";
 
 export default {
   name: "sideNav",
@@ -212,7 +216,7 @@ export default {
   methods: {
     switchLangDE() {
       this.locale = "de";
-      this.languageStore.$patch({language: "de"});
+      this.languageStore.$patch({ language: "de" });
 
       import("quasar/lang/de").then((lang) => {
         this.$q.lang.set(lang.default);
@@ -221,7 +225,7 @@ export default {
 
     switchLangEN() {
       this.locale = "en-US";
-      this.languageStore.$patch({language: "en-US"});
+      this.languageStore.$patch({ language: "en-US" });
 
       import("quasar/lang/en-US").then((lang) => {
         this.$q.lang.set(lang.default);
