@@ -42,11 +42,11 @@ export default {
   components: {},
   props: {
     labels: {
-      type: Array,
+      type: Array as () => string[],
       required: true,
     },
     data: {
-      type: Array,
+      type: Array as () => number[],
       required: true,
     },
   },

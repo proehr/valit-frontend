@@ -4,7 +4,7 @@
       <q-card-section class="q-px-lg">
         <div class="row no-wrap items-start">
           <div class="text-h6 col-10">
-            {{ evaluation.question }}
+            {{ evaluation.questionKey }}
           </div>
           <q-space />
           <q-btn
@@ -17,7 +17,7 @@
           />
         </div>
         <div class="text-body1 text-grey-6 q-mt-xs flex items-center">
-          {{ evaluation.answers.length }} answers
+          {{ evaluation.answers.length }} {{ $t("evaluation.answersNumber") }}
         </div>
       </q-card-section>
 
@@ -26,7 +26,7 @@
         class="q-py-sm q-px-lg"
       >
         <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">
-          {{ answer }}
+          {{ answer.value }}
         </div>
       </q-card-section>
     </q-card>
@@ -34,8 +34,6 @@
 </template>
 
 <script lang="ts">
-import SecondaryButton from "../utils/SecondaryButton.vue";
-
 export default {
   props: {
     evaluation: {
@@ -46,15 +44,6 @@ export default {
       type: Boolean,
     },
   },
-  components: { SecondaryButton },
-  data() {
-    return {
-      name: "ShowAllAnswerModal",
-      title: "Evaluation Kw45",
-      text: "Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat, sed diam.. nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,nonumy eirmod tempor invidunt ut labore et dolore magna aliquyam erat,",
-    };
-  },
-  computed: {},
   methods: {
     closeDialog() {
       this.$emit("forceRerender");
@@ -77,9 +66,5 @@ export default {
       font-size: 1.5rem;
     }
   }
-}
-
-.secondary-button {
-  border: none;
 }
 </style>

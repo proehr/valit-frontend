@@ -1,29 +1,24 @@
 <template>
-  <q-card-section class="q-px-none" v-if="!isEvaluationCompleted">
-    <div class="column q-gutter-lg">
-      <div v-for="question in surveyQuestions" :key="question.index">
-        <SurveyQuestionTemplate
-          :question="question"
-          :question-amount="surveyQuestions.length"
-        />
+  <q-card class="evaluation-card column q-px-lg">
+    <q-card-section class="q-mt-md q-px-none">
+      <div class="column q-gutter-lg">
+        <div v-for="question in surveyQuestions" :key="question.index">
+          <SurveyQuestionTemplate
+            :question="question"
+            :question-amount="surveyQuestions.length"
+          />
+        </div>
       </div>
-    </div>
-    <q-btn
-      no-caps
-      color="primary"
-      label="Send feedback"
-      class="full-width q-mt-xl q-mb-sm"
-      @submit.prevent="sendFeedback"
-      @click="sendFeedback"
-    />
-  </q-card-section>
-  <EvaluationPlaceholder
-    success
-    icon="task"
-    headline="Evaluation sent"
-    description="Thanks for your feedback. It will help to improve the lecture."
-    v-else
-  />
+      <q-btn
+        no-caps
+        color="primary"
+        label="Send feedback"
+        class="full-width q-mt-xl q-mb-sm"
+        @submit.prevent="sendFeedback"
+        @click="sendFeedback"
+      />
+    </q-card-section>
+  </q-card>
 </template>
 
 <script lang="ts">
@@ -39,6 +34,7 @@ export default {
     const surveyQuestions: SurveyQuestion[] = [
       {
         index: 1,
+        sectionNumber: 0,
         question: "How did you like the lecture today?",
         type: "radio",
         options: ["Good", "Neutral", "Bad"],
@@ -47,6 +43,7 @@ export default {
       },
       {
         index: 2,
+        sectionNumber: 0,
         question: "What did you like or not like?",
         type: "textarea",
         answer: null,
@@ -54,6 +51,7 @@ export default {
       },
       {
         index: 3,
+        sectionNumber: 0,
         question: "What did you learn today?",
         type: "textarea",
         answer: null,
@@ -61,6 +59,7 @@ export default {
       },
       {
         index: 4,
+        sectionNumber: 0,
         question: "Do you have any suggestions for improvement?",
         type: "textarea",
         answer: null,
@@ -68,6 +67,7 @@ export default {
       },
       {
         index: 5,
+        sectionNumber: 0,
         question: "Are you motivated to spend your free time on todays topic?",
         type: "radio",
         options: ["Yes", "No"],
@@ -77,7 +77,6 @@ export default {
     ];
     return {
       surveyQuestions,
-      isEvaluationCompleted: false,
     };
   },
   methods: {
@@ -90,7 +89,7 @@ export default {
       });
       if (isError) return;
 
-      this.isEvaluationCompleted = true;
+      this.$emit("sendEvaluation");
     },
     validate: function (answer: string): boolean {
       console.log("validate", answer);
@@ -101,4 +100,17 @@ export default {
 };
 </script>
 
-<style scoped lang="scss"></style>
+<style scoped lang="scss">
+.evaluation-card {
+  width: 96%;
+  min-width: 300px;
+  max-width: 1024px;
+  min-height: 85vh;
+}
+
+.evaluation-card {
+  @media (min-width: $breakpoint-md) {
+    max-width: 1024px;
+  }
+}
+</style>
