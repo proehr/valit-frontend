@@ -1,5 +1,5 @@
 <template>
-  {{ user }}
+  {{ userModel }}
   <HeaderLayout :title="$t('profileProfile')" />
   <q-form
     @submit="update"
@@ -19,7 +19,7 @@
             dense
             bg-color="white"
             :label="$t('profileTitle')"
-            v-model="user.title"
+            v-model="userModel.title"
           />
         </div>
         <div class="col row q-pb-md justify-evenly">
@@ -29,7 +29,7 @@
             bg-color="white"
             class="col q-pr-md"
             :label="$t('profileFirstName')"
-            v-model="user.firstName"
+            v-model="userModel.firstName"
           />
           <q-input
             outlined
@@ -37,7 +37,7 @@
             bg-color="white"
             class="col"
             :label="$t('profileLastName')"
-            v-model="user.lastName"
+            v-model="userModel.lastName"
           />
         </div>
 
@@ -47,7 +47,7 @@
             dense
             bg-color="white"
             :label="$t('profileEmail')"
-            v-model="user.username"
+            v-model="userModel.username"
           />
         </div>
         <div class="col q-pb-md">
@@ -76,8 +76,8 @@
         :class="{ 'order-first': $q.screen.lt.sm }"
       >
         <div class="col self-center">
-          <q-avatar class="profile-image" v-if="user.picture" size="180px">
-            <img :src="user.picture" />
+          <q-avatar class="profile-image" v-if="userModel.picture" size="180px">
+            <img :src="userModel.picture" />
           </q-avatar>
           <q-avatar
             v-else
@@ -140,30 +140,19 @@ export default {
       email: "thomas@email.com",
     };
   },
-  created() {
+  mounted() {
     if (this.store.user) {
       this.userModel = this.store.user;
-      return;
-    }
-
-    const userStringFromLocalStorage: string | null =
-      localStorage.getItem("user");
-    if (userStringFromLocalStorage) {
-      this.userModel = JSON.parse(userStringFromLocalStorage);
-      return;
     }
     return this.userModel;
   },
-  computed: {
-    user: function () {
-      if (this.store.user) {
-        this.userModel = this.store.user;
-      }
-      return this.userModel;
-    },
-  },
+
   methods: {
     update: async function (evt: { target: any }) {
+      if (!this.store.user) {
+        return;
+      }
+      const token = `Bearer ${this.store.user.token}`;
       this.isLoading = true;
       const { isError: isRegisterError, errorMessage: updateErrormessage } =
         await useFetch<User>("http://localhost:8080/api/lecturer", {
@@ -171,14 +160,15 @@ export default {
           // mode: "no_cors",
           headers: {
             "Content-Type": "application/json",
+            Authorization: token,
           },
           body: JSON.stringify({
-            title: this.user.title,
-            firstName: this.user.firstName,
-            lastName: this.user.lastName,
-            username: this.user.username,
+            title: this.userModel.title,
+            firstName: this.userModel.firstName,
+            lastName: this.userModel.lastName,
+            username: this.userModel.username,
             password: this.password,
-            picture: this.user.picture,
+            picture: this.userModel.picture,
           }),
         });
 
@@ -205,11 +195,11 @@ export default {
       console.log(data);
     },
     updateFile: function () {
-      if (this.image) this.user.picture = URL.createObjectURL(this.image);
+      if (this.image) this.userModel.picture = URL.createObjectURL(this.image);
     },
     onRejected: function () {},
     deleteImage: function () {
-      this.user.picture = "";
+      this.userModel.picture = "";
       this.image = null;
     },
   },
