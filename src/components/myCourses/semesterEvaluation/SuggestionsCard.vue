@@ -10,12 +10,12 @@
         ref="carousel"
       >
         <q-carousel-slide
-          v-for="(slide, index) in slides"
+          v-for="(slide, index) in suggestions"
           class="q-pa-none"
           :key="index"
           :name="index"
         >
-          <div>{{ slide.text }}</div>
+          <div>{{ slide.value }}</div>
         </q-carousel-slide>
         <template v-slot:control>
           <q-carousel-control
@@ -52,14 +52,15 @@
 import { ref } from "vue";
 
 export default {
+  props: {
+    suggestions: {
+      type: Object,
+      require: true,
+    },
+  },
   setup() {
     return {
       slide: ref(0),
-      slides: [
-        { text: "Lorem ipsum" },
-        { text: "Lorem ipsum dolar" },
-        { text: "Lorem ipsum dolar sit amet" },
-      ],
     };
   },
 };

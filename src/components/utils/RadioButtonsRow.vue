@@ -24,7 +24,7 @@
           >
             <q-radio
               dense
-              class="cursor-inherit"
+              class="cursor-inherit radio-button"
               v-model="evaluation.answer"
               :val="index"
               :color="radioColor(index)"
@@ -123,5 +123,9 @@ export default {
 
 :deep(.q-radio__inner:before) {
   display: none;
+}
+
+.radio-button {
+  pointer-events: none;
 }
 </style>

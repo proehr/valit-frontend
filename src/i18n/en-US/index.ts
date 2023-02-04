@@ -66,4 +66,16 @@ export default {
     "of the registered students attended the course regularly",
   semesterSuggestions: "Suggestions for improvement",
   participantSelect: "Participant",
+
+  choices: {
+    very_bad: "Very bad",
+    bad: "Bad",
+    neutral: "Neutral",
+    good: "Good",
+    very_good: "Very good"
+  },
+
+  evaluation: {
+    answersNumbers: "0 answers | 1 answer | {count} answers"
+  }
 };

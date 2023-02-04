@@ -1,5 +1,5 @@
 <template>
-  <HeaderLayout title="Semesterevaluation">
+  <HeaderLayout title="Semesterevaluation" :goBack="true">
     <template v-slot:subTitle>
       <div class="row q-gutter-lg">
         <div class="text-grey-6 flex items-center">
@@ -56,6 +56,10 @@ export default {
       evaluationEditModalKey: 0,
       evaluationid: "1",
     };
+  },
+  mounted() {
+    // TODO:
+    console.log("mounted");
   },
   methods: {
     forceRerenderDialog() {
