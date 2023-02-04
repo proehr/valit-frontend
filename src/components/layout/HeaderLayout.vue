@@ -15,13 +15,13 @@
           class="go-back-button"
           @click="$router.go(-1)"
         />
-        <h1 class="q-mb-lg">{{ title }}</h1>
+        <div class="text-h1 q-mb-sm">{{ title }}</div>
       </div>
       <slot name="subTitle"></slot>
     </div>
     <div
       v-if="secondaryButtonTitle || primaryButtonTitle"
-      class="flex q-gutter-sm justify-end"
+      class="flex q-gutter-sm justify-end q-pt-xs"
     >
       <SecondaryButton
         v-if="secondaryButtonTitle || secondaryButtonIcon"
@@ -73,9 +73,6 @@ export default {
 </script>
 
 <style scoped lang="scss">
-h1 {
-  line-height: 0;
-}
 .secondary-button {
   border: solid 1px $grey-2;
 }
