@@ -95,7 +95,6 @@ export default {
       showEditCourse: false,
       editCourseKey: 1,
       course: {} as Course,
-      evaluations: [],
       courseDateFormatted: "",
       recurrentEvaluations: [] as Evaluation[],
       semesterEvaluation: {} as Evaluation,
@@ -104,14 +103,17 @@ export default {
   },
   async mounted() {
     const store = useUserStore();
-    if (!store.user) return;
+    if (!store.user) {
+      this.isLoading = false;
+      return;
+    }
 
     const courseUrl = `http://localhost:8080/api/courses/${this.$route.params.course_id}`;
     const {
       data: courseData,
       isError: courseIsError,
       errorMessage: courseErrorMessage,
-    } = await useFetch(courseUrl, {
+    } = await useFetch<Course>(courseUrl, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -121,9 +123,9 @@ export default {
 
     if (courseIsError.value) {
       console.log(courseErrorMessage.value);
+      this.isLoading = false;
       return;
     }
-    this.isLoading = false;
 
     this.course = courseData.value as Course;
     const timeStart = moment(this.course.timeStart, "HH:mm:ss").format("hh:mm");
@@ -141,7 +143,7 @@ export default {
       data: evaluationData,
       isError: evaluationIsError,
       errorMessage: evaluationErrorMessage,
-    } = await useFetch(evaluationsUrl, {
+    } = await useFetch<Evaluation[]>(evaluationsUrl, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -151,10 +153,19 @@ export default {
 
     if (evaluationIsError.value) {
       console.log(evaluationErrorMessage.value);
+      this.isLoading = false;
       return;
     }
 
-    this.evaluations = evaluationData.value as [];
+    const evaluations = evaluationData.value as Evaluation[];
+    this.recurrentEvaluations = evaluations.filter(
+      (evaluation: Evaluation) => evaluation.type === "REGULAR"
+    );
+    this.semesterEvaluation = evaluations.filter(
+      (evaluation: Evaluation) => evaluation.type === "FINAL"
+    )[0];
+
+    this.isLoading = false;
   },
   computed: {
     mergedRatingAnswers() {
