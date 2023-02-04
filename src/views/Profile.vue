@@ -154,7 +154,7 @@ export default {
       }
       const token = `Bearer ${this.store.user.token}`;
       this.isLoading = true;
-      const { isError: isRegisterError, errorMessage: updateErrormessage } =
+      const { isError: isUpdateError, errorMessage: updateErrormessage } =
         await useFetch<User>("http://localhost:8080/api/lecturer", {
           method: "POST",
           // mode: "no_cors",
@@ -172,7 +172,7 @@ export default {
           }),
         });
 
-      if (isRegisterError.value) {
+      if (isUpdateError.value) {
         this.isLoading = false;
 
         // store.setUser(data.value as User);
