@@ -13,7 +13,7 @@
         <div class="row q-gutter-x-lg q-gutter-y-sm">
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_schedule" color="grey-5" class="q-mr-sm" />
-            <div>{{ courseDateFormatted }}</div>
+            <div>{{ formatCourseTime(course) }}</div>
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
@@ -77,7 +77,12 @@ import SuggestionsCard from "./semesterEvaluation/SuggestionsCard.vue";
 import EditCreateCourse from "../dialogs/CourseEditModal.vue";
 import { useFetch } from "../../hooks/useFetch";
 import { useUserStore } from "src/stores/user";
-import { Course, formatWeekday, Weekday } from "../../models/course";
+import {
+  Course,
+  formatCourseTime,
+  formatWeekday,
+  Weekday,
+} from "../../models/course";
 import moment from "moment";
 import { Evaluation } from "src/models/evaluation";
 import { Answer, Question } from "src/models/question";
@@ -95,7 +100,6 @@ export default {
       showEditCourse: false,
       editCourseKey: 1,
       course: {} as Course,
-      courseDateFormatted: "",
       recurrentEvaluations: [] as Evaluation[],
       semesterEvaluation: {} as Evaluation,
       isLoading: true,
@@ -128,15 +132,6 @@ export default {
     }
 
     this.course = courseData.value as Course;
-    const timeStart = moment(this.course.timeStart, "HH:mm:ss").format("hh:mm");
-    const timeEnd = moment(this.course.timeEnd, "HH:mm:ss").format("hh:mm");
-    this.courseDateFormatted = `
-    ${this.formatWeekday(this.course.weekday)}
-              ${timeStart}
-              -
-              ${timeEnd}
-               |
-               ${this.course.interval.toLocaleLowerCase()}`;
 
     const evaluationsUrl = `http://localhost:8080/api/courses/${this.$route.params.course_id}/all-evaluations`;
     const {
@@ -210,7 +205,7 @@ export default {
         {
           name: "name",
           label: "Name",
-          field: (row) => row.title, // row.name
+          field: (row: Evaluation) => row.title, // row.name
           align: "left",
           headerStyle: "font-weight: 600",
           style: "width: 400px",
@@ -218,7 +213,8 @@ export default {
         {
           name: "numberParticipants",
           label: "Number of participants",
-          field: (row) => `${row.questions.length}/${this.course.studentCount}`,
+          field: (row: Evaluation) =>
+            `${row.questions.length}/${this.course.studentCount}`,
           // row.numberParticipants
           align: "left",
           headerStyle: "font-weight: 600",
@@ -227,7 +223,7 @@ export default {
         {
           name: "date",
           label: "Date",
-          field: (row) => row.date,
+          field: (row: Evaluation) => row.date,
           align: "left",
           headerStyle: "font-weight: 600",
           style: "width: 200px",
@@ -248,6 +244,9 @@ export default {
     },
     formatWeekday(weekday: string) {
       return formatWeekday(weekday as Weekday);
+    },
+    formatCourseTime(course: Course) {
+      return formatCourseTime(course, true);
     },
   },
 };

@@ -1,3 +1,5 @@
+import moment from "moment";
+
 export interface Course {
   id: number;
   name: string;
@@ -56,4 +58,20 @@ export function formatWeekday(weekday: Weekday) {
     default:
       return weekday;
   }
+}
+
+export function formatCourseTime(course: Course, withInterval?: boolean) {
+  const timeStart = moment(course.timeStart, "HH:mm:ss").format("hh:mm");
+  const timeEnd = moment(course.timeEnd, "HH:mm:ss").format("hh:mm");
+  if (withInterval) {
+    const courseTimeFormatted = `
+    ${formatWeekday(course.weekday)}
+              ${timeStart}-${timeEnd}
+               |
+               ${course.interval.toLocaleLowerCase()}`;
+    return courseTimeFormatted;
+  }
+  const courseTimeFormatted = `
+  ${formatWeekday(course.weekday)} ${timeStart}-${timeEnd}`;
+  return courseTimeFormatted;
 }
