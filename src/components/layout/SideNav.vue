@@ -94,6 +94,7 @@ export default {
       localStorage.getItem("user");
     if (userStringFromLocalStorage) {
       this.user = JSON.parse(userStringFromLocalStorage);
+      store.setUser(this.user);
       return;
     }
     // TODO: redirect to login page, if no user was found

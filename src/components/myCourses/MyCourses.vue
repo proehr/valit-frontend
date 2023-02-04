@@ -83,10 +83,16 @@
 </template>
 
 <script lang="ts">
-import type { QTableProps } from "quasar";
+import { QBtn, QIcon, QInput, QItem, QItemSection, QList, QMenu, QSelect, QTable, QTableProps, QTd } from "quasar";
 import { ref } from "vue";
 import HeaderLayout from "../layout/HeaderLayout.vue";
 import EditCreateCourse from "../dialogs/CourseEditModal.vue";
+import { useFetch } from "src/hooks/useFetch";
+import { filter } from "compression";
+import { User } from "src/models/user";
+import { useUserStore } from "../../stores/user";
+import { Courses } from "src/models/courses";
+import { store } from "quasar/wrappers";
 
 const columns: QTableProps["columns"] = [
   {
@@ -118,36 +124,17 @@ const columns: QTableProps["columns"] = [
   { name: "actions", label: "", field: "actions" },
 ];
 
-const rows = [
-  {
-    id: 1,
-    name: "Media Programming",
-    time: "Fr, 11:00-11:30",
-    program: "MedienInformatik",
-  },
-  {
-    id: 2,
-    name: "Didactics of Media",
-    time: "Tu, 11:00-11:30",
-    program: "MedienInformatik",
-  },
-  {
-    id: 3,
-    name: "Mathematics 1",
-    time: "Fr, 12:00-11:30",
-    program: "MedienInformatik",
-  },
-  {
-    id: 4,
-    name: "Web Application",
-    time: "Fr, 11:00-11:30",
-    program: "MedienInformatik",
-  },
-];
+ const rows = ['name','time','program'];
 
 export default {
   name: "MyCourses",
   components: { HeaderLayout, EditCreateCourse },
+  setup(){
+    const store = useUserStore();
+    return{
+      store
+    };
+  },
   data() {
     const tableRef = ref(null);
     const navigationActive = ref(false);
@@ -163,8 +150,12 @@ export default {
       degree: ["Master", "Bachelor"],
       semester: ["WiSe 2022/23", "SoSe 2022", "WiSe 2021/22", "SoSe 2021"],
       showEditCreateCourse: false,
+    
+    
     };
   },
+
+  
   methods: {
     onEdit(row: any) {
       console.log(row);
@@ -175,6 +166,32 @@ export default {
     forceRerenderDialog() {
       this.editCreateCourseKey += 1;
     },
+   
+
   },
+
+  async mounted(){
+    const store = useUserStore();
+      if (!store.user){
+        return ;
+      }
+      const {
+        data,
+      } = await useFetch<Courses>(
+        "http://localhost:8080/api/courses",
+        {
+          method: "GET",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${store.user.token}`, 
+          },
+       
+        }
+      );
+      console.log("[getData] : ", data);
+      return data;
+    
+
+},
 };
 </script>
