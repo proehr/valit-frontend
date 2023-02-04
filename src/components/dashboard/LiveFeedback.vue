@@ -43,12 +43,7 @@
   </div>
   <video id="pip-target" autoplay style="display: none"></video>
   <DrawerRight />
-  <ShowQRCode
-    v-model="showQRCodeModal"
-    :data="qrCodeData"
-    :key="qrCodeModalKey"
-    @forceRerender="forceRerenderDialog"
-  />
+  <ShowQRCode v-model="showQRCodeModal" :data="qrCodeData" />
 </template>
 
 <script lang="ts">
@@ -88,6 +83,30 @@ export default {
       video.pause();
       video.srcObject = null;
     });
+
+    this.$q.loading.show();
+    const store = useUserStore();
+    if (!store.user) return;
+
+    const config = {
+      url: "http://localhost:8080/api/courses/1/qr-code",
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${store.user.token}`,
+      },
+    };
+    axios
+      .request(config)
+      .then((response: { data: QRCodeData }) => {
+        this.qrCodeData = response.data;
+      })
+      .catch((error: { message: any }) => {
+        this.$q.notify({
+          message: error.message,
+          color: "red-7",
+        });
+      })
+      .finally(() => this.$q.loading.hide());
   },
   beforeUnmount() {
     const video = document.querySelector("#pip-target") as HTMLVideoElement;
@@ -99,32 +118,8 @@ export default {
     });
   },
   methods: {
-    forceRerenderDialog() {
-      this.qrCodeModalKey += 1;
-    },
     showQRCode() {
-      this.$q.loading.show();
-      const store = useUserStore();
-      const config = {
-        url: "http://localhost:8080/api/courses/1/qr-code",
-        method: "get",
-        headers: {
-          Authorization: `Bearer ${store.user?.token}`,
-        },
-      };
-      axios
-        .request(config)
-        .then((response: { data: QRCodeData }) => {
-          this.qrCodeData = response.data;
-          this.showQRCodeModal = true;
-        })
-        .catch((error: { message: any }) => {
-          this.$q.notify({
-            message: error.message,
-            color: "red-7",
-          });
-        })
-        .finally(() => this.$q.loading.hide());
+      this.showQRCodeModal = true;
     },
     async handlePiPRequest() {
       const video = document.querySelector("#pip-target") as HTMLVideoElement;
