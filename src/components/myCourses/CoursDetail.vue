@@ -1,63 +1,66 @@
 <template>
-  <HeaderLayout
-    v-if="Object.keys(course).length > 0"
-    secondaryButtonTitle="Go to live"
-    primaryButtonTitle="Edit Course"
-    :title="course.name"
-    @primaryActionClick="showEditCourse = true"
-    @secondaryActionClick="$router.push('/dashboard/live-feedback')"
-    :goBack="true"
-  >
-    <template v-slot:subTitle>
-      <div class="row q-gutter-x-lg q-gutter-y-sm">
-        <div class="text-grey-6 flex items-center">
-          <q-icon name="r_schedule" color="grey-5" class="q-mr-sm" />
-          <div>{{ courseDateFormatted }}</div>
-        </div>
-        <div class="text-grey-6 flex items-center">
-          <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
-          {{ course.studentCount }} participants
-        </div>
-        <div class="text-grey-6 flex items-center">
-          <q-icon name="r_school" color="grey-5" class="q-mr-sm" />
-          {{ course.degree }}
-        </div>
-        <div class="text-grey-6 flex items-center">
-          <q-icon name="r_calendar_today" color="grey-5" class="q-mr-sm" />
-          {{ course.semester?.semesterName }}
-        </div>
-      </div>
-    </template>
-  </HeaderLayout>
-  <div class="row justify-between items-baseline">
-    <div class="q-my-md text-subtitle1">Semesterevaluation</div>
-    <div
-      class="q-my-md text-body2 cursor-pointer"
-      @click="goToSemesterEvaluation"
+  <template v-if="!isLoading">
+    <HeaderLayout
+      v-if="Object.keys(course).length > 0"
+      secondaryButtonTitle="Go to live"
+      primaryButtonTitle="Edit Course"
+      :title="course.name"
+      @primaryActionClick="showEditCourse = true"
+      @secondaryActionClick="$router.push('/dashboard/live-feedback')"
+      :goBack="true"
     >
-      Show details
+      <template v-slot:subTitle>
+        <div class="row q-gutter-x-lg q-gutter-y-sm">
+          <div class="text-grey-6 flex items-center">
+            <q-icon name="r_schedule" color="grey-5" class="q-mr-sm" />
+            <div>{{ courseDateFormatted }}</div>
+          </div>
+          <div class="text-grey-6 flex items-center">
+            <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
+            {{ course.studentCount }} participants
+          </div>
+          <div class="text-grey-6 flex items-center">
+            <q-icon name="r_school" color="grey-5" class="q-mr-sm" />
+            {{ course.degree }}
+          </div>
+          <div class="text-grey-6 flex items-center">
+            <q-icon name="r_calendar_today" color="grey-5" class="q-mr-sm" />
+            {{ course.semester?.semesterName }}
+          </div>
+        </div>
+      </template>
+    </HeaderLayout>
+    <div class="row justify-between items-baseline">
+      <div class="q-my-md text-subtitle1">Semesterevaluation</div>
+      <div
+        class="q-my-md text-body2 cursor-pointer"
+        @click="goToSemesterEvaluation"
+      >
+        Show details
+      </div>
     </div>
+    <div class="row q-col-gutter-md">
+      <div class="col-xs-12 col-sm">
+        <CoursRatingCard :answers="mergedRatingAnswers ?? []" />
+      </div>
+      <div class="col-xs-12 col-sm">
+        <StudentAttendanceCard :attendance="attendancePercentage" />
+      </div>
+      <div class="col-xs-12 col-sm-12 col-md">
+        <SuggestionsCard :suggestions="suggestions" />
+      </div>
+    </div>
+    <div class="q-mt-xl q-mb-md text-subtitle1">Recurrent Evaluations</div>
+    <q-table
+      row-key="name"
+      :columns="columnsTable"
+      :rows="recurrentEvaluations"
+      @row-click="handleRowClick"
+    />
+  </template>
+  <div v-else class="flex flex-center full-height q-pt-xl">
+    <q-spinner-pie color="secondary" size="6em" />
   </div>
-  <div class="row q-col-gutter-md">
-    <div class="col-xs-12 col-sm">
-      <CoursRatingCard />
-    </div>
-    <div class="col-xs-12 col-sm">
-      <StudentAttendanceCard />
-    </div>
-    <div class="col-xs-12 col-sm-12 col-md">
-      <SuggestionsCard />
-    </div>
-  </div>
-
-  <div class="q-mt-xl q-mb-md text-subtitle1">Recurrent Evaluations</div>
-  <q-table
-    row-key="name"
-    :columns="columnsTable"
-    :rows="evaluations"
-    @row-click="handleRowClick"
-  />
-
   <EditCreateCourse
     v-model="showEditCourse"
     :key="editCourseKey"
@@ -76,6 +79,8 @@ import { useFetch } from "../../hooks/useFetch";
 import { useUserStore } from "src/stores/user";
 import { Course, formatWeekday, Weekday } from "../../models/course";
 import moment from "moment";
+import { Evaluation } from "src/models/evaluation";
+import { Answer, Question } from "src/models/question";
 
 export default {
   components: {
@@ -92,6 +97,9 @@ export default {
       course: {} as Course,
       evaluations: [],
       courseDateFormatted: "",
+      recurrentEvaluations: [] as Evaluation[],
+      semesterEvaluation: {} as Evaluation,
+      isLoading: true,
     };
   },
   async mounted() {
@@ -115,6 +123,7 @@ export default {
       console.log(courseErrorMessage.value);
       return;
     }
+    this.isLoading = false;
 
     this.course = courseData.value as Course;
     const timeStart = moment(this.course.timeStart, "HH:mm:ss").format("hh:mm");
@@ -148,6 +157,43 @@ export default {
     this.evaluations = evaluationData.value as [];
   },
   computed: {
+    mergedRatingAnswers() {
+      const courseRatingQuestion = this.semesterEvaluation.questions.filter(
+        (question: Question) => question.questionPosition == 1
+      )[0];
+
+      if (!courseRatingQuestion) return;
+      const mergedAnswers = [0, 0, 0, 0, 0];
+      courseRatingQuestion.answers.forEach(function (element: Answer) {
+        mergedAnswers[element.value as number] =
+          (mergedAnswers[element.value as number] || 0) + 1;
+      });
+      return mergedAnswers;
+    },
+    attendancePercentage() {
+      const courseAttendanceQuestion = this.semesterEvaluation.questions.filter(
+        (question: Question) => question.questionPosition == 19
+      )[0];
+
+      if (!courseAttendanceQuestion) return;
+      const visitedOften = courseAttendanceQuestion.answers.filter(
+        (answer: Answer) => {
+          return answer.value === 3 || answer.value === 4;
+        }
+      );
+      return Math.round(
+        (visitedOften.length / courseAttendanceQuestion.answers.length) * 100
+      );
+    },
+    suggestions() {
+      const courseSuggestionsQuestion =
+        this.semesterEvaluation.questions.filter(
+          (question: Question) => question.questionPosition == 4
+        )[0];
+
+      if (!courseSuggestionsQuestion) return;
+      return courseSuggestionsQuestion.answers.slice(0, 3);
+    },
     columnsTable(): QTableProps["columns"] {
       return [
         {
@@ -182,7 +228,8 @@ export default {
     forceRerenderDialog() {
       this.editCourseKey += 1;
     },
-    handleRowClick(_evt: any, row: { id: any }, _index: any) {
+    handleRowClick(_evt: Event, row: { id: any }, _index: number) {
+      console.log(row);
       this.$router.push(`${this.$route.path}/evaluation/${row.id}/summary`);
     },
     goToSemesterEvaluation() {

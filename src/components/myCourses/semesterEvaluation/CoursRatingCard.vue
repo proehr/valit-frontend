@@ -16,17 +16,24 @@
 
 <script lang="ts">
 export default {
+  props: {
+    answers: {
+      type: Array,
+      required: true,
+    },
+  },
   data() {
     return {
       series: [
         {
           name: "Students",
-          data: [100, 52, 40, 28, 76],
+          data: this.answers,
         },
       ],
       chartOptions: {
         chart: {
           type: "bar",
+          stacked: true,
           toolbar: {
             show: false,
           },
@@ -44,6 +51,17 @@ export default {
             distributed: true,
             borderRadius: 4,
             borderRadiusOnAllStackedSeries: true,
+            dataLabels: {
+              total: {
+                enabled: true,
+                style: {
+                  fontSize: "12px",
+                  fontWeight: 600,
+                  color: "#374151",
+                },
+                offsetY: -2,
+              },
+            },
           },
         },
         dataLabels: {
@@ -53,18 +71,21 @@ export default {
           show: false,
         },
         xaxis: {
-          categories: ["Very bad", "Bad", "Neutral", "Good", "Very good"],
+          categories: [
+            this.$t("choices.very_bad"),
+            this.$t("choices.bad"),
+            this.$t("choices.neutral"),
+            this.$t("choices.good"),
+            this.$t("choices.very_good"),
+          ],
           labels: {
             style: {
               fontSize: "10px",
             },
-            maxHeight: 50,
+            maxHeight: 60,
           },
         },
         yaxis: {
-          min: 0,
-          max: 100,
-          tickAmount: 2,
           labels: {
             style: {
               fontSize: "10px",
