@@ -41,9 +41,9 @@
     <q-table
       row-key="name"
       :grid="$q.screen.xs"
-      :rows="rows"
       :columns="columns"
       :filter="filter"
+      :data="rows"
       @row-click="handleRowClick"
     >
       <template v-slot:body-cell-actions="props">
@@ -84,7 +84,7 @@
 
 <script lang="ts">
 import { QBtn, QIcon, QInput, QItem, QItemSection, QList, QMenu, QSelect, QTable, QTableProps, QTd } from "quasar";
-import { ref } from "vue";
+import {  ref } from "vue";
 import HeaderLayout from "../layout/HeaderLayout.vue";
 import EditCreateCourse from "../dialogs/CourseEditModal.vue";
 import { useFetch } from "src/hooks/useFetch";
@@ -124,12 +124,14 @@ const columns: QTableProps["columns"] = [
   { name: "actions", label: "", field: "actions" },
 ];
 
- const rows = ['name','time','program'];
+ 
+
 
 export default {
   name: "MyCourses",
   components: { HeaderLayout, EditCreateCourse },
   setup(){
+   
     const store = useUserStore();
     return{
       store
@@ -139,11 +141,12 @@ export default {
     const tableRef = ref(null);
     const navigationActive = ref(false);
     const pagination = ref({});
+   
 
     return {
       filter: ref(""),
       columns,
-      rows,
+      rows:[],
       editCreateCourseKey: 0,
       degreeSelect: ref(null),
       semesterSelect: ref(null),
@@ -177,7 +180,7 @@ export default {
       }
       const {
         data,
-      } = await useFetch<Courses>(
+      } = await useFetch <Courses>(
         "http://localhost:8080/api/courses",
         {
           method: "GET",
@@ -187,11 +190,18 @@ export default {
           },
        
         }
+        
       );
-      console.log("[getData] : ", data);
+      
+      // this.rows = data.value;
+      
+      console.log("[getData] : ", data.value);
+
+      console.log(store.user.token);
       return data;
     
-
+      
 },
+
 };
 </script>
