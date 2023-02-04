@@ -13,6 +13,8 @@ export default {
   registerSignUp: "Account erstellen",
   registerSignIn: "Sie haben bereits einen Account?",
   registerSignInClick: "Melden Sie sich hier an",
+  loginPassword: "Passwort",
+  loginEmail: "Email",
   sidenavMycourses: "Meine Kurse",
   overviewWelcome: "Willkommen",
   tabsOverview: "Überblick",
