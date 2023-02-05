@@ -252,7 +252,6 @@ export default {
       this.editCourseKey += 1;
     },
     handleRowClick(_evt: Event, row: { id: any }, _index: number) {
-      console.log(row);
       this.$router.push(`${this.$route.path}/evaluation/${row.id}/summary`);
     },
     goToSemesterEvaluation() {

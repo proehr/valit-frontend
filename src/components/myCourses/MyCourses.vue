@@ -9,11 +9,13 @@
       <q-input
         outlined
         dense
+        clearable
         bg-color="white"
         debounce="300"
         class="col-sm-6 col-xs-12"
         :placeholder="$t('mycourseSearch')"
-        v-model="filter"
+        v-model="searchString"
+        @input="pagination.page = 1"
       >
         <template v-slot:prepend>
           <q-icon name="search" />
@@ -28,6 +30,7 @@
         :label="$t('mycourseDegree')"
         v-model="degreeSelect"
         :options="degreeOptions"
+        @input="pagination.page = 1"
       />
       <q-select
         outlined
@@ -38,6 +41,7 @@
         :label="$t('mycourseSemester')"
         v-model="semesterSelect"
         :options="semesterOptions"
+        @input="pagination.page = 1"
       />
     </div>
     <div class="q-mt-xl">
@@ -120,7 +124,7 @@ export default {
   data() {
     return {
       filter: ref(""),
-      courses: [] as Course[],
+      rawCourses: [] as Course[],
       editCreateCourseKey: 0,
       degreeSelect: ref(null),
       semesterSelect: ref(null),
@@ -128,18 +132,42 @@ export default {
       isLoading: true,
       pagination: {
         sortBy: "name",
+        page: 1,
       },
+      searchString: "",
     };
   },
+
   computed: {
+    courses() {
+      let courses = this.rawCourses;
+
+      if (this.searchString?.trim().length) {
+        let toSearch = this.searchString.trim().toLowerCase();
+        courses = courses.filter((course) => {
+          return course.name.toLowerCase().includes(toSearch);
+        });
+      }
+
+      if (this.degreeSelect)
+        courses = courses.filter(
+          (course) => course.degree === this.degreeSelect
+        );
+
+      if (this.semesterSelect)
+        courses = courses.filter(
+          (course) => course.semester.semesterName === this.semesterSelect
+        );
+
+      return courses;
+    },
     degreeOptions() {
       return ["Master", "Bachelor"];
-      // return [...new Set(this.courses.map((course: Course) => course.degree))];
     },
     semesterOptions() {
       return [
         ...new Set(
-          this.courses.map((course: Course) => course.semester.semesterName)
+          this.rawCourses.map((course: Course) => course.semester.semesterName)
         ),
       ];
     },
@@ -224,7 +252,8 @@ export default {
       return;
     }
 
-    this.courses = (data.value as Course[]) ?? [];
+    this.rawCourses = (data.value as Course[]) ?? [];
+    this.courses = this.rawCourses;
   },
 };
 </script>

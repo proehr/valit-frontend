@@ -13,7 +13,7 @@
             {{ evaluation.questionKey }}
           </div>
           <div class="text-grey-6 q-mt-xs">
-            {{ $tc("evaluation.answersNumber", evaluation.answers.length) }}
+            {{ $t("evaluation.answersNumber") }}
           </div>
         </q-card-section>
         <EvaluationBarChart
@@ -30,7 +30,7 @@
             {{ evaluation.questionKey }}
           </div>
           <div class="text-grey-6 q-mt-xs">
-            {{ $tc("evaluation.answersNumber", evaluation.answers.length) }}
+            {{ $tc("evaluation.answersNumber") }}
           </div>
         </q-card-section>
         <EvaluationPieChart
@@ -80,7 +80,7 @@ export default {
     };
   },
   methods: {
-    mergeAnswers(answers: Answer[]) {
+    mergeAnswers(answers: Answer[]): number[] {
       var mergedAnswers = [0, 0, 0, 0, 0];
       answers.forEach(function (element) {
         mergedAnswers[element.value as number] =
@@ -88,7 +88,7 @@ export default {
       });
       return mergedAnswers;
     },
-    choicesLabels(choices: Choice[]) {
+    choicesLabels(choices: Choice[]): string[] {
       return choices
         .sort((a: Choice, b: Choice) => {
           return a.choiceValue - b.choiceValue;
@@ -104,7 +104,6 @@ export default {
         },
       };
 
-      console.log(this.$route.params.evaluation_id);
       axios
         .get(
           `http://localhost:8080/api/evaluations/${this.$route.params.evaluation_id}/summary`,
