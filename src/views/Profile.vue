@@ -119,6 +119,7 @@ import SecondaryButton from "../components/utils/SecondaryButton.vue";
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
 import { useUserStore } from "src/stores/user";
 import { User } from "../models/user";
+import { DataFile } from "../models/dataFile";
 import { useFetch } from "src/hooks/useFetch";
 import { useQuasar } from "quasar";
 import { ref } from "vue";
@@ -137,7 +138,6 @@ export default {
       isLoading: false,
       password: "",
       isPwd: true,
-      email: "thomas@email.com",
     };
   },
   mounted() {
@@ -168,9 +168,22 @@ export default {
             lastName: this.userModel.lastName,
             username: this.userModel.username,
             password: this.password,
-            picture: this.userModel.picture,
           }),
         });
+      const {
+        isError: isUpdateProfilError,
+        errorMessage: updateProfilErrormessage,
+      } = await useFetch<DataFile>("http://localhost:8080/images/", {
+        method: "POST",
+        // mode: "no_cors",
+        headers: {
+          "Content-Type": "multipart/form-data",
+          Authorization: token,
+        },
+        body: JSON.stringify({
+          image: this.userModel.picture,
+        }),
+      });
 
       if (isUpdateError.value) {
         this.isLoading = false;
