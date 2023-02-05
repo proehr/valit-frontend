@@ -1,8 +1,5 @@
 <template>
-  <HeaderLayout
-    class="q-my-xl"
-    title="Semesterevaluation"
-  >
+  <HeaderLayout title="Semesterevaluation" :goBack="true">
     <template v-slot:subTitle>
       <div class="row q-gutter-lg">
         <div class="text-grey-6 flex items-center">
@@ -46,20 +43,23 @@
 </template>
 
 <script lang="ts">
-import EvaluationSummary from "./EvaluationSummary.vue";
-import HeaderLayout from "../layout/HeaderLayout.vue";
-import EvaluationEditModal from "../dialogs/EvaluationEditModal.vue";
+import HeaderLayout from "../../layout/HeaderLayout.vue";
+import EvaluationEditModal from "../../dialogs/EvaluationEditModal.vue";
 import { ref } from "vue";
 
 export default {
   name: "SemesterEvalutionDetail",
-  components: { HeaderLayout, EvaluationSummary, EvaluationEditModal },
+  components: { HeaderLayout, EvaluationEditModal },
   setup() {
     return {
       showEvaluationEditModal: ref(false),
       evaluationEditModalKey: 0,
       evaluationid: "1",
     };
+  },
+  mounted() {
+    // TODO:
+    console.log("mounted");
   },
   methods: {
     forceRerenderDialog() {

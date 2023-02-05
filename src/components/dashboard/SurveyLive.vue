@@ -1,6 +1,6 @@
 <template>
-  <q-card>
-    <q-card-section class="q-pb-md">
+  <q-card class="full-height q-pa-xs">
+    <q-card-section>
       <div class="text-subtitle1">{{ $t('surveyLiveTitle') }}</div>
     </q-card-section>
     <q-card-section class="q-pl-xs q-pr-md q-py-none">
@@ -17,11 +17,14 @@
 <script lang="ts">
 export default {
   data() {
+    const data: number[] = [6, 3, 1, 5];
+    const highestVoteAmount: number = Math.max(...data);
+
     return {
       series: [
         {
           name: "Votes",
-          data: [6, 3, 1, 5],
+          data: data,
         },
       ],
       chartOptions: {
@@ -32,16 +35,14 @@ export default {
             show: false,
           },
         },
-        colors: [
-          "rgba(13, 193, 139, 1)",
-          "rgba(239, 70, 70, 1)",
-          "rgba(239, 70, 70, 1)",
-          "rgba(239, 70, 70, 1)",
-        ],
+        colors: data.map((voteAmount) => {
+          if (voteAmount === highestVoteAmount) return "rgba(13, 193, 139, 1)";
+          return "rgba(239, 70, 70, 1)";
+        }),
         plotOptions: {
           bar: {
             columnWidth: "20px",
-            borderRadius: 6,
+            borderRadius: 4,
             distributed: true,
             borderRadiusOnAllStackedSeries: true,
             dataLabels: {

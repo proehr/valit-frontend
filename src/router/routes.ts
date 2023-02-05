@@ -1,20 +1,22 @@
 import { RouteRecordRaw } from "vue-router";
 import BasisLayout from "../components/layout/BasisLayout.vue";
-import Dashboard from "../views/Dashboard.vue";
 import Login from "../views/Login.vue";
-import LoginStudent from "../views/student/Login.vue";
-import MyCourses from "../components/myCourses/MyCourses.vue";
-import LiveFeedback from "../components/dashboard/LiveFeedback.vue";
+import Dashboard from "../views/Dashboard.vue";
 import Overview from "../components/dashboard/Overview.vue";
+import LiveFeedback from "../components/dashboard/LiveFeedback.vue";
+import MyCourses from "../components/myCourses/MyCourses.vue";
 import CoursDetail from "../components/myCourses/CoursDetail.vue";
-import EvaluationDetail from "../components/Evaluation/EvaluationDetail.vue";
-import EvaluationSummary from "../components/Evaluation/EvaluationSummary.vue";
+import EvaluationDetail from "../components/evaluation/recurrent/EvaluationDetail.vue";
+import EvaluationSummary from "../components/evaluation/recurrent/EvaluationSummary.vue";
+import EvaluationParticipant from "../components/evaluation/recurrent/EvaluationParticipant.vue";
+import Register from "../views/Register.vue";
+import SemesterEvaluationDetail from "../components/evaluation/semester/SemesterEvaluationDetail.vue";
+import SemesterEvaluationSummary from "../components/evaluation/semester/SemesterEvaluationSummary.vue";
+import SemesterEvaluationParticipant from "../components/evaluation/semester/SemesterEvaluationParticipant.vue";
 import Profile from "../views/Profile.vue";
-import LiveFeedbackStudent from "../views/student/LiveFeedback.vue";
+import LoginStudent from "../views/student/Login.vue";
 import EvaluationStudent from "../views/student/Evaluation.vue";
-import SemesterEvaluationDetail from "../components/Evaluation/SemesterEvaluationDetail.vue";
-import SemesterEvaluationSummary from "../components/Evaluation/SemesterEvaluationSummary.vue";
-import SemesterEvaluationParticipant from "../components/Evaluation/SemesterEvaluationParticipant.vue";
+import LiveFeedbackStudent from "../views/student/LiveFeedback.vue";
 
 const routes: RouteRecordRaw[] = [
   {
@@ -24,6 +26,10 @@ const routes: RouteRecordRaw[] = [
   {
     path: "/login",
     component: Login,
+  },
+  {
+    path: "/register",
+    component: Register,
   },
   {
     path: "/",
@@ -88,13 +94,8 @@ const routes: RouteRecordRaw[] = [
           },
           {
             path: "participant",
-            component: EvaluationSummary,
+            component: EvaluationParticipant,
             name: "EvaluationParticipant",
-          },
-          {
-            path: "question",
-            component: EvaluationSummary,
-            name: "EvaluationQuestion",
           },
           {
             path: "",

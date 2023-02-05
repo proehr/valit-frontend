@@ -1,6 +1,6 @@
 <template>
   <q-card-section
-    class="come-back-later flex justify-center column q-pt-none q-mb-xl"
+    class="come-back-later flex justify-center column q-px-none q-mb-xl"
   >
     <div class="column flex-center text-center">
       <q-avatar
@@ -14,6 +14,14 @@
         {{ description }}
       </div>
     </div>
+    <q-btn
+      v-if="evaluationUnlocked"
+      no-caps
+      color="primary"
+      label="Start"
+      class="q-mt-xl"
+      @click.prevent="$emit('startEvaluation')"
+    />
   </q-card-section>
 </template>
 
@@ -40,6 +48,9 @@ export default {
     description: {
       type: String,
       required: true,
+    },
+    evaluationUnlocked: {
+      type: Boolean,
     },
   },
   methods: {},

@@ -1,5 +1,5 @@
 <template>
-  <BackgroundLayout class="window-height">
+  <BackgroundLayout>
     <Login />
   </BackgroundLayout>
 </template>

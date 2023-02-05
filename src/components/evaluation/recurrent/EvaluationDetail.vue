@@ -1,9 +1,9 @@
 <template>
   <HeaderLayout
-    class="q-my-xl"
     title="Evaluation kW 45"
     primaryButtonTitle="Edit Evaluation"
     @primaryActionClick="showEvaluationEditModal = true"
+    :goBack="true"
   >
     <template v-slot:subTitle>
       <div class="row q-gutter-lg">
@@ -38,15 +38,6 @@
       :ripple="false"
     >
     </q-route-tab>
-    <q-route-tab
-      no-caps
-      replace
-      :to="`/courses/${$route.params.course_id}/evaluation/${$route.params.evaluation_id}/question`"
-      name="EvaluationQuestion"
-      label="Question"
-      :ripple="false"
-    >
-    </q-route-tab>
   </q-tabs>
   <q-separator class="q-mb-xl" />
   <router-view :key="$route.fullPath" />
@@ -59,14 +50,13 @@
 </template>
 
 <script lang="ts">
-import EvaluationSummary from "./EvaluationSummary.vue";
-import HeaderLayout from "../layout/HeaderLayout.vue";
-import EvaluationEditModal from "../dialogs/EvaluationEditModal.vue";
+import HeaderLayout from "../../layout/HeaderLayout.vue";
+import EvaluationEditModal from "../../dialogs/EvaluationEditModal.vue";
 import { ref } from "vue";
 
 export default {
   name: "EvalutionDetail",
-  components: { HeaderLayout, EvaluationSummary, EvaluationEditModal },
+  components: { HeaderLayout, EvaluationEditModal },
   setup() {
     return {
       showEvaluationEditModal: ref(false),

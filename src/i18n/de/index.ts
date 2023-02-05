@@ -1,10 +1,20 @@
 export default {
-  loginSignin: "Bei Valit einloggen",
-  loginSignup: "Sie haben keinen Account?",
-  loginSignupclick: "Registrieren Sie sich hier",
+  loginSignIn: "Bei Valit einloggen",
+  loginSignUp: "Sie haben keinen Account?",
+  loginSignUpClick: "Registrieren Sie sich hier",
+  loginRememberme: "Angemeldet bleiben",
+  register: "Registrieren",
+  title: "Titel",
+  firstName: "Vorname",
+  lastName: "Nachname",
+  email: "Email",
+  password: "Passwort",
+  passwordRepeat: "Passwort wiederholen",
+  registerSignUp: "Account erstellen",
+  registerSignIn: "Sie haben bereits einen Account?",
+  registerSignInClick: "Melden Sie sich hier an",
   loginPassword: "Passwort",
   loginEmail: "Email",
-  loginRememberme: "Angemeldet bleiben",
   sidenavMycourses: "Meine Kurse",
   overviewWelcome: "Willkommen",
   tabsOverview: "Überblick",
@@ -19,6 +29,26 @@ export default {
   mycourseSemester: "Semester",
   mycoursesEditCourse: "Name Editieren",
   mycoursesDeleteCourse: "Löschen",
+
+  error: {
+    unknown: "Ein unbekannter Fehler ist aufgetreten",
+    emailTaken: "Diese Email ist bereits vergeben",
+    code: {
+      400: "Fehlerhafte Anfrage (400)",
+      401: "Nicht autorisiert (401)",
+      403: "Zugriff verweigert (403)",
+      404: "Nicht gefunden (404)",
+      500: "Interner Server Fehler (500)",
+    },
+  },
+
+  form: {
+    required: "Pflichtfeld",
+    email: "Ungültige Email-Adresse",
+    minLength: "Feld muss mindestens 6 Zeichen lang sein",
+    passwordMatch: "Passwörter stimmen nicht überein",
+  },
+
   profileProfile: "Profil",
   profileData: "Your Data",
   profileTitle: "Titel",
@@ -34,7 +64,8 @@ export default {
   lineNrDialIns: "Anzahl der Einwahlen",
   semesterCourseRating: "Kurs-Bewertung",
   semesterStudentAttendance: "Anwesenheit der Studierenden",
-  semesterStudentAttendanceText: "der eingeschriebenen Studierenden besuchten regelmäßig den Kurs",
+  semesterStudentAttendanceText:
+    "der eingeschriebenen Studierenden besuchten regelmäßig den Kurs",
   semesterSuggestions: "Vorschläge für Verbesserungen",
   liveFeedbackParticipants: "Teilnehmer",
   liveFeedbackShowQR: "Zeige QR Code",
@@ -54,4 +85,17 @@ export default {
   liveFeedbackTableNr: "Anzahl der Teilnehmer",
   liveFeedbackTableDate: "Datum",
   liveFeedbackTableRating: "Bewertung",
+  participantSelect: "Teilnehmer",
+
+  choices: {
+    very_bad: "Sehr schlecht",
+    bad: "Schlecht",
+    neutral: "Neutral",
+    good: "Gut",
+    very_good: "Sehr gut"
+  },
+
+  evaluation: {
+    answersNumbers: "0 Antworten | 1 Antwort | {count} Antworten"
+  }
 };

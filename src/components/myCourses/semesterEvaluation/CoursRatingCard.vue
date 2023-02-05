@@ -1,7 +1,7 @@
 <template>
-  <q-card>
+  <q-card class="flex full-height column">
     <q-card-section class="q-pb-none">
-      <div class="text-subtitle2">{{ $t('semesterCourseRating') }}</div>
+      <div class="text-subtitle2">{{ $t("semesterCourseRating") }}</div>
     </q-card-section>
     <q-card-section class="q-pl-xs q-pr-md q-py-none">
       <apexchart
@@ -16,23 +16,30 @@
 
 <script lang="ts">
 export default {
+  props: {
+    answers: {
+      type: Array,
+      required: true,
+    },
+  },
   data() {
     return {
       series: [
         {
-          name: "Students: ",
-          data: [100, 52, 40, 28, 76],
+          name: "Students",
+          data: this.answers,
         },
       ],
       chartOptions: {
         chart: {
           type: "bar",
+          stacked: true,
           toolbar: {
             show: false,
           },
         },
         colors: [
-          "rgba(231, 55, 55, 1)",
+          "rgba(239, 70, 70, 1)",
           "rgba(255, 98, 98,1)",
           "rgba(68, 75, 243, 1)",
           "rgba(13, 193, 139, 1)",
@@ -44,6 +51,17 @@ export default {
             distributed: true,
             borderRadius: 4,
             borderRadiusOnAllStackedSeries: true,
+            dataLabels: {
+              total: {
+                enabled: true,
+                style: {
+                  fontSize: "12px",
+                  fontWeight: 600,
+                  color: "#374151",
+                },
+                offsetY: -2,
+              },
+            },
           },
         },
         dataLabels: {
@@ -53,18 +71,22 @@ export default {
           show: false,
         },
         xaxis: {
+          categories: [
+            this.$t("choices.very_bad"),
+            this.$t("choices.bad"),
+            this.$t("choices.neutral"),
+            this.$t("choices.good"),
+            this.$t("choices.very_good"),
+          ],
           categories: [this.$t("courseRatingVB"), this.$t("courseRatingB"), this.$t("courseRatingN"), this.$t("courseRatingG"), this.$t("courseRatingVG")],
           labels: {
             style: {
               fontSize: "10px",
             },
-            maxHeight: 50,
+            maxHeight: 60,
           },
         },
         yaxis: {
-          min: 0,
-          max: 100,
-          tickAmount: 2,
           labels: {
             style: {
               fontSize: "10px",

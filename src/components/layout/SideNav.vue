@@ -1,10 +1,25 @@
 <template>
+  <q-page-sticky
+    class="mobile-only-button full-width z-top bg-grey-9"
+    position="top-left"
+  >
+    <q-toolbar class="toolbar float-left">
+      <q-btn
+        class="text-grey-2"
+        flat
+        round
+        @click="leftDrawerOpen = !leftDrawerOpen"
+        icon="menu"
+      />
+    </q-toolbar>
+  </q-page-sticky>
   <q-drawer
     bordered
     show-if-above
     class="bg-grey-9"
     v-model="leftDrawerOpen"
     :mini="!leftDrawerOpen || miniState"
+    :breakpoint="999"
   >
     <q-scroll-area class="fit">
       <q-list>
@@ -39,19 +54,82 @@
         </template>
 
         <!-- user profile at the bottom -->
-        <q-item
-          class="absolute-bottom"
-          clickable
-          :active="profilLink.link === route.path"
-          :to="profilLink.link"
-        >
-          <q-item-section avatar>
+        <q-item class="absolute-bottom" clickable>
+          <!-- drawer-->
+          <q-menu anchor="bottom middle" self="top left" :offset="[-20, 0]">
+            <q-list style="width: 100%">
+              <q-item
+                clickable
+                dense
+                :active="profilLink.link === route.path"
+                :to="profilLink.link"
+              >
+                <q-item-section>Edit Profile</q-item-section>
+              </q-item>
+              <q-separator />
+              <q-item clickable dense>
+                <q-item-section>Language</q-item-section>
+                <q-item-section side>
+                  <q-icon name="keyboard_arrow_right" />
+                </q-item-section>
+
+                <q-menu
+                  anchor="top end"
+                  self="top start"
+                  :style="{ 'min-width': '120px' }"
+                >
+                  <q-list>
+                    <q-item
+                      class="row flex-center"
+                      clickable
+                      dense
+                      @click="switchLangDE"
+                    >
+                      <q-item-section>Deutsch</q-item-section>
+                      <div class="q-ml-sm">
+                        <q-icon
+                          v-if="locale === 'de-DE' || locale === 'de'"
+                          name="done"
+                          size="xs"
+                        />
+                      </div>
+                    </q-item>
+
+                    <q-item
+                      class="row flex-center"
+                      clickable
+                      dense
+                      @click="switchLangEN"
+                    >
+                      <q-item-section>English</q-item-section>
+                      <div class="q-ml-sm">
+                        <q-icon
+                          v-if="locale === 'en-US'"
+                          name="done"
+                          size="xs"
+                        />
+                      </div>
+                    </q-item>
+                  </q-list>
+                </q-menu>
+              </q-item>
+              <q-separator />
+              <q-item clickable dense>
+                <q-item-section>Logout</q-item-section>
+              </q-item>
+            </q-list>
+          </q-menu>
+
+          <q-item-section avatar v-if="user.picture">
             <q-avatar size="42px" class="q-mb-sm">
               <img :src="user.picture" />
             </q-avatar>
           </q-item-section>
           <q-item-section class="text-white">
-            {{ user.name }}
+            {{ user.username }}
+          </q-item-section>
+          <q-item-section side>
+            <q-icon name="more_vert" size="sm" class="text-white" />
           </q-item-section>
         </q-item>
       </q-list>
@@ -60,18 +138,53 @@
 </template>
 
 <script lang="ts">
+import { useUserStore } from "src/stores/user";
 import { useRoute } from "vue-router";
+import { User } from "../../models/user";
+import { useI18n } from "vue-i18n";
+import { useQuasar } from "quasar";
+import { ref, watch } from "vue";
+import { useLanguageStore } from "stores/lang";
 
 export default {
   name: "sideNav",
   components: {},
+  mounted() {
+    const store = useUserStore();
+
+    if (store.user) {
+      this.user = store.user;
+      return;
+    }
+
+    const userStringFromLocalStorage: string | null =
+      localStorage.getItem("user");
+    if (userStringFromLocalStorage) {
+      this.user = JSON.parse(userStringFromLocalStorage);
+      store.setUser(this.user);
+      return;
+    }
+    // TODO: redirect to login page, if no user was found
+    // this.$router.push("/login");
+  },
   data() {
     return {
       route: useRoute(),
       leftDrawerOpen: false,
       switchToMini: 1300,
       showMini: false,
-      menuList: [
+      profilLink: {
+        title: "Profile",
+        link: "/profile",
+        separator: true,
+      },
+      user: {} as User,
+    };
+  },
+
+  computed: {
+    menuList() {
+      return [
         {
           title: "Dashboard",
           icon: "r_home",
@@ -84,22 +197,39 @@ export default {
           link: "/courses",
           separator: true,
         },
-      ],
-      profilLink: {
-        title: "Profile",
-        link: "/profile",
-        separator: true,
-      },
-      user: {
-        name: "John Doe",
-        email: "john.doe@email.com",
-        picture: "https://cdn.quasar.dev/img/boy-avatar.png",
-      },
-    };
-  },
-  computed: {
+      ];
+    },
     miniState() {
       return this.$q.screen.width < this.switchToMini;
+    },
+  },
+
+  setup() {
+    const { locale } = useI18n({ useScope: "global" });
+    const $q = useQuasar();
+    const lang = ref($q.lang.isoName);
+    const languageStore = useLanguageStore();
+
+    return { locale, $q, lang, languageStore };
+  },
+
+  methods: {
+    switchLangDE() {
+      this.locale = "de";
+      this.languageStore.$patch({ language: "de" });
+
+      import("quasar/lang/de").then((lang) => {
+        this.$q.lang.set(lang.default);
+      });
+    },
+
+    switchLangEN() {
+      this.locale = "en-US";
+      this.languageStore.$patch({ language: "en-US" });
+
+      import("quasar/lang/en-US").then((lang) => {
+        this.$q.lang.set(lang.default);
+      });
     },
   },
 };
@@ -109,5 +239,21 @@ export default {
 .collapse-nav-button {
   top: 102px;
   right: -17px;
+}
+@media (min-width: 1000px) {
+  .mobile-only-button {
+    display: none;
+  }
+}
+.q-page-sticky.row.flex-center.fixed-top-left.q-page-sticky--shrink.mobile-only-button.full-width.z-top.bg-grey-9 {
+  justify-content: flex-start;
+}
+
+.toolbar {
+  padding-left: 6px;
+
+  @media (min-width: $breakpoint-xs) {
+    padding-left: 20px;
+  }
 }
 </style>

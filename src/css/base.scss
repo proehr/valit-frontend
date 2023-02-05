@@ -4,6 +4,10 @@ body {
   background: $grey-1;
 }
 
+#q-app {
+  display: flex;
+}
+
 .q-page,
 .q-layout {
   min-height: 0px !important;
@@ -12,8 +16,13 @@ body {
 h1,
 h2,
 .text-h5,
-.text-h6 {
+.text-h6,
+.text-h1 {
   font-family: Rubik;
+}
+
+.text-h1 {
+  line-height: 2.8rem;
 }
 
 .text-subtitle1 {

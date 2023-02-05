@@ -58,7 +58,7 @@
 
     <!-- render camera error -->
     <q-card-section v-if="qrError">
-      <p class="text-subtitle1 text-red">tt</p>
+      <p class="text-subtitle1 text-red">{{qrError}}</p>
     </q-card-section>
 
     <!-- render QR code result -->
@@ -183,10 +183,12 @@ export default {
 
 <style scoped lang="scss">
 .login-card {
+  flex: 1 1 auto;
+
   width: 96%;
   min-width: 300px;
   max-width: 1024px;
-  height: 100%;
+  min-height: 100%;
 }
 
 :deep(.qrcode-stream-overlay) {

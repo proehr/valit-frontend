@@ -5,7 +5,9 @@
     text-color="grey-9"
     class="secondary-button"
     :label="label"
-  />
+  >
+    <q-tooltip v-if="tooltip">{{ tooltip }}</q-tooltip>
+  </q-btn>
 </template>
 
 <script lang="ts">
@@ -13,7 +15,11 @@ export default {
   props: {
     label: {
       type: String,
-      required: true,
+      required: false,
+    },
+    tooltip: {
+      type: String,
+      required: false,
     },
   },
 };
