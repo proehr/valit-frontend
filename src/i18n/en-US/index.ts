@@ -25,7 +25,7 @@ export default {
   mycourseSearch: "Search Course",
   mycourseDegree: "Degree",
   mycourseSemester: "Semester",
-  mycoursesEditCourse: "Edit Course",
+  mycoursesEditCourse: "Edit Course Name",
   mycoursesDeleteCourse: "Delete Course",
 
   error: {
@@ -65,6 +65,27 @@ export default {
   semesterStudentAttendanceText:
     "of the registered students attended the course regularly",
   semesterSuggestions: "Suggestions for improvement",
+  liveFeedbackParticipants: "Participants",
+  liveFeedbackShowQR: "Show QR Code",
+  studentFeedbackTitle: "Student Feedback",
+  studentFeedbackSpeed: "Speed of lecture",
+  studentFeedbackAudible: "Audible comprehensibility",
+  surveyLiveTitle: "Survey",
+  courseRatingVB: "Very bad",
+  courseRatingB: "Bad",
+  courseRatingN: "Neutral",
+  courseRatingG: "Good",
+  courseRatingVG: "Very good",
+  courseDetailRecurrent: "Recurrent Evaluations",
+  liveFeedbackGoToLive: "Go to Live",
+  liveFeedbackShowDetails: "Show Details",
+  liveFeedbackTableName: "Name",
+  liveFeedbackTableNr: "Number of participants",
+  liveFeedbackTableDate: "Date",
+  liveFeedbackTableRating: "Rating",
+
+
+
   participantSelect: "Participant",
 
   choices: {

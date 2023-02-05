@@ -5,7 +5,7 @@
       title="Media Programming"
       secondaryButtonIcon="r_picture_in_picture"
       secondaryButtonTooltip="Open in Picture-in-Picture"
-      primaryButtonTitle="Show QR Code"
+      :primaryButtonTitle="$t('liveFeedbackShowQR')"
       @secondaryActionClick="handlePiPRequest"
       @primaryActionClick="showQRCode"
     >
@@ -17,7 +17,7 @@
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
-            10/20 participants
+            10/20 {{ $t('liveFeedbackParticipants') }}
           </div>
         </div>
       </template>

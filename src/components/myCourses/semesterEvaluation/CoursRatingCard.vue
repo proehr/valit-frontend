@@ -78,6 +78,7 @@ export default {
             this.$t("choices.good"),
             this.$t("choices.very_good"),
           ],
+          categories: [this.$t("courseRatingVB"), this.$t("courseRatingB"), this.$t("courseRatingN"), this.$t("courseRatingG"), this.$t("courseRatingVG")],
           labels: {
             style: {
               fontSize: "10px",
