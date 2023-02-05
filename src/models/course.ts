@@ -1,3 +1,5 @@
+import moment from "moment";
+
 export interface Course {
   id: number;
   name: string;
@@ -40,20 +42,36 @@ export type Weekday = typeof WEEKDAY_TYPE[keyof typeof WEEKDAY_TYPE];
 export function formatWeekday(weekday: Weekday) {
   switch (weekday) {
     case WEEKDAY_TYPE.MONDAY:
-      return "Mo.";
+      return "Mo,";
     case WEEKDAY_TYPE.TUESDAY:
-      return "Di.";
+      return "Di,";
     case WEEKDAY_TYPE.WEDNESDAY:
-      return "Mi.";
+      return "Mi,";
     case WEEKDAY_TYPE.THURSDAY:
-      return "Do.";
+      return "Do,";
     case WEEKDAY_TYPE.FRIDAY:
-      return "Fr.";
+      return "Fr,";
     case WEEKDAY_TYPE.SATURDAY:
-      return "Sa.";
+      return "Sa,";
     case WEEKDAY_TYPE.SUNDAY:
-      return "So.";
+      return "So,";
     default:
       return weekday;
   }
+}
+
+export function formatCourseTime(course: Course, withInterval?: boolean) {
+  const timeStart = moment(course.timeStart, "HH:mm:ss").format("hh:mm");
+  const timeEnd = moment(course.timeEnd, "HH:mm:ss").format("hh:mm");
+  if (withInterval) {
+    const courseTimeFormatted = `
+    ${formatWeekday(course.weekday)}
+              ${timeStart}-${timeEnd}
+               |
+               ${course.interval.toLocaleLowerCase()}`;
+    return courseTimeFormatted;
+  }
+  const courseTimeFormatted = `
+  ${formatWeekday(course.weekday)} ${timeStart}-${timeEnd}`;
+  return courseTimeFormatted;
 }

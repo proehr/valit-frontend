@@ -78,6 +78,7 @@ export default {
 }
 .go-back-button {
   margin-right: 4px;
-  margin-bottom: 4px;
+  margin-bottom: 7px;
+  margin-left: -10px;
 }
 </style>

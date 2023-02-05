@@ -13,7 +13,7 @@
         <div class="row q-gutter-x-lg q-gutter-y-sm">
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_schedule" color="grey-5" class="q-mr-sm" />
-            <div>{{ courseDateFormatted }}</div>
+            <div>{{ formatCourseTime(course) }}</div>
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
@@ -33,26 +33,44 @@
     <div class="row justify-between items-baseline">
       <div class="q-my-md text-subtitle1">Semesterevaluation</div>
       <div
+        v-if="semesterEvaluation && Object.keys(semesterEvaluation).length > 0"
         class="q-my-md text-body2 cursor-pointer"
         @click="goToSemesterEvaluation"
       >
         Show details
       </div>
     </div>
-    <div class="row q-col-gutter-md">
-      <div class="col-xs-12 col-sm">
-        <CoursRatingCard :answers="mergedRatingAnswers ?? []" />
+    <template
+      v-if="semesterEvaluation && Object.keys(semesterEvaluation).length > 0"
+    >
+      <div class="row q-col-gutter-md">
+        <div class="col-xs-12 col-sm">
+          <CoursRatingCard :answers="mergedRatingAnswers ?? []" />
+        </div>
+        <div class="col-xs-12 col-sm">
+          <StudentAttendanceCard :attendance="attendancePercentage" />
+        </div>
+        <div class="col-xs-12 col-sm-12 col-md">
+          <SuggestionsCard :suggestions="suggestions" />
+        </div>
       </div>
-      <div class="col-xs-12 col-sm">
-        <StudentAttendanceCard :attendance="attendancePercentage" />
-      </div>
-      <div class="col-xs-12 col-sm-12 col-md">
-        <SuggestionsCard :suggestions="suggestions" />
+    </template>
+    <div
+      v-else
+      class="empty-semester rounded-borders q-py-lg flex items-center column"
+    >
+      <div class="text-bold q-mb-sm">No semester evluation data available</div>
+      <div class="text-grey-5 q-mb-sm">
+        The semester evaluation did not take place yet. At the end of the
+        semester, your students' answers will be visible here.
       </div>
     </div>
+
     <div class="q-mt-xl q-mb-md text-subtitle1">Recurrent Evaluations</div>
     <q-table
       row-key="name"
+      class="evaluation-table"
+      :grid="$q.screen.xs"
       :columns="columnsTable"
       :rows="recurrentEvaluations"
       @row-click="handleRowClick"
@@ -77,9 +95,13 @@ import SuggestionsCard from "./semesterEvaluation/SuggestionsCard.vue";
 import EditCreateCourse from "../dialogs/CourseEditModal.vue";
 import { useFetch } from "../../hooks/useFetch";
 import { useUserStore } from "src/stores/user";
-import { Course, formatWeekday, Weekday } from "../../models/course";
-import moment from "moment";
-import { Evaluation } from "src/models/evaluation";
+import {
+  Course,
+  formatCourseTime,
+  formatWeekday,
+  Weekday,
+} from "../../models/course";
+import { Evaluation, EVALUATION_TYPE } from "src/models/evaluation";
 import { Answer, Question } from "src/models/question";
 
 export default {
@@ -95,7 +117,6 @@ export default {
       showEditCourse: false,
       editCourseKey: 1,
       course: {} as Course,
-      courseDateFormatted: "",
       recurrentEvaluations: [] as Evaluation[],
       semesterEvaluation: {} as Evaluation,
       isLoading: true,
@@ -128,15 +149,6 @@ export default {
     }
 
     this.course = courseData.value as Course;
-    const timeStart = moment(this.course.timeStart, "HH:mm:ss").format("hh:mm");
-    const timeEnd = moment(this.course.timeEnd, "HH:mm:ss").format("hh:mm");
-    this.courseDateFormatted = `
-    ${this.formatWeekday(this.course.weekday)}
-              ${timeStart}
-              -
-              ${timeEnd}
-               |
-               ${this.course.interval.toLocaleLowerCase()}`;
 
     const evaluationsUrl = `http://localhost:8080/api/courses/${this.$route.params.course_id}/all-evaluations`;
     const {
@@ -159,10 +171,10 @@ export default {
 
     const evaluations = evaluationData.value as Evaluation[];
     this.recurrentEvaluations = evaluations.filter(
-      (evaluation: Evaluation) => evaluation.type === "REGULAR"
+      (evaluation: Evaluation) => evaluation.type === EVALUATION_TYPE.REGULAR
     );
     this.semesterEvaluation = evaluations.filter(
-      (evaluation: Evaluation) => evaluation.type === "FINAL"
+      (evaluation: Evaluation) => evaluation.type === EVALUATION_TYPE.FINAL
     )[0];
 
     this.isLoading = false;
@@ -210,27 +222,28 @@ export default {
         {
           name: "name",
           label: "Name",
-          field: (row) => row.title, // row.name
+          field: (row: Evaluation) => row.title, // row.name
           align: "left",
-          headerStyle: "font-weight: 600",
-          style: "width: 400px",
+          headerStyle: "font-weight: 700",
+          style: "max-width: 300px; min-width: 300px; font-weight: 600",
         },
         {
           name: "numberParticipants",
           label: "Number of participants",
-          field: (row) => `${row.questions.length}/${this.course.studentCount}`,
+          field: (row: Evaluation) =>
+            `${row.questions.length}/${this.course.studentCount}`,
           // row.numberParticipants
           align: "left",
-          headerStyle: "font-weight: 600",
-          style: "width: 200px",
+          headerStyle: "font-weight: 700",
+          style: "max-width: 100px; min-width: 100px; color: #4B5563",
         },
         {
           name: "date",
           label: "Date",
-          field: (row) => row.date,
+          field: (row: Evaluation) => row.date,
           align: "left",
-          headerStyle: "font-weight: 600",
-          style: "width: 200px",
+          headerStyle: "font-weight: 700",
+          style: "max-width: 150px; min-width: 150px; color: #4B5563",
         },
       ];
     },
@@ -249,6 +262,23 @@ export default {
     formatWeekday(weekday: string) {
       return formatWeekday(weekday as Weekday);
     },
+    formatCourseTime(course: Course) {
+      return formatCourseTime(course, true);
+    },
   },
 };
 </script>
+
+<style scoped lang="scss">
+.empty-semester {
+  border: 1px solid $grey-3;
+  background-color: #c9d1db31;
+}
+
+.evaluation-table {
+  &:deep(td) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+</style>
