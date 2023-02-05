@@ -1,10 +1,10 @@
 <template>
+  <HeaderLayout
+    :title="$t('mycoursesMycourses')"
+    :primaryButtonTitle="$t('mycoursesNew')"
+    @primaryActionClick="showEditCreateCourse = true"
+  />
   <template v-if="!isLoading">
-    <HeaderLayout
-      :title="$t('mycoursesMycourses')"
-      :primaryButtonTitle="$t('mycoursesNew')"
-      @primaryActionClick="showEditCreateCourse = true"
-    />
     <div class="filter row q-col-gutter-md">
       <q-input
         outlined
@@ -43,6 +43,7 @@
     <div class="q-mt-xl">
       <q-table
         row-key="name"
+        class="course-table"
         :grid="$q.screen.xs"
         :columns="columnsTable"
         :filter="filter"
@@ -144,8 +145,8 @@ export default {
           align: "left",
           field: (row: Course) => row.name,
           sortable: true,
-          headerStyle: "font-weight: 600",
-          style: "width: 400px",
+          headerStyle: "font-weight: 700",
+          style: "max-width: 400px; min-width: 400px; font-weight: 600",
         },
 
         {
@@ -153,20 +154,25 @@ export default {
           label: "Time",
           align: "left",
           field: (row: Course) => row,
-          format: (val: Course) => formatCourseTime(val),
+          format: (val: Course) => formatCourseTime(val, true),
           sortable: true,
-          headerStyle: "font-weight: 600",
-          style: "width: 200px",
+          headerStyle: "font-weight: 700",
+          style: "width: 200px; color: #4B5563",
         },
         {
           name: "degree",
           label: "Program",
           align: "left",
           field: (row: Course) => row.degree,
-          headerStyle: "font-weight: 600",
-          style: "width: 200px",
+          headerStyle: "font-weight: 700",
+          style: "max-width: 200px;  min-width: 200px; color: #4B5563",
         },
-        { name: "actions", label: "", field: "actions" },
+        {
+          name: "actions",
+          label: "",
+          field: "actions",
+          style: "width: 60px;",
+        },
       ];
     },
   },
@@ -213,3 +219,12 @@ export default {
   },
 };
 </script>
+
+<style scoped lang="scss">
+.course-table {
+  &:deep(td) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+</style>
