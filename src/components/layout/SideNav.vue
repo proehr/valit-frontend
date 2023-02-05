@@ -145,6 +145,7 @@ import { useI18n } from "vue-i18n";
 import { useQuasar } from "quasar";
 import { ref } from "vue";
 import { useLanguageStore } from "stores/lang";
+import CourseDetail from "src/components/myCourses/CoursDetail.vue"
 
 export default {
   name: "sideNav",
@@ -225,6 +226,9 @@ export default {
       import("quasar/lang/de").then((lang) => {
         this.$q.lang.set(lang.default);
       });
+
+      CourseDetail.forceUpdate(); //doesnt work
+      //this.$router.go(0);
     },
 
     switchLangEN() {
@@ -234,6 +238,9 @@ export default {
       import("quasar/lang/en-US").then((lang) => {
         this.$q.lang.set(lang.default);
       });
+
+      CourseDetail.forceUpdate(); //doesnt work
+      //this.$router.go(0);
     },
 
     logout(){
