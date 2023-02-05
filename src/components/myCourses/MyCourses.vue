@@ -44,10 +44,12 @@
       <q-table
         row-key="name"
         class="course-table"
+        binary-state-sort
         :grid="$q.screen.xs"
         :columns="columnsTable"
         :filter="filter"
         :rows="courses"
+        :pagination.sync="pagination"
         @row-click="handleRowClick"
       >
         <template v-slot:body-cell-actions="props">
@@ -103,6 +105,7 @@ import {
   formatCourseTime,
   formatWeekday,
   Weekday,
+  formatProgram,
 } from "src/models/course";
 
 export default {
@@ -123,6 +126,9 @@ export default {
       semesterSelect: ref(null),
       showEditCreateCourse: false,
       isLoading: true,
+      pagination: {
+        sortBy: "name",
+      },
     };
   },
   computed: {
@@ -147,6 +153,7 @@ export default {
           sortable: true,
           headerStyle: "font-weight: 700",
           style: "max-width: 400px; min-width: 400px; font-weight: 600",
+          sort: (a, b, rowA, rowB) => a.localeCompare(b),
         },
 
         {
@@ -155,7 +162,6 @@ export default {
           align: "left",
           field: (row: Course) => row,
           format: (val: Course) => formatCourseTime(val, true),
-          sortable: true,
           headerStyle: "font-weight: 700",
           style: "width: 200px; color: #4B5563",
         },
@@ -163,9 +169,12 @@ export default {
           name: "degree",
           label: "Program",
           align: "left",
-          field: (row: Course) => row.degree,
+          field: (row: Course) => row,
+          format: (val: Course) => formatProgram(val),
           headerStyle: "font-weight: 700",
           style: "max-width: 200px;  min-width: 200px; color: #4B5563",
+          sortable: true,
+          sort: (a, b, rowA, rowB) => a.program.localeCompare(b.program),
         },
         {
           name: "actions",

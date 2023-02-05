@@ -10,7 +10,7 @@
       class="col-xs-12 col-sm-4 col-md-3"
       option-label="name"
       v-model="participant"
-      :label="$t('participantSelect')"
+      :label="$t('participant')"
       :options="participants"
     />
     <q-pagination

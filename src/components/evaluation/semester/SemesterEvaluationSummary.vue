@@ -111,7 +111,7 @@ export default {
 
       axios
         .get(
-          `http://localhost:8080/api/evaluations/${this.$route.params.course_id}/summary`,
+          `http://localhost:8080/api/evaluations/${this.$route.params.evaluation_id}/summary`,
           config
         )
         .then((response) => {

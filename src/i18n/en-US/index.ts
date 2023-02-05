@@ -78,9 +78,6 @@ export default {
   liveFeedbackTableNr: "Number of participants",
   liveFeedbackTableDate: "Date",
   liveFeedbackTableRating: "Rating",
-
-
-
   participantSelect: "Participant",
 
   choice: {

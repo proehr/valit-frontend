@@ -4,6 +4,7 @@ export interface Course {
   id: number;
   name: string;
   degree: string;
+  program: string;
   timeStart: string;
   timeEnd: string;
   dates: Date[];
@@ -74,4 +75,8 @@ export function formatCourseTime(course: Course, withInterval?: boolean) {
   const courseTimeFormatted = `
   ${formatWeekday(course.weekday)} ${timeStart}-${timeEnd}`;
   return courseTimeFormatted;
+}
+
+export function formatProgram(course: Course) {
+  return `${course.program} (${course.degree})`
 }

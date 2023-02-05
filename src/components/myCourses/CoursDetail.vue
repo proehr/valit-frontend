@@ -231,8 +231,7 @@ export default {
           name: "numberParticipants",
           label: "Number of participants",
           field: (row: Evaluation) =>
-            `${row.questions.length}/${this.course.studentCount}`,
-          // row.numberParticipants
+            `${row.participants} / ${this.course.studentCount}`,
           align: "left",
           headerStyle: "font-weight: 700",
           style: "max-width: 100px; min-width: 100px; color: #4B5563",
@@ -257,7 +256,9 @@ export default {
       this.$router.push(`${this.$route.path}/evaluation/${row.id}/summary`);
     },
     goToSemesterEvaluation() {
-      this.$router.push(`${this.$route.path}/semesterevaluation`);
+      this.$router.push(
+        `${this.$route.path}/semesterevaluation/${this.semesterEvaluation.id}`
+      );
     },
     formatWeekday(weekday: string) {
       return formatWeekday(weekday as Weekday);
