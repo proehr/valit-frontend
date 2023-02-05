@@ -49,7 +49,7 @@
             v-model="email"
           />
         </div>
-        <div class="col">
+        <div class="col q-pb-md">
           <q-input
             outlined
             dense
@@ -116,10 +116,13 @@
 <script lang="ts">
 import SecondaryButton from "../components/utils/SecondaryButton.vue";
 import HeaderLayout from "../components/layout/HeaderLayout.vue";
-import { ref } from "vue";
+import { ref, watch } from "vue";
+import { useI18n } from "vue-i18n";
+
 export default {
   components: { HeaderLayout, SecondaryButton },
   name: "myProfil",
+
   data() {
     return {
       profilImage: ref(""),
@@ -142,9 +145,10 @@ export default {
     onSubmit: function (evt: { target: any }) {
       console.log(evt.target);
       let data = [];
-      for (let i = 0; i <= 6; i++) {
+      for (let i = 0; i <= 5; i++) {
         if (evt.target[i].value) data.push(evt.target[i].value);
       }
+      console.log(data);
     },
     updateFile: function () {
       if (this.image) this.profilImage = URL.createObjectURL(this.image);
