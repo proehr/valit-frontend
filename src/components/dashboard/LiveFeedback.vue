@@ -57,6 +57,8 @@ import ShowQRCode from "../dialogs/ShowQRCode.vue";
 import { useUserStore } from "src/stores/user";
 import html2canvas from "html2canvas";
 import { QRCodeData } from "src/models/models";
+import { SOCKET_URL } from "../../config";
+import * as Stomp from "stompjs";
 
 export default {
   components: {
@@ -73,6 +75,8 @@ export default {
       showQRCodeModal: false,
       qrCodeData: {} as QRCodeData,
       qrCodeModalKey: 0,
+      webSocket: null as WebSocket | null,
+      client: null as Stomp.Client | null,
     };
   },
   mounted() {
@@ -107,8 +111,11 @@ export default {
         });
       })
       .finally(() => this.$q.loading.hide());
+
+    this.openWebSocketConnection();
   },
   beforeUnmount() {
+    console.log("beforeUnmount");
     const video = document.querySelector("#pip-target") as HTMLVideoElement;
     if (!video) return;
     video.removeEventListener("leavepictureinpicture", () => {
@@ -116,8 +123,45 @@ export default {
       video.pause();
       video.srcObject = null;
     });
+    this.closeWebSocketConnection();
   },
   methods: {
+    // connectSocket() {
+    //   const socket = Socket("ws://localhost:8080/live-feedback");
+    //   this.socket = socket;
+    //   const client = Stomp.over(socket, {
+    //     protocols: ["v10.stomp", "v11.stomp", "v12.stomp"],
+    //   });
+    //   this.client = client;
+    //   client.connect({}, (frame) => {
+    //     console.log("Connected: " + frame);
+    //     client.subscribe("/queue/1", (message) => {
+    //       console.log(message);
+    //       if (message.body) {
+    //         console.log(JSON.parse(message.body));
+    //       }
+    //     });
+    //   });
+    // },
+    openWebSocketConnection() {
+      this.webSocket = new WebSocket(SOCKET_URL);
+      this.client = Stomp.over(this.webSocket);
+      this.client.connect({}, () => {
+        if (!this.client) return;
+        this.client.subscribe("/queue/1", (message) => {
+          console.log(message);
+          if (message.body) {
+            console.log(JSON.parse(message.body));
+          }
+        });
+      });
+    },
+    closeWebSocketConnection() {
+      if (this.client && this.webSocket) {
+        this.client.unsubscribe("/queue/1");
+        this.webSocket.close();
+      }
+    },
     showQRCode() {
       this.showQRCodeModal = true;
     },
