@@ -1,7 +1,7 @@
 import { defineStore } from "pinia";
 import { Course } from "src/models/course";
 
-export const useUserStore = defineStore("courses", {
+export const useCourseStore = defineStore("courses", {
   state: () => ({
     courses: null as Course | null | undefined,
   }),
@@ -10,5 +10,8 @@ export const useUserStore = defineStore("courses", {
     setCourses (courses: Course) {
       this.courses = courses;
     },
+    reset () {
+      this.courses = null;
+    }
   },
 });

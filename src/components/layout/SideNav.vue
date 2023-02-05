@@ -138,13 +138,14 @@
 </template>
 
 <script lang="ts">
-import { useUserStore } from "src/stores/user";
 import { useRoute } from "vue-router";
 import { User } from "../../models/user";
 import { useI18n } from "vue-i18n";
 import { useQuasar } from "quasar";
 import { ref } from "vue";
 import { useLanguageStore } from "stores/lang";
+import { useUserStore } from "src/stores/user";
+import { useCourseStore } from "src/stores/courses";
 import CourseDetail from "src/components/myCourses/CoursDetail.vue"
 
 export default {
@@ -214,8 +215,9 @@ export default {
     const lang = ref($q.lang.isoName);
     const languageStore = useLanguageStore();
     const userStore = useUserStore();
+    const courseStore = useCourseStore();
 
-    return { locale, $q, lang, languageStore, userStore };
+    return { locale, $q, lang, languageStore, userStore, courseStore };
   },
 
   methods: {
@@ -249,8 +251,11 @@ export default {
       this.userStore.$reset;
 
       // delete and reset language
-      this.languageStore.reset;
+      this.languageStore.$reset;
       this.languageStore.$patch({ language: navigator.language });
+
+      // courses
+      this.courseStore.$reset;
 
       // return to login
       this.$router.push("/login");

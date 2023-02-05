@@ -5,9 +5,4 @@ export const useLanguageStore = defineStore('language', {
   state: () => ({
     language: useStorage('language', navigator.language)
   }),
-  actions: {
-    reset () {
-      this.language = "";
-    },
-  },
 });
