@@ -22,6 +22,7 @@
       <q-select
         outlined
         dense
+        clearable
         bg-color="white"
         class="col-sm col-xs-12"
         :label="$t('mycourseDegree')"
@@ -31,6 +32,7 @@
       <q-select
         outlined
         dense
+        clearable
         bg-color="white"
         class="col-sm col-xs-12"
         :label="$t('mycourseSemester')"
@@ -124,7 +126,8 @@ export default {
   },
   computed: {
     degreeOptions() {
-      return [...new Set(this.courses.map((course: Course) => course.degree))];
+      return ["Master", "Bachelor"];
+      // return [...new Set(this.courses.map((course: Course) => course.degree))];
     },
     semesterOptions() {
       return [

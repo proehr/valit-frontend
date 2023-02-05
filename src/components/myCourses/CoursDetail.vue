@@ -83,8 +83,7 @@ import {
   formatWeekday,
   Weekday,
 } from "../../models/course";
-import moment from "moment";
-import { Evaluation } from "src/models/evaluation";
+import { Evaluation, EVALUATION_TYPE } from "src/models/evaluation";
 import { Answer, Question } from "src/models/question";
 
 export default {
@@ -154,10 +153,10 @@ export default {
 
     const evaluations = evaluationData.value as Evaluation[];
     this.recurrentEvaluations = evaluations.filter(
-      (evaluation: Evaluation) => evaluation.type === "REGULAR"
+      (evaluation: Evaluation) => evaluation.type === EVALUATION_TYPE.REGULAR
     );
     this.semesterEvaluation = evaluations.filter(
-      (evaluation: Evaluation) => evaluation.type === "FINAL"
+      (evaluation: Evaluation) => evaluation.type === EVALUATION_TYPE.FINAL
     )[0];
 
     this.isLoading = false;
