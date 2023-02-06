@@ -2,13 +2,13 @@
   <q-card class="q-pb-lg full-width q-my-xl">
     <q-card-section class="q-pa-lg">
       <div class="text-subtitle1">
-        {{ evaluation.question }}
+        {{ evaluation.questionKey }}
       </div>
     </q-card-section>
 
     <q-card-section class="q-pt-none q-pb-sm q-px-lg">
       <div class="bg-grey-1 q-pa-md rounded-borders">
-        {{ evaluation.answer }}
+        {{ evaluation.answers[0].value }}
       </div>
     </q-card-section>
   </q-card>

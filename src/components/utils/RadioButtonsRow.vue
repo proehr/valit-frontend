@@ -2,13 +2,15 @@
   <q-card class="q-pb-lg full-width">
     <q-card-section class="q-pt-lg q-px-lg">
       <div class="text-subtitle1">
-        {{ evaluation.question }}
+        {{ evaluation.questionKey }}
       </div>
     </q-card-section>
-
-    <div :class="{ 'q-pt-sm q-px-xl q-pb-xl': $q.screen.gt.xs }">
+    <div
+      class="row flex-center"
+      :class="{ 'q-pt-sm q-pb-xl': $q.screen.gt.xs }"
+    >
       <q-card-section
-        class="flex-center q-px-sm"
+        class="flex-center q-px-sm col-12 col-sm-11 col-lg-10 col-xl-9"
         :class="{ 'q-px-xl': $q.screen.gt.xs }"
       >
         <div
@@ -18,14 +20,14 @@
           }"
         >
           <div
-            v-for="(label, index) in evaluation.labels"
+            v-for="(label, index) in choicesLabels(evaluation.choices ?? {} as Choice[])"
             class="relative-position"
             :class="{ 'row q-gutter-x-md full-width': $q.screen.lt.sm }"
           >
             <q-radio
               dense
               class="cursor-inherit radio-button"
-              v-model="evaluation.answer"
+              v-model="evaluation.answers[0].value"
               :val="index"
               :color="radioColor(index)"
             />
@@ -50,6 +52,7 @@
 
 <script lang="ts">
 import { ref } from "vue";
+import { Choice } from "src/models/question";
 
 export default {
   name: "RadioButtonsRow",
@@ -59,22 +62,14 @@ export default {
       required: true,
     },
   },
-  data() {
-    return {
-      answerSelected: ref(4),
-      question: {
-        question: this.$t("question"),
-        answers: [
-          "Stimme überhaupt nicht zu",
-          "Stimme nicht zu",
-          "Neutral",
-          "Stimme zu",
-          "Stimme voll und ganz zu",
-        ],
-      },
-    };
-  },
   methods: {
+    choicesLabels(choices: Choice[]): string[] {
+      return choices
+        .sort((a: Choice, b: Choice) => {
+          return a.choiceValue - b.choiceValue;
+        })
+        .map((a: Choice) => a.choiceKey);
+    },
     radioColor(index: number) {
       switch (index) {
         case 0:
