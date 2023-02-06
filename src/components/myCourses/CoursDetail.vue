@@ -16,12 +16,12 @@
             <div>{{ formatCourseTime(course) }}</div>
           </div>
           <div class="text-grey-6 flex items-center">
-            <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
-            {{ course.studentCount }} {{ $t('liveFeedbackParticipants') }}
+            <q-icon name="r_group" color="grey-5" class="q-mr-sm" />
+            {{ course.studentCount }} {{ $t("liveFeedbackParticipants") }}
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_school" color="grey-5" class="q-mr-sm" />
-            {{ course.degree }}
+            {{ formatProgram(course) }}
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_calendar_today" color="grey-5" class="q-mr-sm" />
@@ -99,6 +99,7 @@ import {
   Course,
   formatCourseTime,
   formatWeekday,
+  formatProgram,
   Weekday,
 } from "../../models/course";
 import { Evaluation, EVALUATION_TYPE } from "src/models/evaluation";
@@ -264,6 +265,9 @@ export default {
     },
     formatCourseTime(course: Course) {
       return formatCourseTime(course, true);
+    },
+    formatProgram(course: Course) {
+      return formatProgram(course);
     },
   },
 };

@@ -24,6 +24,8 @@ export interface Semester {
 export const INTERVAL_TYPE = {
   WEEKLY: "WEEKLY",
   BIWEEKLY: "BIWEEKLY",
+  MONTHLY: "MONTHLY",
+
 } as const;
 
 export type IntervalType = typeof INTERVAL_TYPE[keyof typeof INTERVAL_TYPE];

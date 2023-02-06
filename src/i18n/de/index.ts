@@ -27,7 +27,7 @@ export default {
   mycourseSearch: "Kurs suchen",
   mycourseDegree: "Abschluss",
   mycourseSemester: "Semester",
-  mycoursesEditCourse: "Name Editieren",
+  mycoursesEditCourse: "Kurs bearbeiten",
   mycoursesDeleteCourse: "Löschen",
 
   error: {

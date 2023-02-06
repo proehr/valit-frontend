@@ -8,7 +8,7 @@
             <div>{{ evaluation.courseName }}</div>
           </div>
           <div class="text-grey-6 flex items-center">
-            <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
+            <q-icon name="r_group" color="grey-5" class="q-mr-sm" />
             <div>{{ evaluation.participants }} {{ $t("participant") }}</div>
           </div>
           <div class="text-grey-6 flex items-center">
