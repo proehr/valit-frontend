@@ -11,7 +11,7 @@ export default {
   password: "Password",
   passwordRepeat: "Repeat password",
   registerSignUp: "Create your account",
-  registerSignIn: "You already have an accountt?",
+  registerSignIn: "You already have an account?",
   registerSignInClick: "Sign in here",
   sidenavMycourses: "My Courses",
   overviewWelcome: "Welcome",
