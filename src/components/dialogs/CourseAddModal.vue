@@ -188,23 +188,23 @@ export default {
       studentCount: 0,
       finalEvaluationDate: null,
       dayDropdown: [
-        "Monday",
-        "Tuesday",
-        "Wednesday",
-        "Thursday",
-        "Friday",
-        "Saturday",
-        "Sunday",
+        "MONDAY",
+        "TUESDAY",
+        "WEDENSDAY",
+        "THURSDAY",
+        "FRIDAY",
+        "SATURDAY",
+        "SUNDAY",
       ],
       timeFrom: "",
       timeTo: "",
       cycle: "",
       weekday: "",
-      cycleDropdown: ["Weekly", "Biweekly", "Monthly"],
+      cycleDropdown:["WEEKLY", "BI-WEEKLY", "MONTHLY"],
       program: "",
       degree: "",
       semesterName: "",
-      semesterId: -1,
+      semesterId: 3,
       degreeDropdown: ["Bachelor", "Master"],
       semester: "",
       semesterDropdown: ["WiSe 2022/23", "SoSe 2023"],
@@ -244,7 +244,6 @@ export default {
       if (this.day) body["day"] = this.day;
       if (this.timeStart) body["timeStart"] = this.timeStart;
       if (this.timeEnd) body["timeEnd"] = this.timeEnd;
-
       if (this.interval)
         body["interval"] = this.interval
           ? this.interval.toUpperCase()
@@ -266,7 +265,7 @@ export default {
           ? this.weekday.toUpperCase
           : this.weekday;
       if (this.semester) body["semester"] = this.semesterId;
-      if (this.dayOfWeek) body["dayOfWeek"] = this.dayOfWeek;
+      if (this.dayOfWeek) body["dayOfWeek"] = this.dayOfWeek ;
       else body["dayOfWeek"] = new Date();
 
       console.log("body : ", body);
