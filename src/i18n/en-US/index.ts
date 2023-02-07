@@ -38,6 +38,7 @@ export default {
       404: "Not found (404)",
       500: "Internal server error (500)",
     },
+    shortCode: "Error while entering short code"
   },
 
   form: {

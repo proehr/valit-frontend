@@ -58,7 +58,7 @@
 
     <!-- render camera error -->
     <q-card-section v-if="qrError">
-      <p class="text-subtitle1 text-red">{{qrError}}</p>
+      <p class="text-subtitle1 text-red">{{ qrError }}</p>
     </q-card-section>
 
     <!-- render QR code result -->
@@ -93,13 +93,16 @@
 // @ts-ignore
 import { QrcodeStream } from "vue3-qrcode-reader";
 import { useRouter } from "vue-router";
+import axios from "axios";
+import { useStudentStore } from "src/stores/student";
 
 export default {
   name: "StudentLogin",
   components: { QrcodeStream },
   setup() {
     const router = useRouter();
-    return { router };
+    const store = useStudentStore();
+    return { router, store };
   },
   data() {
     return {
@@ -121,8 +124,30 @@ export default {
         this.codeError = true;
         return;
       }
+      const store = useStudentStore();
 
-      this.router.push(`live/${this.code}/feedback`);
+      const config = {
+        headers: {
+          Authorization: `Bearer ${store.token}`,
+        },
+      };
+
+      axios
+        .get(
+          `http://localhost:8080/api/evaluations/${this.code}/questions`,
+          config
+        )
+        .then((response) => {
+          this.store.setShortCode(this.code);
+          this.router.push(`live/${this.code}/feedback`);
+        })
+        .catch((error) => {
+          console.log(error);
+          this.$q.notify({
+            message: this.$t("error.shortCode"),
+            color: "red-7",
+          });
+        });
     },
 
     turnCameraOn() {
@@ -142,12 +167,9 @@ export default {
     },
 
     async onDecode(decodedString: string) {
-      console.log("decodedString:", decodedString);
       this.qrResult = decodedString;
       this.turnCameraOff();
       this.code = decodedString;
-      // window.location.href = decodedString;
-      // this.router.push("login");
     },
 
     async onInit(promise: any) {
