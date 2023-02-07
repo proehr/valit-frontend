@@ -146,7 +146,6 @@ import { ref } from "vue";
 import { useLanguageStore } from "stores/lang";
 import { useUserStore } from "src/stores/user";
 import { useCourseStore } from "src/stores/courses";
-import CourseDetail from "src/components/myCourses/CoursDetail.vue"
 
 export default {
   name: "sideNav",
@@ -165,8 +164,7 @@ export default {
       this.user = JSON.parse(userStringFromLocalStorage);
       store.setUser(this.user);
       return;
-    }
-    else {
+    } else {
       this.$router.push("/login");
     }
     // TODO: redirect to login page, if no user was found
@@ -228,9 +226,6 @@ export default {
       import("quasar/lang/de").then((lang) => {
         this.$q.lang.set(lang.default);
       });
-
-      CourseDetail.forceUpdate(); //doesnt work
-      //this.$router.go(0);
     },
 
     switchLangEN() {
@@ -240,28 +235,19 @@ export default {
       import("quasar/lang/en-US").then((lang) => {
         this.$q.lang.set(lang.default);
       });
-
-      CourseDetail.forceUpdate(); //doesnt work
-      //this.$router.go(0);
     },
 
-    logout(){
+    logout() {
       // remove all localStorage data incl. users
       localStorage.clear();
       this.userStore.$reset;
-
-      // delete and reset language
-      this.languageStore.$reset;
-      this.languageStore.$patch({ language: navigator.language });
 
       // courses
       this.courseStore.$reset;
 
       // return to login
       this.$router.push("/login");
-
-      console.log("Logged out");
-    }
+    },
   },
 };
 </script>

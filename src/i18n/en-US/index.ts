@@ -2,7 +2,7 @@ export default {
   loginSignIn: "Sign in to your Account",
   loginSignUp: "Don't have an account?",
   loginSignUpClick: "Sign up here",
-  loginRememberme: "Remember Me",
+  loginRememberme: "Remember me",
   register: "Register",
   title: "Title",
   firstName: "First name",
@@ -41,10 +41,10 @@ export default {
   },
 
   form: {
-    required: "required",
-    email: "invalid email address",
-    minLength: "field must be at least 6 characters long",
-    passwordMatch: "passwords do not match",
+    required: "Required",
+    email: "Invalid email address",
+    minLength: "Field must be at least 6 characters long",
+    passwordMatch: "Passwords do not match",
   },
 
   profileProfile: "Profil",
@@ -71,11 +71,6 @@ export default {
   studentFeedbackSpeed: "Speed of lecture",
   studentFeedbackAudible: "Audible comprehensibility",
   surveyLiveTitle: "Survey",
-  courseRatingVB: "Very bad",
-  courseRatingB: "Bad",
-  courseRatingN: "Neutral",
-  courseRatingG: "Good",
-  courseRatingVG: "Very good",
   courseDetailRecurrent: "Recurrent Evaluations",
   liveFeedbackGoToLive: "Go to Live",
   liveFeedbackShowDetails: "Show Details",
@@ -88,12 +83,12 @@ export default {
 
   participantSelect: "Participant",
 
-  choices: {
-    very_bad: "Very bad",
+  choice: {
+    veryBad: "Very bad",
     bad: "Bad",
     neutral: "Neutral",
     good: "Good",
-    very_good: "Very good"
+    veryGood: "Very good"
   },
 
   evaluation: {
