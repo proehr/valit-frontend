@@ -30,7 +30,11 @@ export default {
           data: this.answers,
         },
       ],
-      chartOptions: {
+    };
+  },
+  computed: {
+    chartOptions() {
+      return {
         chart: {
           type: "bar",
           stacked: true,
@@ -72,13 +76,12 @@ export default {
         },
         xaxis: {
           categories: [
-            this.$t("choices.very_bad"),
-            this.$t("choices.bad"),
-            this.$t("choices.neutral"),
-            this.$t("choices.good"),
-            this.$t("choices.very_good"),
+            this.$t("choice.veryBad"),
+            this.$t("choice.bad"),
+            this.$t("choice.neutral"),
+            this.$t("choice.good"),
+            this.$t("choice.veryGood"),
           ],
-          categories: [this.$t("courseRatingVB"), this.$t("courseRatingB"), this.$t("courseRatingN"), this.$t("courseRatingG"), this.$t("courseRatingVG")],
           labels: {
             style: {
               fontSize: "10px",
@@ -93,8 +96,8 @@ export default {
             },
           },
         },
-      },
-    };
+      };
+    },
   },
 };
 </script>

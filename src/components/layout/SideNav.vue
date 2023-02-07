@@ -114,7 +114,7 @@
                 </q-menu>
               </q-item>
               <q-separator />
-              <q-item clickable dense>
+              <q-item clickable dense @click="logout">
                 <q-item-section>Logout</q-item-section>
               </q-item>
             </q-list>
@@ -138,13 +138,14 @@
 </template>
 
 <script lang="ts">
-import { useUserStore } from "src/stores/user";
 import { useRoute } from "vue-router";
 import { User } from "../../models/user";
 import { useI18n } from "vue-i18n";
 import { useQuasar } from "quasar";
-import { ref, watch } from "vue";
+import { ref } from "vue";
 import { useLanguageStore } from "stores/lang";
+import { useUserStore } from "src/stores/user";
+import { useCourseStore } from "src/stores/courses";
 
 export default {
   name: "sideNav",
@@ -163,6 +164,8 @@ export default {
       this.user = JSON.parse(userStringFromLocalStorage);
       store.setUser(this.user);
       return;
+    } else {
+      this.$router.push("/login");
     }
     // TODO: redirect to login page, if no user was found
     // this.$router.push("/login");
@@ -209,8 +212,10 @@ export default {
     const $q = useQuasar();
     const lang = ref($q.lang.isoName);
     const languageStore = useLanguageStore();
+    const userStore = useUserStore();
+    const courseStore = useCourseStore();
 
-    return { locale, $q, lang, languageStore };
+    return { locale, $q, lang, languageStore, userStore, courseStore };
   },
 
   methods: {
@@ -230,6 +235,18 @@ export default {
       import("quasar/lang/en-US").then((lang) => {
         this.$q.lang.set(lang.default);
       });
+    },
+
+    logout() {
+      // remove all localStorage data incl. users
+      localStorage.clear();
+      this.userStore.$reset;
+
+      // courses
+      this.courseStore.$reset;
+
+      // return to login
+      this.$router.push("/login");
     },
   },
 };

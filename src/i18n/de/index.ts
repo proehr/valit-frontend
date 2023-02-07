@@ -59,10 +59,10 @@ export default {
   profileEdit: "Ändern",
   profileRemove: "Entfernen",
   profileSave: "Speichern",
-  gaugeCourseRating: "Kurs-Bewertung",
+  gaugeCourseRating: "Kursbewertung",
   gaugeCourseRatingText: "der Studierenden sind mit Ihrem Unterricht zufrieden",
   lineNrDialIns: "Anzahl der Einwahlen",
-  semesterCourseRating: "Kurs-Bewertung",
+  semesterCourseRating: "Kursbewertung",
   semesterStudentAttendance: "Anwesenheit der Studierenden",
   semesterStudentAttendanceText:
     "der eingeschriebenen Studierenden besuchten regelmäßig den Kurs",
@@ -73,11 +73,6 @@ export default {
   studentFeedbackSpeed: "Geschwindigkeit der Vorlesung",
   studentFeedbackAudible: "Akustische Verständlichkeit",
   surveyLiveTitle: "Umfrage",
-  courseRatingVB: "Sehr schlecht",
-  courseRatingB: "Schlecht",
-  courseRatingN: "Neutral",
-  courseRatingG: "Gut",
-  courseRatingVG: "Sehr gut",
   courseDetailRecurrent: "Regelmäßige Evaluationen",
   liveFeedbackGoToLive: "Zur Live Ansicht",
   liveFeedbackShowDetails: "Details anzeigen",
@@ -87,12 +82,12 @@ export default {
   liveFeedbackTableRating: "Bewertung",
   participantSelect: "Teilnehmer",
 
-  choices: {
-    very_bad: "Sehr schlecht",
+  choice: {
+    veryBad: "Sehr schlecht",
     bad: "Schlecht",
     neutral: "Neutral",
     good: "Gut",
-    very_good: "Sehr gut"
+    veryGood: "Sehr gut"
   },
 
   evaluation: {
