@@ -1,0 +1,313 @@
+<template>
+  <q-dialog :value="value" @hide="closeDialog">
+    <q-card>
+      <q-form
+        greedy
+        ref="courseForm"
+        autocorrect="off"
+        autocapitalize="off"
+        autocomplete="off"
+        spellcheck="false"
+      >
+        <q-card-section class="courseName q-px-lg">
+          <q-input v-model="name" Label="name" />
+        </q-card-section>
+        <!-- Time -->
+        <q-card-section class="full-width q-px-lg">
+          <div class="text-subtitle1 q-mb-md">Time</div>
+          <div class="row q-col-gutter-x-md">
+            <div
+              class="col-md-4 col-xs-12"
+              :class="{ 'q-mb-lg': $q.screen.lt.md }"
+            >
+              <q-select
+                dense
+                outlined
+                label="Day"
+                v-model="weekday"
+                :options="dayDropdown"
+              />
+            </div>
+            <div class="flex row col-md-4 col-xs-12">
+              <div class="col">
+                <q-input
+                  dense
+                  outlined
+                  label="From"
+                  mask="time"
+                  v-model="timeStart"
+                  :rules="['time']"
+                />
+              </div>
+              <div class="q-mt-sm text-bold q-px-sm">to</div>
+              <div class="col">
+                <q-input
+                  dense
+                  outlined
+                  label="To"
+                  mask="time"
+                  v-model="timeEnd"
+                  :rules="['time']"
+                />
+              </div>
+            </div>
+            <div class="col-md col-xs-12">
+              <q-select
+                dense
+                outlined
+                label="Cycle"
+                v-model="interval"
+                :options="cycleDropdown"
+              />
+            </div>
+          </div>
+        </q-card-section>
+        <!-- Details -->
+        <q-card-section class="q-px-lg q-mb-lg">
+          <div class="text-subtitle1 q-mb-md">Details</div>
+          <div class="row justify-between q-col-gutter-md">
+            <div class="col-md-5 col-xs-12">
+              <q-input outlined v-model="degree" label="Program" dense />
+            </div>
+            <div class="col-md-3 col-sm-5 col-xs-12">
+              <q-select
+                dense
+                outlined
+                label="Degree"
+                v-model="degree"
+                :options="degreeDropdown"
+              />
+            </div>
+            <div class="col-md-4 col-sm-7 col-xs-12">
+              <q-select
+                dense
+                outlined
+                label="Semester"
+                v-model="semesterId"
+                :options="semesterDropdown"
+              />
+            </div>
+            <div class="col-md-4 col-sm-5 col-xs-12">
+              <q-input
+                dense
+                outlined
+                label="Participants"
+                v-model="studentCount"
+              />
+            </div>
+          </div>
+        </q-card-section>
+        <!-- Semester Evaluation -->
+        <q-card-section class="q-px-lg">
+          <div class="flex items-center q-mb-md">
+            <div class="text-subtitle1">Semester Evaluation</div>
+            <q-icon name="info" color="grey-6" class="q-pa-xs cursor-pointer">
+              <q-tooltip anchor="top middle" self="center middle">
+                <!-- TODO: change text -->
+                Lorem Ipsum Blabla
+              </q-tooltip>
+            </q-icon>
+          </div>
+          <div class="row justify-start q-col-gutter-x-md">
+            <div class="col-md-4 col-sm-5 col-xs-12">
+              <q-input
+                dense
+                outlined
+                mask="date"
+                v-model="finalEvaluationDate"
+                :rules="['date']"
+              >
+                <template v-slot:append>
+                  <q-icon name="event" class="cursor-pointer">
+                    <q-popup-proxy
+                      cover
+                      transition-show="scale"
+                      transition-hide="scale"
+                    >
+                      <q-date v-model="date">
+                        <div class="row items-center justify-end">
+                          <q-btn
+                            flat
+                            no-caps
+                            v-close-popup
+                            label="Close"
+                            color="grey-9"
+                          />
+                        </div>
+                      </q-date>
+                    </q-popup-proxy>
+                  </q-icon>
+                </template>
+              </q-input>
+            </div>
+          </div>
+        </q-card-section>
+      </q-form>
+      <q-card-actions
+        align="right"
+        class="bg-grey-2 text-white q-py-md q-px-lg q-mt-xl"
+      >
+        <SecondaryButton v-close-popup label="Cancel" class="q-mr-xs" />
+        <q-btn no-caps label="Save" color="primary" @click="update" />
+      </q-card-actions>
+    </q-card>
+  </q-dialog>
+</template>
+
+<script lang="ts">
+import { Course } from "src/models/course";
+import SecondaryButton from "../utils/SecondaryButton.vue";
+import { useFetch } from "@vueuse/core";
+import {
+  QDialog,
+  QCard,
+  QForm,
+  QCardSection,
+  QInput,
+  QSelect,
+  QIcon,
+  QTooltip,
+  QPopupProxy,
+  QDate,
+  QBtn,
+  QCardActions,
+  date,
+} from "quasar";
+import { store } from "quasar/wrappers";
+import { useUserStore } from "../../stores/user";
+export default {
+  components: { SecondaryButton },
+  data() {
+    return {
+      user: { token: "" },
+      name: "",
+      day: "",
+      timeStart: "08:45:00",
+      timeEnd: "10:45:00",
+      interval: "",
+      studentCount: 0,
+      finalEvaluationDate: null,
+      dayDropdown: [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
+      ],
+      timeFrom: "",
+      timeTo: "",
+      cycle: "",
+      weekday: "",
+      cycleDropdown: ["Weekly", "Biweekly", "Monthly"],
+      program: "",
+      degree: "",
+      semesterName: "",
+      semesterId: -1,
+      degreeDropdown: ["Bachelor", "Master"],
+      semester: "",
+      semesterDropdown: ["WiSe 2022/23", "SoSe 2023"],
+      participants: "",
+      date: "",
+      dayOfWeek: new Date(),
+    };
+  },
+  props: {
+    value: {
+      type: Boolean,
+    },
+    courseId: {
+      type: Boolean,
+    },
+  },
+  computed: {
+    isCreateMode() {
+      return this.courseId === undefined;
+    },
+  },
+  async mounted() {
+    const store = useUserStore();
+    if (!store.user) {
+      return;
+    }
+    this.$data.user = store.user;
+  },
+  methods: {
+    generateId() {
+        return Math.floor(Math.random() * (100 - 1 + 1)) + 1;
+    },
+    update: async function (evt: { target: any }) {
+      let body: any = {};
+      body.id = this.generateId()
+      if (this.name) body["name"] = this.name;
+      if (this.day) body["day"] = this.day;
+      if (this.timeStart) body["timeStart"] = this.timeStart;
+      if (this.timeEnd) body["timeEnd"] = this.timeEnd;
+
+      if (this.interval)
+        body["interval"] = this.interval
+          ? this.interval.toUpperCase()
+          : this.interval;
+      if (this.studentCount) body["studentCount"] = this.studentCount;
+      if (this.finalEvaluationDate)
+        body["finalEvaluationDate"] = this.finalEvaluationDate;
+      if (this.timeFrom) body["timeFrom"] = this.timeFrom;
+      if (this.timeTo) body["timeTo"] = this.timeTo;
+      if (this.cycle) body["cycle"] = this.cycle;
+      if (this.program) body["program"] = this.program;
+      if (this.degree) body["degree"] = this.degree;
+      if (this.semesterName) body["semesterName"] = this.semesterName;
+      if (this.semesterId) body["semesterId"] = this.semesterId;
+      if (this.participants) body["participants"] = this.participants;
+      if (this.date) body["date"] = this.date;
+      if (this.weekday)
+        body["weekday"] = this.weekday
+          ? this.weekday.toUpperCase
+          : this.weekday;
+      if (this.semester) body["semester"] = this.semesterId;
+      if (this.dayOfWeek) body["dayOfWeek"] = this.dayOfWeek;
+      else body["dayOfWeek"] = new Date();
+
+      console.log("body : ", body);
+      await useFetch<Course>("http://localhost:8080/api/courses", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${this.user.token}`,
+        },
+        body: JSON.stringify(body),
+      }).then(() => {
+        console.log("upadted");
+      });
+    },
+    closeDialog() {
+      this.$emit("forceRerender");
+      this.$emit("input", false);
+      this.$emit("closeDialoge");
+    },
+  },
+};
+</script>
+
+<style scoped lang="scss">
+.q-card {
+  max-width: 90%;
+
+  @media (min-width: $breakpoint-xs) {
+    max-width: 75%;
+  }
+  @media (min-width: $breakpoint-sm) {
+    max-width: 60%;
+  }
+  .courseName {
+    :deep(.q-field__native) {
+      font-size: 1.5rem;
+    }
+  }
+}
+
+.secondary-button {
+  border: none;
+}
+</style>

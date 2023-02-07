@@ -10,7 +10,7 @@
         spellcheck="false"
       >
         <q-card-section class="courseName q-px-lg">
-          <q-input v-model="name" />
+          <q-input v-model="selectCourse.name" Label="name" />
         </q-card-section>
         <!-- Time -->
         <q-card-section class="full-width q-px-lg">
@@ -24,7 +24,7 @@
                 dense
                 outlined
                 label="Day"
-                v-model="day"
+                v-model="selectCourse.weekday"
                 :options="dayDropdown"
               />
             </div>
@@ -35,7 +35,7 @@
                   outlined
                   label="From"
                   mask="time"
-                  v-model="timeFrom"
+                  v-model="selectCourse.timeStart"
                   :rules="['time']"
                 />
               </div>
@@ -46,7 +46,7 @@
                   outlined
                   label="To"
                   mask="time"
-                  v-model="timeTo"
+                  v-model="selectCourse.timeEnd"
                   :rules="['time']"
                 />
               </div>
@@ -56,7 +56,7 @@
                 dense
                 outlined
                 label="Cycle"
-                v-model="cycle"
+                v-model="selectCourse.interval"
                 :options="cycleDropdown"
               />
             </div>
@@ -67,14 +67,19 @@
           <div class="text-subtitle1 q-mb-md">Details</div>
           <div class="row justify-between q-col-gutter-md">
             <div class="col-md-5 col-xs-12">
-              <q-input outlined v-model="program" label="Program" dense />
+              <q-input
+                outlined
+                v-model="selectCourse.degree"
+                label="Program"
+                dense
+              />
             </div>
             <div class="col-md-3 col-sm-5 col-xs-12">
               <q-select
                 dense
                 outlined
                 label="Degree"
-                v-model="degree"
+                v-model="selectCourse.degree"
                 :options="degreeDropdown"
               />
             </div>
@@ -83,7 +88,7 @@
                 dense
                 outlined
                 label="Semester"
-                v-model="semester"
+                v-model="selectCourse.semester.semesterName"
                 :options="semesterDropdown"
               />
             </div>
@@ -92,7 +97,7 @@
                 dense
                 outlined
                 label="Participants"
-                v-model="participants"
+                v-model="selectCourse.studentCount"
               />
             </div>
           </div>
@@ -114,7 +119,7 @@
                 dense
                 outlined
                 mask="date"
-                v-model="date"
+                v-model="selectCourse.finalEvaluationDate"
                 :rules="['date']"
               >
                 <template v-slot:append>
@@ -124,7 +129,7 @@
                       transition-show="scale"
                       transition-hide="scale"
                     >
-                      <q-date v-model="date">
+                      <q-date v-model="selectCourse.date">
                         <div class="row items-center justify-end">
                           <q-btn
                             flat
@@ -148,21 +153,40 @@
         class="bg-grey-2 text-white q-py-md q-px-lg q-mt-xl"
       >
         <SecondaryButton v-close-popup label="Cancel" class="q-mr-xs" />
-        <q-btn no-caps label="Save" color="primary" />
+        <q-btn no-caps label="Save" color="primary" @click="update" />
       </q-card-actions>
     </q-card>
   </q-dialog>
 </template>
 
 <script lang="ts">
+import { Course } from "src/models/course";
 import SecondaryButton from "../utils/SecondaryButton.vue";
-
+import { useFetch } from "@vueuse/core";
+import {
+  QDialog,
+  QCard,
+  QForm,
+  QCardSection,
+  QInput,
+  QSelect,
+  QIcon,
+  QTooltip,
+  QPopupProxy,
+  QDate,
+  QBtn,
+  QCardActions,
+  date,
+} from "quasar";
+import { store } from "quasar/wrappers";
+import { useUserStore } from "../../stores/user";
 export default {
   components: { SecondaryButton },
   data() {
     return {
-      name: "Media Programming",
-      day: "Monday",
+      user: { token: "" },
+      name: "",
+      day: "",
       dayDropdown: [
         "Monday",
         "Tuesday",
@@ -172,17 +196,17 @@ export default {
         "Saturday",
         "Sunday",
       ],
-      timeFrom: "12:45",
-      timeTo: "14:30",
-      cycle: "Weekly",
+      timeFrom: "",
+      timeTo: "",
+      cycle: "",
       cycleDropdown: ["Weekly", "Bi-weekly", "Monthly"],
-      program: "Medieninformatik",
-      degree: "Master",
+      program: "",
+      degree: "",
       degreeDropdown: ["Bachelor", "Master"],
-      semester: "WiSe 2022/23",
+      semester: "",
       semesterDropdown: ["WiSe 2022/23", "SoSe 2023"],
-      participants: "20",
-      date: "2022/01/01",
+      participants: "",
+      date: "",
     };
   },
   props: {
@@ -192,16 +216,48 @@ export default {
     courseId: {
       type: Boolean,
     },
+    selectCourse: null,
   },
   computed: {
     isCreateMode() {
       return this.courseId === undefined;
     },
   },
+  async mounted() {
+    const store = useUserStore();
+    if (!store.user) {
+      return;
+    }
+    this.$data.user = store.user;
+    console.log("selectCourse : ", JSON.stringify(this.selectCourse));
+  },
   methods: {
+    update: async function (evt: { target: any }) {
+      const body = JSON.stringify({
+        ...this.selectCourse,
+        semester: this.selectCourse.semester.semesterId,
+        dayOfWeek: new Date(),
+      });
+      console.log("body : ", body);
+      await useFetch<Course>(
+        "http://localhost:8080/api/courses/" + this.selectCourse.id,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${this.user.token}`,
+          },
+          body,
+        }
+      ).then(() => {
+        console.log("upadted");
+       
+      });
+    },
     closeDialog() {
       this.$emit("forceRerender");
       this.$emit("input", false);
+      this.$emit("closeDialoge");
     },
   },
 };

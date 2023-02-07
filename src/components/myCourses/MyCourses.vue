@@ -2,7 +2,7 @@
   <HeaderLayout
     :title="$t('mycoursesMycourses')"
     :primaryButtonTitle="$t('mycoursesNew')"
-    @primaryActionClick="showEditCreateCourse = true"
+    @click="showModal"
   />
   <template v-if="!isLoading">
     <div class="filter row q-col-gutter-md">
@@ -73,10 +73,10 @@
                       $t("mycoursesEditCourse")
                     }}</q-item-section>
                   </q-item>
-                  <q-item clickable>
-                    <q-item-section>{{
-                      $t("mycoursesDeleteCourse")
-                    }}</q-item-section>
+                  <q-item clickable @click="onDelete(props.row)">
+                    <q-item-section
+                      >{{ $t("mycoursesDeleteCourse") }}
+                    </q-item-section>
                   </q-item>
                 </q-list>
               </q-menu>
@@ -92,7 +92,15 @@
   <EditCreateCourse
     v-model="showEditCreateCourse"
     :key="editCreateCourseKey"
+    :selectCourse="selectCourse"
     @forceRerender="forceRerenderDialog"
+    @closeDialoge="closeDialoge"
+  />
+  <CourseAddModal
+    v-model="showCourseAddModal"
+    :key="CourseAddModalKey"
+    @forceRerender="forceRerenderAddDialog"
+    @closeDialoge="closeDialoge"
   />
 </template>
 
@@ -101,6 +109,8 @@ import { QTableProps, useQuasar } from "quasar";
 import { ref } from "vue";
 import HeaderLayout from "../layout/HeaderLayout.vue";
 import EditCreateCourse from "../dialogs/CourseEditModal.vue";
+import CourseAddModal from "../dialogs/CourseAddModal.vue";
+
 import { useFetch } from "src/hooks/useFetch";
 import { filter } from "compression";
 import { useUserStore } from "../../stores/user";
@@ -114,7 +124,7 @@ import {
 
 export default {
   name: "MyCourses",
-  components: { HeaderLayout, EditCreateCourse },
+  components: { HeaderLayout, EditCreateCourse, CourseAddModal },
   setup() {
     const nf = useQuasar();
     return {
@@ -125,19 +135,22 @@ export default {
     return {
       filter: ref(""),
       rawCourses: [] as Course[],
+      selectCourse: {} as Partial<Course>,
       editCreateCourseKey: 0,
+      CourseAddModalKey: 0,
       degreeSelect: ref(null),
       semesterSelect: ref(null),
       showEditCreateCourse: false,
+      showCourseAddModal: false,
       isLoading: true,
       pagination: {
         sortBy: "name",
         page: 1,
       },
       searchString: "",
+      user: { token: "" },
     };
   },
-
   computed: {
     courses() {
       let courses = this.rawCourses;
@@ -216,15 +229,68 @@ export default {
   methods: {
     onEdit(row: any) {
       console.log(row);
+      this.selectCourse = row;
     },
     handleRowClick(_evt: Event, row: { id: any }, _index: number) {
       this.$router.push(`/courses/${row.id}`);
     },
+    async getCourseList() {
+      const { data, isError, errorMessage, isLoading } = await useFetch<
+        Course[]
+      >("http://localhost:8080/api/courses", {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${this.user.token}`,
+        },
+      });
+
+      this.isLoading = isLoading.value;
+      if (isError.value) {
+        this.nf.notify({
+          type: "negative",
+          message: this.$t(errorMessage.value!),
+        });
+        return;
+      }
+
+      this.rawCourses = (data.value as Course[]) ?? [];
+      this.courses = this.rawCourses;
+    },
+    showModal() {
+      console.log("showModal");
+      this.showCourseAddModal = true;
+    },
+    closeDialoge() {
+      this.getCourseList();
+    },
     forceRerenderDialog() {
       this.editCreateCourseKey += 1;
     },
+    forceRerenderAddDialog() {
+      this.CourseAddModalKey += 1;
+    },
     formatWeekday(weekday: string) {
       return formatWeekday(weekday as Weekday);
+    },
+    async onDelete(row: any) {
+      console.log("row id :", row.id);
+      await useFetch<Course[]>("http://localhost:8080/api/courses/" + row.id, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${this.user.token}`,
+        },
+      })
+        .then((res) => {
+          if (res) {
+            const index: number = this.courses.findIndex(
+              (el) => el.id == row.id
+            );
+            this.courses.splice(index, 1);
+          }
+        })
+        .catch((err) => console.error(err));
     },
   },
   async mounted() {
@@ -254,6 +320,7 @@ export default {
 
     this.rawCourses = (data.value as Course[]) ?? [];
     this.courses = this.rawCourses;
+    this.$data.user = store.user as any;
   },
 };
 </script>

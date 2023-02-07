@@ -152,6 +152,8 @@ export default {
       },
     });
 
+   
+
     if (courseIsError.value) {
       console.log(courseErrorMessage.value);
       this.isLoading = false;
