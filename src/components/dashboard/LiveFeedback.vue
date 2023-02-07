@@ -17,17 +17,25 @@
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
-            10/20 participants
+            {{ users.length }}/20 participants
           </div>
         </div>
       </template>
     </HeaderLayout>
     <div class="row q-col-gutter-md" id="capture">
       <div class="col-xs-12 col-sm-5">
-        <StudentFeedbackLive />
+        <StudentFeedbackLive
+          :userAmount="users.length"
+          :positiveSpeed="positiveSpeed.length"
+          :negativeSpeed="negativeSpeed.length"
+          :positiveAudio="positiveAudio.length"
+          :negativeAudio="negativeAudio.length"
+        />
       </div>
       <div class="col-xs-12 col-sm">
-        <SurveyLive />
+        <SurveyLive
+          :surveyData="surveyCounts"
+        />
       </div>
     </div>
   </template>
@@ -77,6 +85,14 @@ export default {
       qrCodeModalKey: 0,
       webSocket: null as WebSocket | null,
       client: null as Stomp.Client | null,
+      users: [],
+      positiveAudio: [],
+      negativeAudio: [],
+      positiveSpeed: [],
+      negativeSpeed: [],
+      survey: [[],[],[],[]],
+      surveyCounts: [0,0,0,0]
+
     };
   },
   mounted() {
@@ -146,19 +162,90 @@ export default {
     openWebSocketConnection() {
       this.webSocket = new WebSocket(SOCKET_URL);
       this.client = Stomp.over(this.webSocket);
-      this.client.connect({}, () => {
+      this.client.connect({}, (frame) => {
         if (!this.client) return;
-        this.client.subscribe("/queue/1", (message) => {
+        console.log('Connected: ' + frame);
+        //TODO: use correct shortCode for this
+        this.client.subscribe("/queue/CvvmJ", (message) => {
           console.log(message);
           if (message.body) {
-            console.log(JSON.parse(message.body));
+            this.processMessageBody(JSON.parse(message.body));
           }
         });
       });
     },
+    processMessageBody(messageBody: object){
+      switch(messageBody.messageType){
+        case "NEW_PARTICIPANT":
+          if(!this.users.includes(messageBody.participant)) this.users.push(messageBody.participant);
+          if(!this.positiveSpeed.includes(messageBody.participant)) this.positiveSpeed.push(messageBody.participant);
+          if(!this.positiveAudio.includes(messageBody.participant)) this.positiveAudio.push(messageBody.participant);
+          break;
+        case "PARTICIPANT_LEFT":
+          //TODO only add this if neccessary
+          break;
+        case "AUDIO_NOT_OK":
+          var index = this.positiveAudio.indexOf(messageBody.participant);
+          if(index > -1){
+            this.positiveAudio.splice(index, 1);
+          }
+          if(!this.negativeAudio.includes(messageBody.participant)) this.negativeAudio.push(messageBody.participant);
+          break;
+        case "AUDIO_OK":
+          var index = this.negativeAudio.indexOf(messageBody.participant);
+          if(index > -1){
+            this.negativeAudio.splice(index, 1);
+          }
+          if(!this.positiveAudio.includes(messageBody.participant)) this.positiveAudio.push(messageBody.participant);
+          break;
+        case "SPEED_NOT_OKAY":
+          var index = this.positiveSpeed.indexOf(messageBody.participant);
+          if(index > -1){
+            this.positiveSpeed.splice(index, 1);
+          }
+          if(!this.negativeSpeed.includes(messageBody.participant)) this.negativeSpeed.push(messageBody.participant);
+          break;
+        case "SPEED_OK":
+          var index = this.negativeSpeed.indexOf(messageBody.participant);
+          if(index > -1){
+            this.negativeSpeed.splice(index, 1);
+          }
+          if(!this.positiveSpeed.includes(messageBody.participant)) this.positiveSpeed.push(messageBody.participant);
+          break;
+        case "SURVEY_A":
+          this.processSurveyAnswer(messageBody.participant, 0);
+          console.log(this.survey[0].length);
+          break;
+        case "SURVEY_B":
+          this.processSurveyAnswer(messageBody.participant, 1);
+          break;
+        case "SURVEY_C":
+          this.processSurveyAnswer(messageBody.participant, 2);
+          break;
+        case "SURVEY_D":
+          this.processSurveyAnswer(messageBody.participant, 3);
+          break;
+      }
+      //TODO update pip at the end of this process
+    },
+    processSurveyAnswer(participant: string, answerIndex: number){
+      for (let i = 0; i < this.survey.length; i++) {
+        if(i === answerIndex){
+          if(!this.survey[i].includes(participant)) this.survey[i].push(participant);
+        } else {
+          let index = this.survey[i].indexOf(participant);
+          if(index > -1){
+            this.survey[i].splice(index, 1);
+          }
+        }
+        this.surveyCounts[i] = this.survey[i].length;
+      }
+
+    },
     closeWebSocketConnection() {
       if (this.client && this.webSocket) {
-        this.client.unsubscribe("/queue/1");
+        //todo use correct shortcode
+        this.client.unsubscribe("/queue/CvvmJ");
         this.webSocket.close();
       }
     },

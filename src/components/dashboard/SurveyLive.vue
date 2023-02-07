@@ -16,15 +16,20 @@
 
 <script lang="ts">
 export default {
+  props: {
+    surveyData: {
+      type: Array,
+      required: true,
+    },
+  },
   data() {
-    const data: number[] = [6, 3, 1, 5];
-    const highestVoteAmount: number = Math.max(...data);
+    const highestVoteAmount: number = Math.max(...this.surveyData);
 
     return {
       series: [
         {
           name: "Votes",
-          data: data,
+          data: this.surveyData,
         },
       ],
       chartOptions: {
@@ -35,7 +40,7 @@ export default {
             show: false,
           },
         },
-        colors: data.map((voteAmount) => {
+        colors: this.surveyData.map((voteAmount) => {
           if (voteAmount === highestVoteAmount) return "rgba(13, 193, 139, 1)";
           return "rgba(239, 70, 70, 1)";
         }),
