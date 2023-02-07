@@ -38,15 +38,15 @@
       <q-spinner-pie color="secondary" size="6em" />
     </div>
     <div v-else class="q-mt-md q-gutter-y-lg relative-position">
-      <div v-for="evaluation in questions">
-        <div v-if="evaluation.questionType === 'TEXT'">
-          <FreetextSingle :evaluation="evaluation" />
+      <div v-for="question in questions">
+        <div v-if="question.questionType === 'TEXT'">
+          <FreetextSingle :question="question" />
         </div>
-        <q-card v-else-if="evaluation.questionType === 'SCALE'">
-          <RadioButtonsRow :evaluation="evaluation" />
+        <q-card v-else-if="question.questionType === 'SCALE'">
+          <RadioButtonsRow :question="question" />
         </q-card>
-        <q-card v-else-if="evaluation.questionType === 'thumbs'">
-          <Thumbs :evaluation="evaluation" />
+        <q-card v-else-if="question.questionType === 'thumbs'">
+          <Thumbs :question="question" />
         </q-card>
       </div>
     </div>

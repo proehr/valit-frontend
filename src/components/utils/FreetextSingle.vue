@@ -2,13 +2,13 @@
   <q-card class="q-pb-lg full-width q-my-xl">
     <q-card-section class="q-pa-lg">
       <div class="text-subtitle1">
-        {{ evaluation.questionKey }}
+        {{ question.questionKey }}
       </div>
     </q-card-section>
 
     <q-card-section class="q-pt-none q-pb-sm q-px-lg">
       <div class="bg-grey-1 q-pa-md rounded-borders">
-        {{ evaluation.answers[0].value }}
+        {{ question.answers[0].value }}
       </div>
     </q-card-section>
   </q-card>
@@ -18,7 +18,7 @@
 export default {
   name: "FreeTextSingle",
   props: {
-    evaluation: {
+    question: {
       type: Object,
       required: true,
     },

@@ -41,22 +41,22 @@
     </div>
     <template v-else>
       <div class="q-mt-md q-gutter-y-xl">
-        <div v-for="evaluation in questions">
+        <div v-for="question in questions">
           <div
             v-if="
-              evaluation.questionType === 'TEXT' &&
-              evaluation.sectionNumber == currentPage
+              question.questionType === 'TEXT' &&
+              question.sectionNumber == currentPage
             "
           >
-            <FreetextSingle :evaluation="evaluation" />
+            <FreetextSingle :question="question" />
           </div>
           <q-card
             v-else-if="
-              evaluation.questionType === 'SCALE' &&
-              evaluation.sectionNumber == currentPage
+              question.questionType === 'SCALE' &&
+              question.sectionNumber == currentPage
             "
           >
-            <RadioButtonsRow :evaluation="evaluation" />
+            <RadioButtonsRow :question="question" />
           </q-card>
         </div>
       </div>

@@ -3,7 +3,7 @@
     <q-card-section class="q-pa-lg">
       <div class="row no-wrap items-center q-col-gutter-sm">
         <div class="text-subtitle1 col">
-          {{ evaluation.questionKey }}
+          {{ question.questionKey }}
         </div>
         <q-space />
         <div>
@@ -21,7 +21,7 @@
     </q-card-section>
 
     <q-card-section
-      v-for="answer in evaluation.answers.slice(0, 3)"
+      v-for="answer in question.answers.slice(0, 3)"
       class="q-py-sm q-px-lg"
     >
       <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">
@@ -33,7 +33,7 @@
   <ShowAllAnswerModal
     v-model="showAllEvaluationModal"
     :key="evaluationAllAnswerModalKey"
-    :evaluation="evaluation"
+    :question="question"
   />
 </template>
 
@@ -47,7 +47,7 @@ import { Question } from "src/models/question";
 export default {
   name: "FreeText", // FreetextSummary
   props: {
-    evaluation: {
+    question: {
       type: Object as () => Question,
       required: true,
     },

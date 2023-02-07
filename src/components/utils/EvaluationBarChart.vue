@@ -12,11 +12,13 @@
 </template>
 
 <script lang="ts">
+import { Choice } from "src/models/question";
+
 export default {
   name: "EvaluationBarChart",
   props: {
-    labels: {
-      type: Array as () => string[],
+    choices: {
+      type: Array as () => Choice[],
       required: true,
     },
     data: {
@@ -32,7 +34,11 @@ export default {
           data: this.data,
         },
       ],
-      chartOptions: {
+    };
+  },
+  computed: {
+    chartOptions() {
+      return {
         chart: {
           type: "bar",
           stacked: true,
@@ -120,7 +126,7 @@ export default {
           show: false,
         },
         xaxis: {
-          categories: this.labels,
+          categories: this.choicesLabels,
           labels: {
             style: {
               fontSize: "12px",
@@ -137,8 +143,15 @@ export default {
             },
           },
         },
-      },
-    };
+      };
+    },
+    choicesLabels(): string[] {
+      return this.choices
+        .sort((a: Choice, b: Choice) => {
+          return a.choiceValue - b.choiceValue;
+        })
+        .map((a: Choice) => this.$t(a.choiceKey));
+    },
   },
 };
 </script>

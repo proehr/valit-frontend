@@ -2,7 +2,7 @@
   <q-card class="q-pb-lg full-width">
     <q-card-section class="q-pt-lg q-px-lg">
       <div class="text-subtitle1">
-        {{ evaluation.questionKey }}
+        {{ question.questionKey }}
       </div>
     </q-card-section>
     <div
@@ -20,19 +20,19 @@
           }"
         >
           <div
-            v-for="(label, index) in choicesLabels(evaluation.choices ?? {} as Choice[])"
+            v-for="(label, index) in choicesLabels(question.choices ?? {} as Choice[])"
             class="relative-position"
             :class="{ 'row q-gutter-x-md full-width': $q.screen.lt.sm }"
           >
             <q-radio
               dense
               class="cursor-inherit radio-button"
-              v-model="evaluation.answers[0].value"
+              v-model="question.answers[0].value"
               :val="index"
               :color="radioColor(index)"
             />
             <div :class="{ 'label absolute q-mt-sm': $q.screen.gt.xs }">
-              {{ label }}
+              {{ $t(label) }}
             </div>
           </div>
           <q-separator
@@ -51,13 +51,12 @@
 </template>
 
 <script lang="ts">
-import { ref } from "vue";
 import { Choice } from "src/models/question";
 
 export default {
   name: "RadioButtonsRow",
   props: {
-    evaluation: {
+    question: {
       type: Object,
       required: true,
     },
