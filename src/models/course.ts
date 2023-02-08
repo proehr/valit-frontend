@@ -64,8 +64,8 @@ export function formatWeekday(weekday: Weekday) {
 }
 
 export function formatCourseTime(course: Course, withInterval?: boolean) {
-  const timeStart = moment(course.timeStart, "HH:mm:ss").format("hh:mm");
-  const timeEnd = moment(course.timeEnd, "HH:mm:ss").format("hh:mm");
+  const timeStart = moment(course.timeStart, "HH:mm:ss").format("hh:mm a");
+  const timeEnd = moment(course.timeEnd, "HH:mm:ss").format("hh:mm a");
   if (withInterval) {
     const courseTimeFormatted = `
     ${formatWeekday(course.weekday)}
@@ -80,5 +80,6 @@ export function formatCourseTime(course: Course, withInterval?: boolean) {
 }
 
 export function formatProgram(course: Course) {
-  return `${course.program} (${course.degree})`
+  const degree = course.degree.charAt(0) + course.degree.substring(1).toLowerCase()
+  return `${course.program} (${degree})`
 }
