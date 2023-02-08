@@ -1,61 +1,75 @@
 <template>
   <template v-if="!initialLoading">
-    <div
-      class="row q-mb-xl q-col-gutter-lg"
-      :class="{ 'flex-center q-mb-lg': $q.screen.lt.sm }"
-    >
-      <q-select
-        outlined
-        dense
-        bg-color="white"
-        class="col-xs-12 col-sm-4 col-md-3"
-        v-model="participant"
-        :label="$t('participantSelect')"
-        :options="participants"
+    <template v-if="participants.length">
+      <div
+        class="row q-mb-xl q-col-gutter-lg"
+        :class="{ 'flex-center q-mb-lg': $q.screen.lt.sm }"
       >
-        <template v-slot:selected>
-          {{ $t("participantSelect") }}
-          {{ participants.indexOf(participant) + 1 }}
-        </template>
-        <template v-slot:option="scope">
-          <q-item v-bind="scope.itemProps">
-            <q-item-section>
-              <q-item-label>
-                {{ $t("participantSelect") }}
-                {{ participants.indexOf(scope.opt) + 1 }}</q-item-label
-              >
-            </q-item-section>
-          </q-item>
-        </template>
-      </q-select>
-      <q-pagination
-        v-model="currentParticipant"
-        :max="participants.length"
-        input
-      />
-    </div>
-    <div v-if="answersLoading" class="flex flex-center q-pt-xl">
-      <q-spinner-pie color="secondary" size="6em" />
-    </div>
-    <div v-else class="q-mt-md q-gutter-y-lg relative-position">
-      <div v-for="question in questions">
-        <div v-if="question.questionType === 'TEXT'">
-          <FreetextSingle
-            :question="question"
-            :position="questions.indexOf(question) + 1"
-          />
-        </div>
-        <template v-if="question.questionType === 'CHOICE'">
-          <q-card v-if="question.visualizationType === 'SCALE'">
-            <RadioButtonsRow
+        <q-select
+          outlined
+          dense
+          bg-color="white"
+          class="col-xs-12 col-sm-4 col-md-3"
+          v-model="participant"
+          :label="$t('participantSelect')"
+          :options="participants"
+        >
+          <template v-slot:selected>
+            {{ $t("participantSelect") }}
+            {{ participants.indexOf(participant) + 1 }}
+          </template>
+          <template v-slot:option="scope">
+            <q-item v-bind="scope.itemProps">
+              <q-item-section>
+                <q-item-label>
+                  {{ $t("participantSelect") }}
+                  {{ participants.indexOf(scope.opt) + 1 }}</q-item-label
+                >
+              </q-item-section>
+            </q-item>
+          </template>
+        </q-select>
+        <q-pagination
+          v-model="currentParticipant"
+          :max="participants.length"
+          input
+        />
+      </div>
+
+      <div v-if="answersLoading" class="flex flex-center q-pt-xl">
+        <q-spinner-pie color="secondary" size="6em" />
+      </div>
+      <div v-else class="q-mt-md q-gutter-y-lg relative-position">
+        <div v-for="question in questions">
+          <div v-if="question.questionType === 'TEXT'">
+            <FreetextSingle
               :question="question"
               :position="questions.indexOf(question) + 1"
             />
-          </q-card>
-          <q-card v-else-if="question.visualizationType === 'PIE'">
-            <Thumbs :question="question" />
-          </q-card>
-        </template>
+          </div>
+          <template v-if="question.questionType === 'CHOICE'">
+            <q-card v-if="question.visualizationType === 'SCALE'">
+              <RadioButtonsRow
+                :question="question"
+                :position="questions.indexOf(question) + 1"
+              />
+            </q-card>
+            <q-card v-else-if="question.visualizationType === 'PIE'">
+              <Thumbs :question="question" />
+            </q-card>
+          </template>
+        </div>
+      </div>
+    </template>
+    <div v-else class="q-py-lg flex items-center column">
+      <q-avatar
+        icon="edit_document"
+        text-color="grey-5"
+        class="bg-grey-2"
+        size="90px"
+      />
+      <div class="text-h6 text-bold q-mt-md q-mb-sm">
+        No students participated in this evaluation.
       </div>
     </div>
   </template>

@@ -1,50 +1,66 @@
 <template>
   <template v-if="!isLoading">
-    <div v-for="question in questions">
-      <div v-if="question.questionType === 'TEXT'">
-        <Freetext
-          :question="question"
-          :position="questions.indexOf(question) + 1"
-        />
+    <template v-if="questions && questions[0].answers.length">
+      <div v-for="question in questions">
+        <div v-if="question.questionType === 'TEXT'">
+          <Freetext
+            :question="question"
+            :position="questions.indexOf(question) + 1"
+          />
+        </div>
+        <template v-else-if="question.questionType === 'CHOICE'">
+          <q-card
+            v-if="question.visualizationType === 'SCALE'"
+            class="row full-width q-my-xl"
+          >
+            <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
+              <div class="text-subtitle1">
+                {{ question.questionPosition + 1 }}.
+                {{ $t(question.questionKey) }}
+              </div>
+              <div class="text-grey-6 q-mt-xs">
+                {{ $t("evaluation.answersNumbers", question.answers.length) }}
+              </div>
+            </q-card-section>
+            <EvaluationColumnChart
+              :choices="(question.choices as Choice[])"
+              :data="mergeAnswers(question.answers)"
+            />
+          </q-card>
+          <q-card
+            v-else-if="question.visualizationType === 'PIE'"
+            class="row full-width"
+          >
+            <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
+              <div class="text-subtitle1">
+                {{ question.questionPosition + 1 }}.
+                {{ $t(question.questionKey) }}
+              </div>
+              <div class="text-grey-6 q-mt-xs">
+                {{ $t("evaluation.answersNumbers", question.answers.length) }}
+              </div>
+            </q-card-section>
+            <EvaluationPieChart
+              :choices="(question.choices as Choice[])"
+              :data="mergeAnswers(question.answers)"
+            />
+          </q-card>
+        </template>
       </div>
-      <template v-else-if="question.questionType === 'CHOICE'">
-        <q-card
-          v-if="question.visualizationType === 'SCALE'"
-          class="row full-width q-my-xl"
-        >
-          <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
-            <div class="text-subtitle1">
-              {{ question.questionPosition + 1 }}.
-              {{ $t(question.questionKey) }}
-            </div>
-            <div class="text-grey-6 q-mt-xs">
-              {{ $t("evaluation.answersNumbers", question.answers.length) }}
-            </div>
-          </q-card-section>
-          <EvaluationColumnChart
-            :choices="(question.choices as Choice[])"
-            :data="mergeAnswers(question.answers)"
-          />
-        </q-card>
-        <q-card
-          v-else-if="question.visualizationType === 'PIE'"
-          class="row full-width"
-        >
-          <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
-            <div class="text-subtitle1">
-              {{ question.questionPosition + 1 }}.
-              {{ $t(question.questionKey) }}
-            </div>
-            <div class="text-grey-6 q-mt-xs">
-              {{ $t("evaluation.answersNumbers", question.answers.length) }}
-            </div>
-          </q-card-section>
-          <EvaluationPieChart
-            :choices="(question.choices as Choice[])"
-            :data="mergeAnswers(question.answers)"
-          />
-        </q-card>
-      </template>
+    </template>
+    <div
+      v-else
+      class="q-py-lg flex items-center column"
+    >
+      <q-avatar
+        icon="edit_document"
+        text-color="grey-5"
+        class="bg-grey-2"
+        size="90px"
+      />
+      <div class="text-h6 text-bold q-mt-md q-mb-sm">
+        No students participated in this evaluation.
+      </div>
     </div>
   </template>
   <div v-else class="flex flex-center full-height q-pt-xl">
@@ -60,6 +76,7 @@ import ShowAllAnswerModal from "../../dialogs/ShowAllAnswerModal.vue";
 import Freetext from "../../utils/Freetext.vue";
 import EvaluationColumnChart from "../../utils/EvaluationColumnChart.vue";
 import EvaluationBarChart from "../../utils/EvaliationBarChart.vue";
+
 import EvaluationPieChart from "../../utils/EvaluationPieChart.vue";
 import { useUserStore } from "src/stores/user";
 import { Answer, Choice, Question } from "src/models/question";
