@@ -78,11 +78,13 @@
                 :options="degreeDropdown"
               />
             </div>
-            <div class="col-md-4 col-sm-7 col-xs-12">
+            <div
+              class="col-md-4 col-sm-7 col-xs-12"
+              v-if="semesterDropdown?.length"
+            >
               <q-select
                 dense
                 outlined
-                label="Semester"
                 v-model="semesterId"
                 :options="semesterDropdown"
               />
@@ -155,7 +157,7 @@
 </template>
 
 <script lang="ts">
-import { Course } from "src/models/course";
+import { Course, Semester } from "src/models/course";
 import SecondaryButton from "../utils/SecondaryButton.vue";
 import { useFetch } from "@vueuse/core";
 import {
@@ -200,14 +202,15 @@ export default {
       timeTo: "",
       cycle: "",
       weekday: "",
-      cycleDropdown:["WEEKLY", "BI-WEEKLY", "MONTHLY"],
+      cycleDropdown: ["WEEKLY", "BI-WEEKLY", "MONTHLY"],
       program: "",
       degree: "",
       semesterName: "",
-      semesterId: 3,
+      semesterId: null as any,
       degreeDropdown: ["Bachelor", "Master"],
+      semesterlist: [],
       semester: "",
-      semesterDropdown: ["WiSe 2022/23", "SoSe 2023"],
+      semesterDropdown: [],
       participants: "",
       date: "",
       dayOfWeek: new Date(),
@@ -232,14 +235,34 @@ export default {
       return;
     }
     this.$data.user = store.user;
+    this.getSemesters();
   },
   methods: {
+    async getSemesters() {
+      await useFetch<Semester>("http://localhost:8080/api/semester", {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${this.user.token}`,
+        },
+      }).then((res: any) => {
+        if (res?.data?.value?.length) {
+          res.data.value = JSON.parse(res.data.value);
+          console.log("semester", res.data.value);
+          console.log("semestert type", typeof res.data.value);
+          this.semesterDropdown = res.data.value.map((val: any) => ({
+            label: val.semesterName,
+            value: val.semesterId,
+          }));
+        }
+      });
+    },
     generateId() {
-        return Math.floor(Math.random() * (100 - 1 + 1)) + 1;
+      return Math.floor(Math.random() * (100 - 1 + 1)) + 1;
     },
     update: async function (evt: { target: any }) {
       let body: any = {};
-      body.id = this.generateId()
+        body.id = this.generateId()
       if (this.name) body["name"] = this.name;
       if (this.day) body["day"] = this.day;
       if (this.timeStart) body["timeStart"] = this.timeStart;
@@ -257,7 +280,7 @@ export default {
       if (this.program) body["program"] = this.program;
       if (this.degree) body["degree"] = this.degree;
       if (this.semesterName) body["semesterName"] = this.semesterName;
-      if (this.semesterId) body["semesterId"] = this.semesterId;
+      if (this.semesterId?.value) body["semesterId"] = this.semesterId.value as any;
       if (this.participants) body["participants"] = this.participants;
       if (this.date) body["date"] = this.date;
       if (this.weekday)
@@ -265,8 +288,8 @@ export default {
           ? this.weekday.toUpperCase
           : this.weekday;
       if (this.semester) body["semester"] = this.semesterId;
-      if (this.dayOfWeek) body["dayOfWeek"] = this.dayOfWeek ;
-      else body["dayOfWeek"] = new Date();
+      if (this.dayOfWeek) body["dayOfWeek"] = this.dayOfWeek;
+      //   else body["dayOfWeek"] = new Date();
 
       console.log("body : ", body);
       await useFetch<Course>("http://localhost:8080/api/courses", {
@@ -277,7 +300,7 @@ export default {
         },
         body: JSON.stringify(body),
       }).then(() => {
-        console.log("upadted");
+        console.log("added");
       });
     },
     closeDialog() {

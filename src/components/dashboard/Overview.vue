@@ -2,9 +2,8 @@
   <HeaderLayout :title="$t('overviewWelcome')">
     <template v-slot:subTitle>
       <div class="text-body1">
-        Lorem ipsum dolor sit amet, consetetur sadipscing elitr, sed diam nonumy
-        eirmod tempor invidunt ut labore et dolor magna aliquyam erat, sed diam
-        voluptua
+       Valit offers you valuable insights to ensure a better education experience for you and your students.
+       Keep improving you lecture by using the students feedback!
       </div>
     </template>
   </HeaderLayout>
