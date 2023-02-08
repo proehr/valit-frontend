@@ -12,7 +12,7 @@
       :loading="isLoading"
       @click="
         handleFeedbackVote(
-          'The lecture is too fast for me',
+          SOCKET_MESSAGE_TYPE.SPEED_NOT_OKAY,
           'feedback-too-fast'
         )
       "
@@ -37,7 +37,10 @@
       :disable="isCantHear"
       :loading="isLoading"
       @click="
-        handleFeedbackVote('I can\'t hear the lecture', 'feedback-cant-hear')
+        handleFeedbackVote(
+          SOCKET_MESSAGE_TYPE.AUDIO_NOT_OK,
+          'feedback-cant-hear'
+        )
       "
     >
       I can't hear the lecture
@@ -52,18 +55,20 @@
   <q-card-section class="q-mb-xl q-px-none">
     <div class="text-subtitle1 q-mb-md">Survey</div>
     <ul class="quiz-button-list">
-      <li v-for="answer in surveyAnswers" :key="answer">
+      <li v-for="answer in surveyAnswers" :key="answer.key">
         <!-- :disabled="userHasVoted" -->
         <q-btn
           no-caps
           class="text-h5 text-weight-bolder full-width q-pa-md"
-          :label="answer"
-          :value="answer"
-          :class="{ 'active-quiz-button': userVote && answer == voteAnswer }"
-          :disable="userVote"
+          :label="answer.label"
+          :value="answer.key"
+          :class="{
+            'active-quiz-button': userVoted && answer.key == voteAnswer,
+          }"
+          :disable="userVoted ? true : false"
           :ripple="false"
           @submit.prevent="handleSurveyVote"
-          @click="handleSurveyVote(answer)"
+          @click="handleSurveyVote(answer.key)"
         />
       </li>
     </ul>
@@ -72,50 +77,208 @@
 
 <script lang="ts">
 import { LIVE_FEEDBACK_VOTE_COOLDOWN_MS } from "../../config";
+import { SOCKET_MESSAGE_TYPE } from "src/models/socket";
 
 export default {
   name: "LiveFeedback",
   components: {},
   setup() {},
   data() {
-    const surveyAnswers = ["A", "B", "C", "D"];
-    const isTooFast = false;
-    const isCantHear = false;
+    const surveyAnswers = [
+      {
+        label: "A",
+        key: "SURVEY_A",
+      },
+      {
+        label: "B",
+        key: "SURVEY_B",
+      },
+      {
+        label: "C",
+        key: "SURVEY_C",
+      },
+      {
+        label: "D",
+        key: "SURVEY_D",
+      },
+    ];
+    const isTooFast = this.checkIfUserVotedTooFast();
+    const isCantHear = this.checkIfUserVotedCantHear();
     const isLoading = false;
-    const userVote = false;
-    const voteAnswer = "";
+    const userVoted =
+      this.checkIfUserVotedSurvey() !== undefined ? true : false;
+    const voteAnswer = this.checkIfUserVotedSurvey()?.answer;
+
     return {
       surveyAnswers,
       isTooFast,
       isCantHear,
       isLoading,
-      userVote,
+      userVoted,
       voteAnswer,
+      SOCKET_MESSAGE_TYPE,
     };
+  },
+  mounted() {
+    // load too-fast-feedback cooldown from local storage
+    const feedbackTooFast = localStorage.getItem("feedback-too-fast");
+    if (feedbackTooFast) {
+      const parsedFeedbackTooFast: { expiresAt: number } =
+        JSON.parse(feedbackTooFast);
+
+      const FEEDBACK_TOO_FAST_COOLDOWN =
+        parsedFeedbackTooFast.expiresAt - Date.now();
+      setTimeout(() => {
+        this.isTooFast = false;
+        return;
+      }, FEEDBACK_TOO_FAST_COOLDOWN);
+    }
+
+    // load cant-hear-feedback cooldown from local storage
+    const feedbackCantHear = localStorage.getItem("feedback-cant-hear");
+    if (feedbackCantHear) {
+      const parsedFeedbackCantHear: { expiresAt: number } =
+        JSON.parse(feedbackCantHear);
+
+      const FEEDBACK_CANT_HEAR_COOLDOWN =
+        parsedFeedbackCantHear.expiresAt - Date.now();
+      setTimeout(() => {
+        this.isCantHear = false;
+        return;
+      }, FEEDBACK_CANT_HEAR_COOLDOWN);
+    }
+
+    // load survey vote cooldown from local storage
+    const surveyVote = localStorage.getItem("surveyVote");
+    if (!surveyVote) return;
+    const parsedSurveyVote: { answer: string; expiresAt: number } =
+      JSON.parse(surveyVote);
+
+    const VOTE_COOLDOWN = parsedSurveyVote.expiresAt - Date.now();
+    setTimeout(() => {
+      this.userVoted = false;
+      return;
+    }, VOTE_COOLDOWN);
+    return;
   },
   methods: {
     handleFeedbackVote: function (answer: string, buttonId: string) {
-      console.log("handleFeedbackVote:", answer);
       this.isLoading = true;
-
       const button = document.getElementById(buttonId);
       if (!button) return;
-
       button.id === "feedback-too-fast"
         ? (this.isTooFast = true)
         : (this.isCantHear = true);
+
+      localStorage.setItem(
+        buttonId,
+        JSON.stringify({
+          hasSentFeedback: true,
+          expiresAt: Date.now() + LIVE_FEEDBACK_VOTE_COOLDOWN_MS,
+        })
+      );
+      console.log(answer);
       // TODO: send feedback to backend via web socket
+      console.log(this.$route.params.id);
+      const url = `http://localhost:8080/live/${this.$route.params.id}`;
+      const data = {
+        messageType: answer,
+      };
+
+      // const config = {
+      //   url: "http://localhost:8080/api/courses/1/qr-code",
+      //   method: "GET",
+      //   headers: {
+      //     Authorization: `Bearer ${store.user.token}`,
+      //   },
+      // };
+      // axios
+      //   .request(config)
+      //   .then((response: { data: QRCodeData }) => {
+      //     this.qrCodeData = response.data;
+      //   })
+      //   .catch((error: { message: any }) => {
+      //     this.$q.notify({
+      //       message: error.message,
+      //       color: "red-7",
+      //     });
+      //   })
+      //   .finally(() => this.$q.loading.hide());
+
       this.isLoading = false;
       setTimeout(() => {
-        button.id === "feedback-too-fast"
-          ? (this.isTooFast = false)
-          : (this.isCantHear = false);
+        if (button.id === "feedback-too-fast") {
+          this.isTooFast = false;
+          // SPEED_OK
+        } else {
+          this.isCantHear = false;
+          // AUDIO_OK
+        }
+
+        // post request to http://localhost:8080/live/:id
+        // send too fast or cant hear = false
+        // AUDIO_OK, SPEED_OK
       }, LIVE_FEEDBACK_VOTE_COOLDOWN_MS);
     },
     handleSurveyVote: function (answer: string) {
-      console.log("handleSurveyVote:", answer);
-      this.userVote = true;
+      this.userVoted = true;
       this.voteAnswer = answer;
+      localStorage.setItem(
+        "surveyVote",
+        JSON.stringify({
+          answer: answer,
+          expiresAt: Date.now() + LIVE_FEEDBACK_VOTE_COOLDOWN_MS,
+        })
+      );
+      console.log(answer);
+      // TODO: send feedback to backend via web socket
+      // post request to http://localhost:8080/live/:id
+      const url = `http://localhost:8080/live/${this.$route.params.id}`;
+      // in body messageType: SURVEY_A, SURVEY_B, SURVEY_C or SURVEY_D
+
+      setTimeout(() => {
+        this.userVoted = false;
+        localStorage.removeItem("surveyVote");
+      }, LIVE_FEEDBACK_VOTE_COOLDOWN_MS);
+    },
+    checkIfUserVotedSurvey: function () {
+      const surveyVote = localStorage.getItem("surveyVote");
+      if (!surveyVote) {
+        this.userVoted = false;
+        return;
+      }
+      const parsedSurveyVote: { answer: string; expiresAt: number } =
+        JSON.parse(surveyVote);
+      if (parsedSurveyVote.expiresAt < Date.now()) {
+        this.userVoted = false;
+        localStorage.removeItem("surveyVote");
+        return;
+      }
+      this.userVoted = true;
+      return parsedSurveyVote;
+    },
+    checkIfUserVotedTooFast: function (): boolean {
+      const feedbackVote = localStorage.getItem("feedback-too-fast");
+      if (!feedbackVote) return false;
+      const parsedFeedbackVote: { answer: string; expiresAt: number } =
+        JSON.parse(feedbackVote);
+      if (parsedFeedbackVote.expiresAt < Date.now()) {
+        localStorage.removeItem("feedback-too-fast");
+        return false;
+      }
+      return true;
+    },
+    checkIfUserVotedCantHear: function () {
+      const feedbackVote = localStorage.getItem("feedback-cant-hear");
+      if (!feedbackVote) return false;
+
+      const parsedFeedbackVote: { answer: string; expiresAt: number } =
+        JSON.parse(feedbackVote);
+      if (parsedFeedbackVote.expiresAt < Date.now()) {
+        localStorage.removeItem("feedback-cant-hear");
+        return false;
+      }
+      return true;
     },
   },
 };

@@ -66,7 +66,6 @@ import { QRCodeData } from "src/models/models";
 import { SOCKET_URL } from "../../config";
 import * as Stomp from "stompjs";
 import { SocketMessage, SOCKET_MESSAGE_TYPE } from "src/models/socket";
-import { nextTick } from "process";
 
 export default {
   components: {
