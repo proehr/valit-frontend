@@ -33,9 +33,7 @@
         />
       </div>
       <div class="col-xs-12 col-sm">
-        <SurveyLive
-          :surveyData="surveyCounts"
-        />
+        <SurveyLive :surveyData="surveyCounts" />
       </div>
     </div>
   </template>
@@ -67,6 +65,8 @@ import html2canvas from "html2canvas";
 import { QRCodeData } from "src/models/models";
 import { SOCKET_URL } from "../../config";
 import * as Stomp from "stompjs";
+import { SocketMessage, SOCKET_MESSAGE_TYPE } from "src/models/socket";
+import { nextTick } from "process";
 
 export default {
   components: {
@@ -85,14 +85,18 @@ export default {
       qrCodeModalKey: 0,
       webSocket: null as WebSocket | null,
       client: null as Stomp.Client | null,
-      users: [],
-      positiveAudio: [],
-      negativeAudio: [],
-      positiveSpeed: [],
-      negativeSpeed: [],
-      survey: [[],[],[],[]],
-      surveyCounts: [0,0,0,0]
-
+      users: [] as number[],
+      positiveAudio: [] as number[],
+      negativeAudio: [] as number[],
+      positiveSpeed: [] as number[],
+      negativeSpeed: [] as number[],
+      survey: [
+        [] as number[],
+        [] as number[],
+        [] as number[],
+        [] as number[],
+      ] as number[][],
+      surveyCounts: [0, 0, 0, 0] as number[],
     };
   },
   mounted() {
@@ -142,29 +146,12 @@ export default {
     this.closeWebSocketConnection();
   },
   methods: {
-    // connectSocket() {
-    //   const socket = Socket("ws://localhost:8080/live-feedback");
-    //   this.socket = socket;
-    //   const client = Stomp.over(socket, {
-    //     protocols: ["v10.stomp", "v11.stomp", "v12.stomp"],
-    //   });
-    //   this.client = client;
-    //   client.connect({}, (frame) => {
-    //     console.log("Connected: " + frame);
-    //     client.subscribe("/queue/1", (message) => {
-    //       console.log(message);
-    //       if (message.body) {
-    //         console.log(JSON.parse(message.body));
-    //       }
-    //     });
-    //   });
-    // },
     openWebSocketConnection() {
       this.webSocket = new WebSocket(SOCKET_URL);
       this.client = Stomp.over(this.webSocket);
       this.client.connect({}, (frame) => {
         if (!this.client) return;
-        console.log('Connected: ' + frame);
+        console.log("Connected: " + frame);
         //TODO: use correct shortCode for this
         this.client.subscribe("/queue/CvvmJ", (message) => {
           console.log(message);
@@ -174,73 +161,80 @@ export default {
         });
       });
     },
-    processMessageBody(messageBody: object){
-      switch(messageBody.messageType){
-        case "NEW_PARTICIPANT":
-          if(!this.users.includes(messageBody.participant)) this.users.push(messageBody.participant);
-          if(!this.positiveSpeed.includes(messageBody.participant)) this.positiveSpeed.push(messageBody.participant);
-          if(!this.positiveAudio.includes(messageBody.participant)) this.positiveAudio.push(messageBody.participant);
+    processMessageBody(messageBody: SocketMessage) {
+      switch (messageBody.messageType) {
+        case SOCKET_MESSAGE_TYPE.NEW_PARTICIPANT:
+          if (!this.users.includes(messageBody.participant))
+            this.users.push(messageBody.participant);
+          if (!this.positiveSpeed.includes(messageBody.participant))
+            this.positiveSpeed.push(messageBody.participant);
+          if (!this.positiveAudio.includes(messageBody.participant))
+            this.positiveAudio.push(messageBody.participant);
           break;
-        case "PARTICIPANT_LEFT":
+        case SOCKET_MESSAGE_TYPE.PARTICIPANT_LEFT:
           //TODO only add this if neccessary
           break;
-        case "AUDIO_NOT_OK":
+        case SOCKET_MESSAGE_TYPE.AUDIO_NOT_OK:
           var index = this.positiveAudio.indexOf(messageBody.participant);
-          if(index > -1){
+          if (index > -1) {
             this.positiveAudio.splice(index, 1);
           }
-          if(!this.negativeAudio.includes(messageBody.participant)) this.negativeAudio.push(messageBody.participant);
+          if (!this.negativeAudio.includes(messageBody.participant))
+            this.negativeAudio.push(messageBody.participant);
           break;
-        case "AUDIO_OK":
+        case SOCKET_MESSAGE_TYPE.AUDIO_OK:
           var index = this.negativeAudio.indexOf(messageBody.participant);
-          if(index > -1){
+          if (index > -1) {
             this.negativeAudio.splice(index, 1);
           }
-          if(!this.positiveAudio.includes(messageBody.participant)) this.positiveAudio.push(messageBody.participant);
+          if (!this.positiveAudio.includes(messageBody.participant))
+            this.positiveAudio.push(messageBody.participant);
           break;
-        case "SPEED_NOT_OKAY":
+        case SOCKET_MESSAGE_TYPE.SPEED_NOT_OKAY:
           var index = this.positiveSpeed.indexOf(messageBody.participant);
-          if(index > -1){
+          if (index > -1) {
             this.positiveSpeed.splice(index, 1);
           }
-          if(!this.negativeSpeed.includes(messageBody.participant)) this.negativeSpeed.push(messageBody.participant);
+          if (!this.negativeSpeed.includes(messageBody.participant))
+            this.negativeSpeed.push(messageBody.participant);
           break;
-        case "SPEED_OK":
+        case SOCKET_MESSAGE_TYPE.SPEED_OK:
           var index = this.negativeSpeed.indexOf(messageBody.participant);
-          if(index > -1){
+          if (index > -1) {
             this.negativeSpeed.splice(index, 1);
           }
-          if(!this.positiveSpeed.includes(messageBody.participant)) this.positiveSpeed.push(messageBody.participant);
+          if (!this.positiveSpeed.includes(messageBody.participant))
+            this.positiveSpeed.push(messageBody.participant);
           break;
-        case "SURVEY_A":
+        case SOCKET_MESSAGE_TYPE.SURVEY_A:
           this.processSurveyAnswer(messageBody.participant, 0);
           console.log(this.survey[0].length);
           break;
-        case "SURVEY_B":
+        case SOCKET_MESSAGE_TYPE.SURVEY_B:
           this.processSurveyAnswer(messageBody.participant, 1);
           break;
-        case "SURVEY_C":
+        case SOCKET_MESSAGE_TYPE.SURVEY_C:
           this.processSurveyAnswer(messageBody.participant, 2);
           break;
-        case "SURVEY_D":
+        case SOCKET_MESSAGE_TYPE.SURVEY_D:
           this.processSurveyAnswer(messageBody.participant, 3);
           break;
       }
-      //TODO update pip at the end of this process
+      this.renderNewPiP();
     },
-    processSurveyAnswer(participant: string, answerIndex: number){
+    processSurveyAnswer(participant: number, answerIndex: number) {
       for (let i = 0; i < this.survey.length; i++) {
-        if(i === answerIndex){
-          if(!this.survey[i].includes(participant)) this.survey[i].push(participant);
+        if (i === answerIndex) {
+          if (!this.survey[i].includes(participant))
+            this.survey[i].push(participant);
         } else {
           let index = this.survey[i].indexOf(participant);
-          if(index > -1){
+          if (index > -1) {
             this.survey[i].splice(index, 1);
           }
         }
         this.surveyCounts[i] = this.survey[i].length;
       }
-
     },
     closeWebSocketConnection() {
       if (this.client && this.webSocket) {
@@ -251,6 +245,29 @@ export default {
     },
     showQRCode() {
       this.showQRCodeModal = true;
+    },
+    async renderNewPiP() {
+      await this.$nextTick(() => {
+        const video = document.querySelector("#pip-target") as HTMLVideoElement;
+        if (!VideoColorSpace) return;
+
+        const captureLiveFeature = document.getElementById("capture");
+        if (!captureLiveFeature) return;
+        html2canvas(captureLiveFeature, {
+          allowTaint: true,
+          scale: 2,
+        }).then((canvas: { captureStream: () => any }) => {
+          const stream = canvas.captureStream();
+          video.srcObject = stream;
+          video.addEventListener("loadedmetadata", () => {
+            try {
+              this.enterPictureInPicture(video);
+            } catch (error) {
+              console.error(error);
+            }
+          });
+        });
+      });
     },
     async handlePiPRequest() {
       const video = document.querySelector("#pip-target") as HTMLVideoElement;

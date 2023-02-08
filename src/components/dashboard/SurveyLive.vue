@@ -15,10 +15,12 @@
 </template>
 
 <script lang="ts">
+import { PropType } from "vue";
+
 export default {
   props: {
     surveyData: {
-      type: Array,
+      type: Array as PropType<number[]>,
       required: true,
     },
   },
@@ -38,6 +40,9 @@ export default {
           stacked: true,
           toolbar: {
             show: false,
+          },
+          animations: {
+            enabled: false,
           },
         },
         colors: this.surveyData.map((voteAmount) => {
