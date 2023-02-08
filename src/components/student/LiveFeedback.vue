@@ -78,11 +78,18 @@
 <script lang="ts">
 import { LIVE_FEEDBACK_VOTE_COOLDOWN_MS } from "../../config";
 import { SOCKET_MESSAGE_TYPE } from "src/models/socket";
+import { useStudentStore } from "src/stores/student";
+import axios from "axios";
 
 export default {
   name: "LiveFeedback",
   components: {},
-  setup() {},
+  setup() {
+    const store = useStudentStore();
+    return {
+      store,
+    };
+  },
   data() {
     const surveyAnswers = [
       {
@@ -177,47 +184,59 @@ export default {
           expiresAt: Date.now() + LIVE_FEEDBACK_VOTE_COOLDOWN_MS,
         })
       );
-      console.log(answer);
-      // TODO: send feedback to backend via web socket
-      console.log(this.$route.params.id);
-      const url = `http://localhost:8080/live/${this.$route.params.id}`;
+      const url = `http://localhost:8080/live/${this.store.shortCode}`;
       const data = {
         messageType: answer,
       };
-
-      // const config = {
-      //   url: "http://localhost:8080/api/courses/1/qr-code",
-      //   method: "GET",
-      //   headers: {
-      //     Authorization: `Bearer ${store.user.token}`,
-      //   },
-      // };
-      // axios
-      //   .request(config)
-      //   .then((response: { data: QRCodeData }) => {
-      //     this.qrCodeData = response.data;
-      //   })
-      //   .catch((error: { message: any }) => {
-      //     this.$q.notify({
-      //       message: error.message,
-      //       color: "red-7",
-      //     });
-      //   })
-      //   .finally(() => this.$q.loading.hide());
+      const config = {
+        headers: {
+          Authorization: `Bearer ${this.store.token}`,
+        },
+      };
+      axios
+        .post(url, data, config)
+        .catch((error: { message: any }) => {
+          this.$q.notify({
+            message: error.message,
+            color: "red-7",
+          });
+        })
+        .finally(() => this.$q.loading.hide());
 
       this.isLoading = false;
       setTimeout(() => {
         if (button.id === "feedback-too-fast") {
           this.isTooFast = false;
-          // SPEED_OK
+          const data = {
+            messageType: "SPEED_OK",
+          };
+          axios
+            .post(url, data, config)
+            .catch((error: { message: any }) => {
+              this.$q.notify({
+                message: error.message,
+                color: "red-7",
+              });
+            })
+            .finally(() => this.$q.loading.hide());
         } else {
           this.isCantHear = false;
-          // AUDIO_OK
+          const data = {
+            messageType: "AUDIO_OK",
+          };
+          axios
+            .post(url, data, config)
+            .then((response) => {
+              console.log(response.data);
+            })
+            .catch((error: { message: any }) => {
+              this.$q.notify({
+                message: error.message,
+                color: "red-7",
+              });
+            })
+            .finally(() => this.$q.loading.hide());
         }
-
-        // post request to http://localhost:8080/live/:id
-        // send too fast or cant hear = false
-        // AUDIO_OK, SPEED_OK
       }, LIVE_FEEDBACK_VOTE_COOLDOWN_MS);
     },
     handleSurveyVote: function (answer: string) {
@@ -230,11 +249,25 @@ export default {
           expiresAt: Date.now() + LIVE_FEEDBACK_VOTE_COOLDOWN_MS,
         })
       );
-      console.log(answer);
-      // TODO: send feedback to backend via web socket
-      // post request to http://localhost:8080/live/:id
-      const url = `http://localhost:8080/live/${this.$route.params.id}`;
-      // in body messageType: SURVEY_A, SURVEY_B, SURVEY_C or SURVEY_D
+
+      const url = `http://localhost:8080/live/${this.store.shortCode}`;
+      const data = {
+        messageType: answer,
+      };
+      const config = {
+        headers: {
+          Authorization: `Bearer ${this.store.token}`,
+        },
+      };
+      axios
+        .post(url, data, config)
+        .catch((error: { message: any }) => {
+          this.$q.notify({
+            message: error.message,
+            color: "red-7",
+          });
+        })
+        .finally(() => this.$q.loading.hide());
 
       setTimeout(() => {
         this.userVoted = false;

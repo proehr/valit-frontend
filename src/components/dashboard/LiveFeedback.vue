@@ -10,6 +10,7 @@
       @primaryActionClick="showQRCode"
     >
       <template v-slot:subTitle>
+        <!-- TODO: make header dynamic -->
         <div class="row q-gutter-x-lg q-gutter-y-sm">
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_schedule" color="grey-5" class="q-mr-sm" />
@@ -112,6 +113,7 @@ export default {
     if (!store.user) return;
 
     const config = {
+      // TODO: Change to real course id
       url: "http://localhost:8080/api/courses/1/qr-code",
       method: "GET",
       headers: {
@@ -151,13 +153,15 @@ export default {
       this.client.connect({}, (frame: Stomp.Frame | undefined) => {
         if (!this.client) return;
         console.log("Connected: " + frame);
-        //TODO: use correct shortCode for this
-        this.client.subscribe("/queue/CvvmJ", (message: { body: string }) => {
-          console.log(message);
-          if (message.body) {
-            this.processMessageBody(JSON.parse(message.body));
+        this.client.subscribe(
+          `/queue/${this.qrCodeData.shortcode}`,
+          (message: { body: string }) => {
+            console.log(message);
+            if (message.body) {
+              this.processMessageBody(JSON.parse(message.body));
+            }
           }
-        });
+        );
       });
     },
     processMessageBody(messageBody: SocketMessage) {
@@ -219,7 +223,9 @@ export default {
           this.processSurveyAnswer(messageBody.participant, 3);
           break;
       }
-      this.renderNewPiP();
+      if (document.pictureInPictureElement) {
+        this.renderNewPiP();
+      }
     },
     processSurveyAnswer(participant: number, answerIndex: number) {
       for (let i = 0; i < this.survey.length; i++) {
