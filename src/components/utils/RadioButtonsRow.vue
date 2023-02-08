@@ -2,7 +2,7 @@
   <q-card class="q-pb-lg full-width">
     <q-card-section class="q-pt-lg q-px-lg">
       <div class="text-subtitle1">
-        {{ question.questionPosition + 1 }}. {{ $t(question.questionKey) }}
+        {{ position }}. {{ $t(question.questionKey) }}
       </div>
     </q-card-section>
     <div
@@ -58,6 +58,10 @@ export default {
   props: {
     question: {
       type: Object,
+      required: true,
+    },
+    position: {
+      type: Number,
       required: true,
     },
   },

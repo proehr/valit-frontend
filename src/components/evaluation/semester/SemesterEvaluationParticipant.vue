@@ -45,19 +45,61 @@
           <div
             v-if="
               question.questionType === 'TEXT' &&
-              question.sectionNumber == currentPage
+              question.sectionNumber + 1 == currentPage
             "
           >
-            <FreetextSingle :question="question" />
+            <FreetextSingle
+              :question="question"
+              :position="questions.indexOf(question) + 1"
+            />
           </div>
-          <q-card
-            v-else-if="
-              question.questionType === 'SCALE' &&
-              question.sectionNumber == currentPage
-            "
-          >
-            <RadioButtonsRow :question="question" />
-          </q-card>
+          <template v-if="question.questionType === 'CHOICE'">
+            <q-card
+              v-if="
+                question.visualizationType === 'SCALE' &&
+                question.sectionNumber + 1 == currentPage
+              "
+            >
+              <RadioButtonsRow
+                :question="question"
+                :position="questions.indexOf(question) + 1"
+              />
+            </q-card>
+            <q-card
+              v-if="
+                (question.visualizationType === 'PIE' ||
+                  question.visualizationType === 'BAR') &&
+                question.sectionNumber + 1 == currentPage
+              "
+            >
+              <q-card-section class="q-pt-lg q-px-lg">
+                <div class="text-subtitle1">
+                  {{ questions.indexOf(question) + 1 }}.
+                  {{ $t(question.questionKey) }}
+                </div>
+              </q-card-section>
+              <q-card-section class="q-pt-xs q-px-lg">
+                <div
+                  v-for="(label, index) in choicesLabels(question.choices ?? {} as Choice[])"
+                >
+                  <div>
+                    <q-radio
+                      dense
+                      class="cursor-inherit radio-button q-mb-md"
+                      v-model="question.answers[0].value"
+                      :val="index"
+                      :label="$t(label)"
+                      :color="
+                        question.visualizationType === 'PIE'
+                          ? radioButtonColor(label)
+                          : 'primary'
+                      "
+                    />
+                  </div>
+                </div>
+              </q-card-section>
+            </q-card>
+          </template>
         </div>
       </div>
       <div class="flex flex-center q-mt-xl">
@@ -77,6 +119,7 @@ import RadioButtonsRow from "../../utils/RadioButtonsRow.vue";
 import FreetextSingle from "../../utils/FreetextSingle.vue";
 import { useUserStore } from "src/stores/user";
 import { Question } from "src/models/question";
+import { Choice } from "src/models/question";
 
 export default {
   name: "SemesterEvalutionSummary",
@@ -123,6 +166,24 @@ export default {
     },
   },
   methods: {
+    choicesLabels(choices: Choice[]): string[] {
+      return choices
+        .sort((a: Choice, b: Choice) => {
+          return a.choiceValue - b.choiceValue;
+        })
+        .map((a: Choice) => a.choiceKey);
+    },
+    radioButtonColor(label: string) {
+      return label === "choice.male"
+        ? "primary"
+        : label === "choice.female"
+        ? "purple"
+        : label === "choice.diverse"
+        ? "secondary"
+        : label === "choice.notSpecified"
+        ? "accent"
+        : "primary";
+    },
     getParticipants() {
       const store = useUserStore();
 
@@ -185,4 +246,8 @@ export default {
 };
 </script>
 
-<style lang="scss" scoped></style>
+<style lang="scss" scoped>
+.radio-button {
+  pointer-events: none;
+}
+</style>

@@ -204,9 +204,7 @@ export default {
       return mergedAnswers;
     },
     attendancePercentage() {
-      const courseAttendanceQuestion = this.semesterEvaluation.questions.filter(
-        (question: Question) => question.questionPosition == 19
-      )[0];
+      const courseAttendanceQuestion = this.semesterEvaluation.questions[18];
 
       if (!courseAttendanceQuestion) return;
       const visitedOften = courseAttendanceQuestion.answers.filter(
@@ -219,10 +217,7 @@ export default {
       );
     },
     suggestions() {
-      const courseSuggestionsQuestion =
-        this.semesterEvaluation.questions.filter(
-          (question: Question) => question.questionPosition == 4
-        )[0];
+      const courseSuggestionsQuestion = this.semesterEvaluation.questions[3];
 
       if (!courseSuggestionsQuestion) return;
       return courseSuggestionsQuestion.answers.slice(0, 3);

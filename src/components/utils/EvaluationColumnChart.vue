@@ -30,7 +30,7 @@ export default {
     return {
       series: [
         {
-          name: "Students",
+          name: this.$t("evaluation.studentsLabel"),
           data: this.data,
         },
       ],

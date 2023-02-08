@@ -5,33 +5,81 @@
       <div
         v-if="
           question.questionType === 'TEXT' &&
-          question.sectionNumber == currentPage
+          question.sectionNumber + 1 == currentPage
         "
       >
-        <Freetext :question="question" />
-      </div>
-      <q-card
-        v-else-if="
-          question.questionType === 'SCALE' &&
-          question.sectionNumber == currentPage
-        "
-        class="row full-width q-my-xl"
-      >
-        <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
-          <div class="text-subtitle1">
-            {{ question.questionKey }}
-          </div>
-          <div class="text-grey-6 q-mt-xs">
-            {{ $t("evaluation.answersNumber") }}
-          </div>
-        </q-card-section>
-        <EvaluationBarChart
-          :choices="(question.choices as Choice[])"
-          :data="mergeAnswers(question.answers)"
+        <Freetext
+          :question="question"
+          :position="questions.indexOf(question) + 1"
         />
-      </q-card>
+      </div>
+      <template v-else-if="question.questionType === 'CHOICE'">
+        <q-card
+          v-if="
+            question.visualizationType === 'SCALE' &&
+            question.sectionNumber + 1 == currentPage
+          "
+          class="row full-width q-my-xl"
+        >
+          <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
+            <div class="text-subtitle1">
+              {{ questions.indexOf(question) + 1 }}.
+              {{ $t(question.questionKey) }}
+            </div>
+            <div class="text-grey-6 q-mt-xs">
+              {{ $t("evaluation.answersNumbers", question.answers.length) }}
+            </div>
+          </q-card-section>
+          <EvaluationColumnChart
+            :choices="(question.choices as Choice[])"
+            :data="mergeAnswers(question.answers)"
+          />
+        </q-card>
+        <q-card
+          v-else-if="
+            question.visualizationType === 'PIE' &&
+            question.sectionNumber + 1 == currentPage
+          "
+          class="row full-width"
+        >
+          <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
+            <div class="text-subtitle1">
+              {{ questions.indexOf(question) + 1 }}.
+              {{ $t(question.questionKey) }}
+            </div>
+            <div class="text-grey-6 q-mt-xs">
+              {{ $t("evaluation.answersNumbers", question.answers.length) }}
+            </div>
+          </q-card-section>
+          <EvaluationPieChart
+            :choices="(question.choices as Choice[])"
+            :data="mergeAnswers(question.answers)"
+          />
+        </q-card>
+        <q-card
+          v-else-if="
+            question.visualizationType === 'BAR' &&
+            question.sectionNumber + 1 == currentPage
+          "
+          class="row full-width q-my-xl"
+        >
+          <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
+            <div class="text-subtitle1">
+              {{ questions.indexOf(question) + 1 }}.
+              {{ $t(question.questionKey) }}
+            </div>
+            <div class="text-grey-6 q-mt-xs">
+              {{ $t("evaluation.answersNumbers", question.answers.length) }}
+            </div>
+          </q-card-section>
+          <EvaluationBarChart
+            :choices="(question.choices as Choice[])"
+            :data="mergeAnswers(question.answers)"
+          />
+        </q-card>
+      </template>
     </div>
-    <div class="flex flex-center">
+    <div class="flex flex-center q-mt-xl">
       <q-pagination v-model="currentPage" :max="4" />
     </div>
   </template>
@@ -45,7 +93,9 @@ import axios from "axios";
 import SecondaryButton from "../../utils/SecondaryButton.vue";
 import ShowAllAnswerModal from "../../dialogs/ShowAllAnswerModal.vue";
 import Freetext from "../../utils/Freetext.vue";
-import EvaluationBarChart from "../../utils/EvaluationBarChart.vue";
+import EvaluationColumnChart from "../../utils/EvaluationColumnChart.vue";
+import EvaluationBarChart from "../../utils/EvaliationBarChart.vue";
+import EvaluationPieChart from "../../utils/EvaluationPieChart.vue";
 
 import { useUserStore } from "src/stores/user";
 import { Answer, Choice, Question } from "../../../models/question";
@@ -56,7 +106,9 @@ export default {
     SecondaryButton,
     ShowAllAnswerModal,
     Freetext,
+    EvaluationColumnChart,
     EvaluationBarChart,
+    EvaluationPieChart,
   },
   data() {
     return {

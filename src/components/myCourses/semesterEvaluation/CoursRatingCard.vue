@@ -26,7 +26,7 @@ export default {
     return {
       series: [
         {
-          name: "Students",
+          name: this.$t("evaluation.studentsLabel"),
           data: this.answers,
         },
       ],
@@ -73,6 +73,13 @@ export default {
         },
         legend: {
           show: false,
+        },
+        tooltip: {
+          x: {
+            formatter: function (val: any) {
+              return val;
+            },
+          },
         },
         xaxis: {
           categories: [

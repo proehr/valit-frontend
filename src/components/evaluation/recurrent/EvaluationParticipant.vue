@@ -40,11 +40,17 @@
     <div v-else class="q-mt-md q-gutter-y-lg relative-position">
       <div v-for="question in questions">
         <div v-if="question.questionType === 'TEXT'">
-          <FreetextSingle :question="question" />
+          <FreetextSingle
+            :question="question"
+            :position="questions.indexOf(question) + 1"
+          />
         </div>
         <template v-if="question.questionType === 'CHOICE'">
           <q-card v-if="question.visualizationType === 'SCALE'">
-            <RadioButtonsRow :question="question" />
+            <RadioButtonsRow
+              :question="question"
+              :position="questions.indexOf(question) + 1"
+            />
           </q-card>
           <q-card v-else-if="question.visualizationType === 'PIE'">
             <Thumbs :question="question" />

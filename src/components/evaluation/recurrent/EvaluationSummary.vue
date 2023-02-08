@@ -2,7 +2,10 @@
   <template v-if="!isLoading">
     <div v-for="question in questions">
       <div v-if="question.questionType === 'TEXT'">
-        <Freetext :question="question" />
+        <Freetext
+          :question="question"
+          :position="questions.indexOf(question) + 1"
+        />
       </div>
       <template v-else-if="question.questionType === 'CHOICE'">
         <q-card
@@ -18,7 +21,7 @@
               {{ $t("evaluation.answersNumbers", question.answers.length) }}
             </div>
           </q-card-section>
-          <EvaluationBarChart
+          <EvaluationColumnChart
             :choices="(question.choices as Choice[])"
             :data="mergeAnswers(question.answers)"
           />
@@ -55,7 +58,8 @@ import axios from "axios";
 import SecondaryButton from "../../utils/SecondaryButton.vue";
 import ShowAllAnswerModal from "../../dialogs/ShowAllAnswerModal.vue";
 import Freetext from "../../utils/Freetext.vue";
-import EvaluationBarChart from "../../utils/EvaluationBarChart.vue";
+import EvaluationColumnChart from "../../utils/EvaluationColumnChart.vue";
+import EvaluationBarChart from "../../utils/EvaliationBarChart.vue";
 import EvaluationPieChart from "../../utils/EvaluationPieChart.vue";
 import { useUserStore } from "src/stores/user";
 import { Answer, Choice, Question } from "src/models/question";
@@ -66,6 +70,7 @@ export default {
     SecondaryButton,
     ShowAllAnswerModal,
     Freetext,
+    EvaluationColumnChart,
     EvaluationBarChart,
     EvaluationPieChart,
   },

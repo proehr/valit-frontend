@@ -3,7 +3,7 @@
     <q-card-section class="q-pa-lg">
       <div class="row no-wrap items-center q-col-gutter-sm">
         <div class="text-subtitle1 col">
-          {{ question.questionPosition + 1 }}. {{ $t(question.questionKey) }}
+          {{ position }}. {{ $t(question.questionKey) }}
         </div>
       </div>
       <div class="text-grey-6 q-mt-xs">
@@ -48,6 +48,10 @@ export default {
   props: {
     question: {
       type: Object as () => Question,
+      required: true,
+    },
+    position: {
+      type: Number,
       required: true,
     },
   },
