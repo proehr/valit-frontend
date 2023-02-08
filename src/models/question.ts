@@ -6,6 +6,7 @@ export interface Question {
   questionType: QuestionType;
   sectionNumber: number;
   choices?: Choice[] | null | undefined;
+  visualizationType?: VisualizationType | null | undefined;
 }
 
 export interface Answer {
@@ -19,8 +20,8 @@ export interface Choice {
 }
 
 export const QUESTION_TYPE = {
-  SCALE: "SCALE",
   TEXT: "TEXT",
+  CHOICE: "CHOICE",
 } as const;
 
 export type QuestionType = typeof QUESTION_TYPE[keyof typeof QUESTION_TYPE];
@@ -29,3 +30,12 @@ export interface SingleQuestion {
   question: string;
   answer: string;
 }
+
+export const VISUALIZATION_TYPE = {
+  SCALE: "SCALE",
+  PIE: "PIE",
+  BAR: "BAR",
+} as const;
+
+export type VisualizationType =
+  typeof VISUALIZATION_TYPE[keyof typeof VISUALIZATION_TYPE];

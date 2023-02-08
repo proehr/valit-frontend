@@ -95,6 +95,7 @@ import { QrcodeStream } from "vue3-qrcode-reader";
 import { useRouter } from "vue-router";
 import axios from "axios";
 import { useStudentStore } from "src/stores/student";
+import { ShortEvaluation } from "src/models/evaluation";
 
 export default {
   name: "StudentLogin",
@@ -118,28 +119,21 @@ export default {
   },
 
   methods: {
-    connect: function () {
-      console.log("code:", this.code);
-      if (this.code === "" || this.code === null) {
-        this.codeError = true;
-        return;
-      }
-      const store = useStudentStore();
-
+    fetchEvaluation(shortCode: string) {
       const config = {
         headers: {
-          Authorization: `Bearer ${store.token}`,
+          Authorization: `Bearer ${this.store.token}`,
         },
       };
-
       axios
         .get(
-          `http://localhost:8080/api/evaluations/${this.code}/questions`,
+          `http://localhost:8080/api/evaluations/${shortCode}/questions`,
           config
         )
         .then((response) => {
-          this.store.setShortCode(this.code);
-          this.router.push(`live/${this.code}/feedback`);
+          this.store.setShortCode(shortCode);
+          this.store.setCurrentEvaluation(response.data as ShortEvaluation);
+          this.router.push(`live/${shortCode}/feedback`);
         })
         .catch((error) => {
           console.log(error);
@@ -147,9 +141,34 @@ export default {
             message: this.$t("error.shortCode"),
             color: "red-7",
           });
+        })
+        .finally(() => {
+          const data = {
+            messageType: "NEW_PARTICIPANT",
+          };
+          axios
+            .post(`http://localhost:8080/live/${shortCode}`, data, config)
+            .then((response) => {
+              console.log(response);
+            })
+            .catch((error) => {
+              console.log(error);
+              this.$q.notify({
+                message: this.$t("error.shortCode"),
+                color: "red-7",
+              });
+            });
         });
     },
+    connect: function () {
+      console.log("code:", this.code);
+      if (this.code === "" || this.code === null) {
+        this.codeError = true;
+        return;
+      }
 
+      this.fetchEvaluation(this.code);
+    },
     turnCameraOn() {
       this.loadingCamera = true;
       this.camera = "auto";
@@ -169,7 +188,7 @@ export default {
     async onDecode(decodedString: string) {
       this.qrResult = decodedString;
       this.turnCameraOff();
-      this.code = decodedString;
+      this.fetchEvaluation(this.qrResult);
     },
 
     async onInit(promise: any) {

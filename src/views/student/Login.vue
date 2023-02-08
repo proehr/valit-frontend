@@ -9,6 +9,7 @@ import axios from "axios";
 import { useStudentStore } from "../../stores/student";
 import Login from "../../components/student/Login.vue";
 import BackgroundLayout from "../../components/student/layout/BackgroundLayout.vue";
+import { v4 as uuidv4 } from "uuid";
 
 export default {
   components: { Login, BackgroundLayout },
@@ -20,39 +21,45 @@ export default {
   },
   methods: {
     loginStudent() {
-      axios.get("https://api.ipify.org?format=json").then((response) => {
-        const studentIP = response.data.ip;
-        const data = {
-          username: studentIP,
-          password: "",
-          accountType: "STUDENT",
-        };
+      const studentIdRaw = localStorage.getItem("studentId");
+      let studentId: string | null = null;
+      if (!studentIdRaw) {
+        studentId = uuidv4();
+        localStorage.setItem("studentId", studentId);
+      } else {
+        studentId = studentIdRaw;
+      }
 
-        axios
-          .post("http://localhost:8080/api/auth/register", data)
-          .catch((error) => {
-            if (error.response.data.message === "errorEmailTaken")
-              console.log("User already exists");
-          })
-          .finally(() => {
-            const data = {
-              username: studentIP,
-              password: "",
-            };
-            axios
-              .post("http://localhost:8080/api/auth/signin-as-student", data)
-              .then((response) => {
-                this.store.setStudentToken(response.data.token);
-              })
-              .catch((error) => {
-                console.log(error);
-                this.$q.notify({
-                  message: error.message,
-                  color: "red-7",
-                });
+      const data = {
+        username: studentId,
+        password: "",
+        accountType: "STUDENT",
+      };
+
+      axios
+        .post("http://localhost:8080/api/auth/register", data)
+        .catch((error) => {
+          if (error.response.data.message === "errorEmailTaken")
+            console.log("User already exists");
+        })
+        .finally(() => {
+          const data = {
+            username: studentId,
+            password: "",
+          };
+          axios
+            .post("http://localhost:8080/api/auth/signin-as-student", data)
+            .then((response) => {
+              this.store.setStudentToken(response.data.token as string);
+            })
+            .catch((error) => {
+              console.log(error);
+              this.$q.notify({
+                message: error.message,
+                color: "red-7",
               });
-          });
-      });
+            });
+        });
     },
   },
   created() {
