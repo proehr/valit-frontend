@@ -1,6 +1,6 @@
 <template>
   <template v-if="!isLoading">
-    <div class="text-h6">{{ sectionHeadline }}</div>
+    <div class="text-h6 q-mb-lg">{{ sectionHeadline }}</div>
     <div v-for="question in questions">
       <div
         v-if="
@@ -19,7 +19,7 @@
             question.visualizationType === 'SCALE' &&
             question.sectionNumber + 1 == currentPage
           "
-          class="row full-width q-my-xl"
+          class="row full-width q-mb-xl"
         >
           <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
             <div class="text-subtitle1">
@@ -117,6 +117,11 @@ export default {
       currentPage: 1,
       isLoading: true,
     };
+  },
+  watch: {
+    currentPage(newPage, oldPage) {
+      if (newPage != oldPage) window.scrollTo(0, 0);
+    },
   },
   computed: {
     sectionHeadline() {

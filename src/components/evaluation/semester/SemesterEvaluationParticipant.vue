@@ -40,7 +40,7 @@
       <q-spinner-pie color="secondary" size="6em" />
     </div>
     <template v-else>
-      <div class="q-mt-md q-gutter-y-xl">
+      <div class="q-pt-lg q-gutter-y-xl">
         <div v-for="question in questions">
           <div
             v-if="
@@ -141,6 +141,9 @@ export default {
           this.participants.findIndex((x) => x === newParticipant) + 1;
         this.getParticipantAnswers(newParticipant);
       }
+    },
+    currentPage(newPage, oldPage) {
+      if (newPage != oldPage) window.scrollTo(0, 0);
     },
   },
   computed: {

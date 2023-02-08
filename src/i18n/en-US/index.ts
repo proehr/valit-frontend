@@ -137,7 +137,13 @@ export default {
     title: "Evaluation CW",
     showAll: "Show all answers",
     editTitle: "Edit Title",
-    studentsLabel: "Students"
+    studentsLabel: "Students",
+    headlines: {
+      generalCourseQuestions: "General course questions",
+      courseTopics: "Topics covered in this course",
+      teacherFeedback: "Lecturer feedback",
+      studentProfile: "Student profile",
+    }
   },
 
   recurrent: {

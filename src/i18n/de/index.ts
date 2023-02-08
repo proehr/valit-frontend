@@ -137,7 +137,13 @@ export default {
     title: "Evaluation KW",
     showAll: "Alle Antworten anzeigen",
     editTitle: "Titel bearbeiten",
-    studentsLabel: "Studenten"
+    studentsLabel: "Studenten",
+    headlines: {
+      generalCourseQuestions: "Allgemeine Fragen",
+      courseTopics: "Themen des Kurses",
+      teacherFeedback: "Lehrenden Feedback",
+      studentProfile: "Studentenprofil",
+    }
   },
 
   recurrent: {
