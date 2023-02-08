@@ -137,6 +137,7 @@ export default {
       image: ref(null),
       isLoading: false,
       password: "",
+      avatar: "",
       isPwd: true,
     };
   },
@@ -208,6 +209,10 @@ export default {
       console.log(data);
     },
     updateFile: function () {
+      debugger;
+      let postData = JSON.stringify(this.image);
+      let formData = new FormData();
+      formData.append("postData", postData);
       if (this.image) this.userModel.picture = URL.createObjectURL(this.image);
     },
     onRejected: function () {},
