@@ -5,7 +5,7 @@
       title="Media Programming"
       secondaryButtonIcon="r_picture_in_picture"
       secondaryButtonTooltip="Open in Picture-in-Picture"
-      primaryButtonTitle="Show QR Code"
+      :primaryButtonTitle="$t('liveFeedbackShowQR')"
       @secondaryActionClick="handlePiPRequest"
       @primaryActionClick="showQRCode"
     >
@@ -17,7 +17,7 @@
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
-            {{ users.length }}/20 participants
+            {{ users.length }}/20 {{ $t("liveFeedbackParticipants") }}
           </div>
         </div>
       </template>
@@ -148,11 +148,11 @@ export default {
     openWebSocketConnection() {
       this.webSocket = new WebSocket(SOCKET_URL);
       this.client = Stomp.over(this.webSocket);
-      this.client.connect({}, (frame) => {
+      this.client.connect({}, (frame: string) => {
         if (!this.client) return;
         console.log("Connected: " + frame);
         //TODO: use correct shortCode for this
-        this.client.subscribe("/queue/CvvmJ", (message) => {
+        this.client.subscribe("/queue/CvvmJ", (message: { body: string }) => {
           console.log(message);
           if (message.body) {
             this.processMessageBody(JSON.parse(message.body));

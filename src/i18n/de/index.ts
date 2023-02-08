@@ -27,7 +27,7 @@ export default {
   mycourseSearch: "Kurs suchen",
   mycourseDegree: "Abschluss",
   mycourseSemester: "Semester",
-  mycoursesEditCourse: "Editieren",
+  mycoursesEditCourse: "Name Editieren",
   mycoursesDeleteCourse: "Löschen",
 
   error: {
@@ -40,6 +40,7 @@ export default {
       404: "Nicht gefunden (404)",
       500: "Interner Server Fehler (500)",
     },
+    shortCode: "Fehler bei Eingabe des Codes"
   },
 
   form: {
@@ -59,22 +60,35 @@ export default {
   profileEdit: "Ändern",
   profileRemove: "Entfernen",
   profileSave: "Speichern",
-  gaugeCourseRating: "Kurs Bewertung",
+  gaugeCourseRating: "Kursbewertung",
   gaugeCourseRatingText: "der Studierenden sind mit Ihrem Unterricht zufrieden",
   lineNrDialIns: "Anzahl der Einwahlen",
-  semesterCourseRating: "Kurs Bewertung",
+  semesterCourseRating: "Kursbewertung",
   semesterStudentAttendance: "Anwesenheit der Studierenden",
   semesterStudentAttendanceText:
-    "der eingeschriebenen Studenten besuchten regelmäßig den Kurs",
+    "der eingeschriebenen Studierenden besuchten regelmäßig den Kurs",
   semesterSuggestions: "Vorschläge für Verbesserungen",
+  liveFeedbackParticipants: "Teilnehmer",
+  liveFeedbackShowQR: "Zeige QR Code",
+  studentFeedbackTitle: "Studierenden Feedback",
+  studentFeedbackSpeed: "Geschwindigkeit der Vorlesung",
+  studentFeedbackAudible: "Akustische Verständlichkeit",
+  surveyLiveTitle: "Umfrage",
+  courseDetailRecurrent: "Regelmäßige Evaluationen",
+  liveFeedbackGoToLive: "Zur Live Ansicht",
+  liveFeedbackShowDetails: "Details anzeigen",
+  liveFeedbackTableName: "Name",
+  liveFeedbackTableNr: "Anzahl der Teilnehmer",
+  liveFeedbackTableDate: "Datum",
+  liveFeedbackTableRating: "Bewertung",
   participantSelect: "Teilnehmer",
 
-  choices: {
-    very_bad: "Sehr schlecht",
+  choice: {
+    veryBad: "Sehr schlecht",
     bad: "Schlecht",
     neutral: "Neutral",
     good: "Gut",
-    very_good: "Sehr gut"
+    veryGood: "Sehr gut"
   },
 
   evaluation: {

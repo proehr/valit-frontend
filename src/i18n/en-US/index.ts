@@ -2,7 +2,7 @@ export default {
   loginSignIn: "Sign in to your Account",
   loginSignUp: "Don't have an account?",
   loginSignUpClick: "Sign up here",
-  loginRememberme: "Remember Me",
+  loginRememberme: "Remember me",
   register: "Register",
   title: "Title",
   firstName: "First name",
@@ -25,7 +25,7 @@ export default {
   mycourseSearch: "Search Course",
   mycourseDegree: "Degree",
   mycourseSemester: "Semester",
-  mycoursesEditCourse: "Edit Course",
+  mycoursesEditCourse: "Edit Course Name",
   mycoursesDeleteCourse: "Delete Course",
 
   error: {
@@ -38,13 +38,14 @@ export default {
       404: "Not found (404)",
       500: "Internal server error (500)",
     },
+    shortCode: "Error while entering short code"
   },
 
   form: {
-    required: "required",
-    email: "invalid email address",
-    minLength: "field must be at least 6 characters long",
-    passwordMatch: "passwords do not match",
+    required: "Required",
+    email: "Invalid email address",
+    minLength: "Field must be at least 6 characters long",
+    passwordMatch: "Passwords do not match",
   },
 
   profileProfile: "Profil",
@@ -65,14 +66,30 @@ export default {
   semesterStudentAttendanceText:
     "of the registered students attended the course regularly",
   semesterSuggestions: "Suggestions for improvement",
+  liveFeedbackParticipants: "Participants",
+  liveFeedbackShowQR: "Show QR Code",
+  studentFeedbackTitle: "Student Feedback",
+  studentFeedbackSpeed: "Speed of lecture",
+  studentFeedbackAudible: "Audible comprehensibility",
+  surveyLiveTitle: "Survey",
+  courseDetailRecurrent: "Recurrent Evaluations",
+  liveFeedbackGoToLive: "Go to Live",
+  liveFeedbackShowDetails: "Show Details",
+  liveFeedbackTableName: "Name",
+  liveFeedbackTableNr: "Number of participants",
+  liveFeedbackTableDate: "Date",
+  liveFeedbackTableRating: "Rating",
+
+
+
   participantSelect: "Participant",
 
-  choices: {
-    very_bad: "Very bad",
+  choice: {
+    veryBad: "Very bad",
     bad: "Bad",
     neutral: "Neutral",
     good: "Good",
-    very_good: "Very good"
+    veryGood: "Very good"
   },
 
   evaluation: {

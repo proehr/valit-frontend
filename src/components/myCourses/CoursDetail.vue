@@ -2,8 +2,8 @@
   <template v-if="!isLoading">
     <HeaderLayout
       v-if="Object.keys(course).length > 0"
-      secondaryButtonTitle="Go to live"
-      primaryButtonTitle="Edit Course"
+      :secondaryButtonTitle="$t('liveFeedbackGoToLive')"
+      :primaryButtonTitle="$t('mycoursesEditCourse')"
       :title="course.name"
       @primaryActionClick="showEditCourse = true"
       @secondaryActionClick="$router.push('/dashboard/live-feedback')"
@@ -17,7 +17,7 @@
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
-            {{ course.studentCount }} participants
+            {{ course.studentCount }} {{ $t('liveFeedbackParticipants') }}
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_school" color="grey-5" class="q-mr-sm" />

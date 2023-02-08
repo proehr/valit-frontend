@@ -17,3 +17,9 @@ export const EVALUATION_TYPE = {
 
 export type EvaluationType =
   typeof EVALUATION_TYPE[keyof typeof EVALUATION_TYPE];
+
+export interface ShortEvaluation {
+  endTimeOfLiveFeature: string;
+  evaluationType: EvaluationType;
+  questions: Question[];
+}

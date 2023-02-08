@@ -2,12 +2,12 @@
   <q-card class="full-height q-pa-xs">
     <!-- header -->
     <q-card-section>
-      <div class="text-subtitle1">Student Feedback</div>
+      <div class="text-subtitle1">{{ $t('studentFeedbackTitle') }}</div>
     </q-card-section>
 
     <!-- Speed -->
     <q-card-section>
-      <div class="text-weight-medium q-mb-md">Speed of lecture</div>
+      <div class="text-weight-medium q-mb-md">{{ $t('studentFeedbackSpeed') }}</div>
       <BarChart
         :userAmount="userAmount"
         :negative="negativeSpeed"
@@ -18,7 +18,7 @@
 
     <!-- Audio -->
     <q-card-section>
-      <div class="text-weight-medium q-mb-md">Audible comprehensibility</div>
+      <div class="text-weight-medium q-mb-md">{{ $t('studentFeedbackAudible') }}</div>
       <BarChart
         :userAmount="userAmount"
         :negative="negativeAudio"
