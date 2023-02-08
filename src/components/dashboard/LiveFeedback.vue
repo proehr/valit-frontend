@@ -17,7 +17,7 @@
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_group" color="grey-5" class="q-mr-sm" />
-            10/20 {{ $t('liveFeedbackParticipants') }}
+            10/20 {{ $t("participantNumber") }}
           </div>
         </div>
       </template>

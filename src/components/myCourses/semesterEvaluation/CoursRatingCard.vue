@@ -94,6 +94,9 @@ export default {
             style: {
               fontSize: "10px",
             },
+            formatter: function (val: number) {
+              return val.toFixed(0);
+            },
           },
         },
       };

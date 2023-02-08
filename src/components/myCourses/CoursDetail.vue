@@ -17,7 +17,7 @@
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_group" color="grey-5" class="q-mr-sm" />
-            {{ course.studentCount }} {{ $t("liveFeedbackParticipants") }}
+            {{ course.studentCount }} {{ $t("participantNumber") }}
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_school" color="grey-5" class="q-mr-sm" />
@@ -33,7 +33,11 @@
     <div class="row justify-between items-baseline">
       <div class="q-my-md text-subtitle1">Semesterevaluation</div>
       <div
-        v-if="semesterEvaluation && Object.keys(semesterEvaluation).length > 0"
+        v-if="
+          semesterEvaluation &&
+          Object.keys(semesterEvaluation).length > 0 &&
+          semesterEvaluation.questions[0].answers.length > 0
+        "
         class="q-my-md text-body2 cursor-pointer"
         @click="goToSemesterEvaluation"
       >
@@ -41,7 +45,11 @@
       </div>
     </div>
     <template
-      v-if="semesterEvaluation && Object.keys(semesterEvaluation).length > 0"
+      v-if="
+        semesterEvaluation &&
+        Object.keys(semesterEvaluation).length > 0 &&
+        semesterEvaluation.questions[0].answers.length > 0
+      "
     >
       <div class="row q-col-gutter-md">
         <div class="col-xs-12 col-sm">
@@ -87,6 +95,7 @@
 </template>
 
 <script lang="ts">
+import moment from "moment";
 import type { QTableProps } from "quasar";
 import HeaderLayout from "../../components/layout/HeaderLayout.vue";
 import CoursRatingCard from "./semesterEvaluation/CoursRatingCard.vue";
@@ -223,7 +232,7 @@ export default {
         {
           name: "name",
           label: "Name",
-          field: (row: Evaluation) => row.title, // row.name
+          field: (row: Evaluation) => this.formatEvaluationTitle(row), // row.name
           align: "left",
           headerStyle: "font-weight: 700",
           style: "max-width: 300px; min-width: 300px; font-weight: 600",
@@ -259,6 +268,11 @@ export default {
       this.$router.push(
         `${this.$route.path}/semesterevaluation/${this.semesterEvaluation.id}`
       );
+    },
+    formatEvaluationTitle(row: Evaluation) {
+      return row.title
+        ? row.title
+        : `${this.$t("evaluation.title")} ${moment(row.date).format("w")}`;
     },
     formatWeekday(weekday: string) {
       return formatWeekday(weekday as Weekday);
