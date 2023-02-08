@@ -148,7 +148,7 @@ export default {
     openWebSocketConnection() {
       this.webSocket = new WebSocket(SOCKET_URL);
       this.client = Stomp.over(this.webSocket);
-      this.client.connect({}, (frame: string) => {
+      this.client.connect({}, (frame: Stomp.Frame | undefined) => {
         if (!this.client) return;
         console.log("Connected: " + frame);
         //TODO: use correct shortCode for this
