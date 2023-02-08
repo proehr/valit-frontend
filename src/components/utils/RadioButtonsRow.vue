@@ -2,7 +2,7 @@
   <q-card class="q-pb-lg full-width">
     <q-card-section class="q-pt-lg q-px-lg">
       <div class="text-subtitle1">
-        {{ question.questionKey }}
+        {{ question.questionPosition + 1 }}. {{ $t(question.questionKey) }}
       </div>
     </q-card-section>
     <div

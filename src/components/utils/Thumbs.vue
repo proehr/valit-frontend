@@ -1,10 +1,14 @@
 <template>
   <q-card class="q-pb-lg full-width">
     <q-card-section class="q-pt-lg q-px-lg">
-      <div class="text-subtitle1">{{ question.questionKey }}</div>
+      <div class="text-subtitle1">
+        {{ question.questionPosition + 1 }}. {{ $t(question.questionKey) }}
+      </div>
     </q-card-section>
-    <q-card-section class="row justify-center q-gutter-x-xl">
-      <div class="flex-center flex">
+    <q-card-section
+      class="thumb-container row justify-start q-col-gutter-x-xl q-gutter-y-md"
+    >
+      <div class="flex-center flex q-mr-xl">
         <div
           class="thumb-icon q-mr-md flex items-center justify-center bg-grey-1 row"
           :class="{ 'yes-icon': question.answers[0].value == 0 }"
@@ -67,6 +71,11 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+@media (min-width: 384px) {
+  .thumb-container {
+    justify-content: center;
+  }
+}
 .thumb-icon {
   width: 64px;
   height: 64px;

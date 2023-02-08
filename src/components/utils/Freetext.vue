@@ -3,20 +3,11 @@
     <q-card-section class="q-pa-lg">
       <div class="row no-wrap items-center q-col-gutter-sm">
         <div class="text-subtitle1 col">
-          {{ question.questionKey }}
-        </div>
-        <q-space />
-        <div>
-          <SecondaryButton
-            v-close-popup
-            label="Show all"
-            class="q-mr-xs float-right"
-            @Click="showAllEvaluationModal = true"
-          />
+          {{ question.questionPosition + 1 }}. {{ $t(question.questionKey) }}
         </div>
       </div>
       <div class="text-grey-6 q-mt-xs">
-        {{ $t("evaluation.answersNumber") }}
+        {{ $t("evaluation.answersNumbers", question.answers.length) }}
       </div>
     </q-card-section>
 
@@ -27,6 +18,14 @@
       <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">
         {{ answer.value }}
       </div>
+    </q-card-section>
+    <q-card-section class="flex-center flex q-mt-xs q-pb-sm">
+      <SecondaryButton
+        v-close-popup
+        :label="$t('evaluation.showAll')"
+        class="q-mr-xs"
+        @Click="showAllEvaluationModal = true"
+      />
     </q-card-section>
   </q-card>
 

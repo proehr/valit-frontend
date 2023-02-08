@@ -29,7 +29,7 @@
                 backgroundColor: badgeColor(label),
               }"
             />
-            {{ label }}
+            {{ $t(label) }}
           </div>
           <span class="text-weight-bold q-ml-lg">{{ data[index] }}</span>
         </div>
@@ -63,7 +63,7 @@ export default {
         ? "rgba(68, 75, 243, 1)"
         : label === "choice.female"
         ? "rgba(144, 65, 217, 1)"
-        : label === "very_good"
+        : label === "choice.diverse"
         ? "rgba(13, 193, 139, 1)"
         : label === "choice.notSpecified"
         ? "rgba(101, 235, 171, 1)"
@@ -90,6 +90,16 @@ export default {
           pie: {
             donut: {
               size: "76%",
+            },
+          },
+        },
+        tooltip: {
+          y: {
+            formatter: function (val: any) {
+              return val;
+            },
+            title: {
+              formatter: (label: any) => `${this.$t(label)}: `,
             },
           },
         },
@@ -144,7 +154,7 @@ export default {
         .sort((a: Choice, b: Choice) => {
           return a.choiceValue - b.choiceValue;
         })
-        .map((a: Choice) => this.$t(a.choiceKey));
+        .map((a: Choice) => a.choiceKey);
     },
   },
 };

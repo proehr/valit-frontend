@@ -42,12 +42,14 @@
         <div v-if="question.questionType === 'TEXT'">
           <FreetextSingle :question="question" />
         </div>
-        <q-card v-else-if="question.questionType === 'SCALE'">
-          <RadioButtonsRow :question="question" />
-        </q-card>
-        <q-card v-else-if="question.questionType === 'thumbs'">
-          <Thumbs :question="question" />
-        </q-card>
+        <template v-if="question.questionType === 'CHOICE'">
+          <q-card v-if="question.visualizationType === 'SCALE'">
+            <RadioButtonsRow :question="question" />
+          </q-card>
+          <q-card v-else-if="question.visualizationType === 'PIE'">
+            <Thumbs :question="question" />
+          </q-card>
+        </template>
       </div>
     </div>
   </template>

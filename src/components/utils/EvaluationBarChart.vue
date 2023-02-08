@@ -141,6 +141,9 @@ export default {
             style: {
               fontSize: "12px",
             },
+            formatter: function (val: number) {
+              return val.toFixed(0);
+            },
           },
         },
       };

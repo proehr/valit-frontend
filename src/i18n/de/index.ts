@@ -67,7 +67,7 @@ export default {
   semesterStudentAttendanceText:
     "der eingeschriebenen Studierenden besuchten regelmäßig den Kurs",
   semesterSuggestions: "Vorschläge für Verbesserungen",
-  liveFeedbackParticipants: "Teilnehmer",
+  participantNumber: "Teilnehmer",
   liveFeedbackShowQR: "Zeige QR Code",
   studentFeedbackTitle: "Studierenden Feedback",
   studentFeedbackSpeed: "Geschwindigkeit der Vorlesung",
@@ -87,10 +87,22 @@ export default {
     bad: "Schlecht",
     neutral: "Neutral",
     good: "Gut",
-    veryGood: "Sehr gut"
+    yes: "Ja",
+    no: "Nein",
   },
 
   evaluation: {
-    answersNumbers: "0 Antworten | 1 Antwort | {count} Antworten"
+    answersNumbers: "0 Antworten | 1 Antwort | {count} Antworten",
+    title: "Evaluation KW",
+    showAll: "Alle Antworten anzeigen",
+    editTitle: "Titel bearbeiten"
+  },
+
+  recurrent: {
+    likedCourseToday: "Wie hat dir der Kurs heute gefallen?",
+    likeOrNotLike: "Was hat dir gefallen und was hat dir nicht gefallen?",
+    learnedToday: "Was hast du heute gelernt?",
+    suggestionsImprovement: "Hast du irgendwelche Verbesserungsvorschläge?",
+    spendFreetime: "Bist du motiviert dich in deiner Freizeit mit dem heutigen Thema zu beschäftigen?",
   }
 };

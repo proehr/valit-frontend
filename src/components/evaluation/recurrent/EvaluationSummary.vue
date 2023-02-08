@@ -4,40 +4,44 @@
       <div v-if="question.questionType === 'TEXT'">
         <Freetext :question="question" />
       </div>
-      <q-card
-        v-else-if="question.questionType === 'SCALE'"
-        class="row full-width q-my-xl"
-      >
-        <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
-          <div class="text-subtitle1">
-            {{ question.questionKey }}
-          </div>
-          <div class="text-grey-6 q-mt-xs">
-            {{ $t("evaluation.answersNumber") }}
-          </div>
-        </q-card-section>
-        <EvaluationBarChart
-          :choices="(question.choices as Choice[])"
-          :data="mergeAnswers(question.answers)"
-        />
-      </q-card>
-      <q-card
-        v-else-if="question.questionType === 'SCALE'"
-        class="row full-width"
-      >
-        <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
-          <div class="text-subtitle1">
-            {{ question.questionKey }}
-          </div>
-          <div class="text-grey-6 q-mt-xs">
-            {{ $t("evaluation.answersNumber") }}
-          </div>
-        </q-card-section>
-        <EvaluationPieChart
-          :choices="(question.choices as Choice[])"
-          :data="mergeAnswers(question.answers)"
-        />
-      </q-card>
+      <template v-else-if="question.questionType === 'CHOICE'">
+        <q-card
+          v-if="question.visualizationType === 'SCALE'"
+          class="row full-width q-my-xl"
+        >
+          <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
+            <div class="text-subtitle1">
+              {{ question.questionPosition + 1 }}.
+              {{ $t(question.questionKey) }}
+            </div>
+            <div class="text-grey-6 q-mt-xs">
+              {{ $t("evaluation.answersNumbers", question.answers.length) }}
+            </div>
+          </q-card-section>
+          <EvaluationBarChart
+            :choices="(question.choices as Choice[])"
+            :data="mergeAnswers(question.answers)"
+          />
+        </q-card>
+        <q-card
+          v-else-if="question.visualizationType === 'PIE'"
+          class="row full-width"
+        >
+          <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
+            <div class="text-subtitle1">
+              {{ question.questionPosition + 1 }}.
+              {{ $t(question.questionKey) }}
+            </div>
+            <div class="text-grey-6 q-mt-xs">
+              {{ $t("evaluation.answersNumbers", question.answers.length) }}
+            </div>
+          </q-card-section>
+          <EvaluationPieChart
+            :choices="(question.choices as Choice[])"
+            :data="mergeAnswers(question.answers)"
+          />
+        </q-card>
+      </template>
     </div>
   </template>
   <div v-else class="flex flex-center full-height q-pt-xl">

@@ -65,7 +65,7 @@ export default {
   semesterStudentAttendanceText:
     "of the registered students attended the course regularly",
   semesterSuggestions: "Suggestions for improvement",
-  liveFeedbackParticipants: "participants",
+  participantNumber: "participants",
   liveFeedbackShowQR: "Show QR Code",
   studentFeedbackTitle: "Student Feedback",
   studentFeedbackSpeed: "Speed of lecture",
@@ -85,10 +85,23 @@ export default {
     bad: "Bad",
     neutral: "Neutral",
     good: "Good",
-    veryGood: "Very good"
+    veryGood: "Very good",
+    yes: "Yes",
+    no: "No",
   },
 
   evaluation: {
-    answersNumbers: "0 answers | 1 answer | {count} answers"
+    answersNumbers: "0 answers | 1 answer | {count} answers",
+    title: "Evaluation CW",
+    showAll: "Show all answers",
+    editTitle: "Edit Title"
+
+  },
+    recurrent: {
+    likedCourseToday: "How did you like the course today?",
+    likeOrNotLike: "What did you like or not like?",
+    learnedToday: "What did you learn today?",
+    suggestionsImprovement: "Do you have any suggestions for improvements?",
+    spendFreetime: "5. Are you motivated to spend your free time on todays topic?",
   }
 };

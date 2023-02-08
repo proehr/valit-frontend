@@ -4,7 +4,7 @@
       <q-card-section class="q-px-lg">
         <div class="row no-wrap items-start">
           <div class="text-h6 col-10">
-            {{ question.questionKey }}
+            {{ question.questionPosition + 1 }}. {{ $t(question.questionKey) }}
           </div>
           <q-space />
           <q-btn
@@ -25,7 +25,7 @@
         v-for="answer in question.answers"
         class="q-py-sm q-px-lg"
       >
-        <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">
+        <div class="bg-grey-1 q-pa-md rounded-borders">
           {{ answer.value }}
         </div>
       </q-card-section>
