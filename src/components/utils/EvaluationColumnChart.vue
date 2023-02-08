@@ -25,6 +25,9 @@ export default {
       type: Array as () => number[],
       required: true,
     },
+    bothSidesNegative: {
+      type: Boolean,
+    },
   },
   data() {
     return {
@@ -46,13 +49,7 @@ export default {
             show: false,
           },
         },
-        colors: [
-          "rgba(239, 70, 70, 1)",
-          "rgba(255, 98, 98,1)",
-          "rgba(68, 75, 243, 1)",
-          "rgba(13, 193, 139, 1)",
-          "rgba(101, 235, 171, 1)",
-        ],
+        colors: this.colors,
         plotOptions: {
           bar: {
             columnWidth: "18px",
@@ -147,6 +144,24 @@ export default {
           },
         },
       };
+    },
+    colors() {
+      if (!this.bothSidesNegative) {
+        return [
+          "rgba(239, 70, 70, 1)",
+          "rgba(255, 98, 98,1)",
+          "rgba(68, 75, 243, 1)",
+          "rgba(13, 193, 139, 1)",
+          "rgba(101, 235, 171, 1)",
+        ];
+      }
+      return [
+        "rgba(239, 70, 70, 1)",
+        "rgba(255, 98, 98,1)",
+        "rgba(13, 193, 139, 1)",
+        "rgba(255, 98, 98,1)",
+        "rgba(239, 70, 70, 1)",
+      ];
     },
     choicesLabels(): string[] {
       return this.choices

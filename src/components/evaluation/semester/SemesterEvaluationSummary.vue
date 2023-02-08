@@ -31,6 +31,7 @@
             </div>
           </q-card-section>
           <EvaluationColumnChart
+            :bothSidesNegative="questions.indexOf(question) == 16"
             :choices="(question.choices as Choice[])"
             :data="mergeAnswers(question.answers)"
           />
