@@ -139,6 +139,7 @@ export default {
       password: "",
       avatar: "",
       isPwd: true,
+      imageFormData: {} as FormData
     };
   },
   mounted() {
@@ -178,12 +179,9 @@ export default {
         method: "POST",
         // mode: "no_cors",
         headers: {
-          "Content-Type": "multipart/form-data",
           Authorization: token,
         },
-        body: JSON.stringify({
-          image: this.userModel.picture,
-        }),
+        body: this.imageFormData
       });
 
       if (isUpdateError.value) {
@@ -209,10 +207,9 @@ export default {
       console.log(data);
     },
     updateFile: function () {
-      debugger;
-      let postData = JSON.stringify(this.image);
-      let formData = new FormData();
-      formData.append("postData", postData);
+      console.log(this.image);
+      this.imageFormData = new FormData();
+      this.imageFormData.append("image", this.image);
       if (this.image) this.userModel.picture = URL.createObjectURL(this.image);
     },
     onRejected: function () {},
