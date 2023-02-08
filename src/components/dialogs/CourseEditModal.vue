@@ -69,7 +69,7 @@
             <div class="col-md-5 col-xs-12">
               <q-input
                 outlined
-                v-model="selectCourse.degree"
+                v-model="selectCourse.program"
                 label="Program"
                 dense
               />
@@ -89,7 +89,7 @@
                 outlined
                 label="Semester"
                 v-model="selectCourse.semester.semesterName"
-                :options="semesterDropdown"
+                             :options="semesterDropdown" 
               />
             </div>
             <div class="col-md-4 col-sm-5 col-xs-12">
@@ -129,7 +129,8 @@
                       transition-show="scale"
                       transition-hide="scale"
                     >
-                      <q-date v-model="selectCourse.date">
+                      <q-date v-model="selectCourse.finalEvaluationDate">
+                        {{ parsedDate }}
                         <div class="row items-center justify-end">
                           <q-btn
                             flat
@@ -180,47 +181,51 @@ import {
 } from "quasar";
 import { store } from "quasar/wrappers";
 import { useUserStore } from "../../stores/user";
+import moment from "moment";
 export default {
   components: { SecondaryButton },
   data() {
     return {
       user: { token: "" },
-      name: "",
-      day: "",
-      dayDropdown: [
-      "MONDAY",
+      // name: "",
+      // day: "",
+       dayDropdown: [
+       "MONDAY",
         "TUESDAY",
         "WEDENSDAY",
         "THURSDAY",
         "FRIDAY",
         "SATURDAY",
         "SUNDAY",
-      ],
-      timeFrom: "",
-      timeTo: "",
-      cycle: "",
-      cycleDropdown: ["WEEKLY", "BI-WEEKLY", "MONTHLY"],
-      program: "",
-      degree: "",
+       ],
+      // timeFrom: "",
+      // timeTo: "",
+      // cycle: "",
+       cycleDropdown:["WEEKLY", "BIWEEKLY", "MONTHLY"],
+      // program: "",
+      // degree: "",
       degreeDropdown: ["Bachelor", "Master"],
-      semester: "",
-      semesterDropdown: ["WiSe 2022/23", "SoSe 2023"],
-      participants: "",
-      date: "",
+      // semester: "",
+       semesterDropdown: ["WiSe 2022/23", "SoSe 2023"],
+      // participants: "",
+      // date: "",
+       finalEvaluationDate:new Date(),
+     
     };
   },
   props: {
     value: {
       type: Boolean,
     },
-    courseId: {
-      type: Boolean,
-    },
+   
     selectCourse: null,
   },
   computed: {
     isCreateMode() {
-      return this.courseId === undefined;
+      
+    },
+    parsedDate() {
+      return moment(this.selectCourse.finalEvaluationDate, 'YYYY/MM/DD').format('YYYY-MM-DD');
     },
   },
   async mounted() {
@@ -231,13 +236,15 @@ export default {
     this.$data.user = store.user;
     console.log("selectCourse : ", JSON.stringify(this.selectCourse));
   },
+  
   methods: {
     update: async function (evt: { target: any }) {
       const body = JSON.stringify({
         ...this.selectCourse,
         semester: this.selectCourse.semester.semesterId,
-        dayOfWeek: new Date(),
+        finalEvaluationDate:new Date(),
       });
+      console.log("date", this.selectCourse);
       console.log("body : ", body);
       await useFetch<Course>(
         "http://localhost:8080/api/courses/" + this.selectCourse.id,
@@ -251,7 +258,7 @@ export default {
         }
       ).then(() => {
         console.log("upadted");
-       
+
       });
     },
     closeDialog() {

@@ -110,7 +110,6 @@ import { ref } from "vue";
 import HeaderLayout from "../layout/HeaderLayout.vue";
 import EditCreateCourse from "../dialogs/CourseEditModal.vue";
 import CourseAddModal from "../dialogs/CourseAddModal.vue";
-
 import { useFetch } from "src/hooks/useFetch";
 import { filter } from "compression";
 import { useUserStore } from "../../stores/user";

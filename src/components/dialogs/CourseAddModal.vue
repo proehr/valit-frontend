@@ -10,7 +10,8 @@
         spellcheck="false"
       >
         <q-card-section class="courseName q-px-lg">
-          <q-input v-model="name" Label="name" />
+          <q-input v-model="name" Label="name" 
+           />
         </q-card-section>
         <!-- Time -->
         <q-card-section class="full-width q-px-lg">
@@ -26,6 +27,7 @@
                 label="Day"
                 v-model="weekday"
                 :options="dayDropdown"
+                
               />
             </div>
             <div class="flex row col-md-4 col-xs-12">
@@ -37,6 +39,7 @@
                   mask="time"
                   v-model="timeStart"
                   :rules="['time']"
+                 
                 />
               </div>
               <div class="q-mt-sm text-bold q-px-sm">to</div>
@@ -48,6 +51,7 @@
                   mask="time"
                   v-model="timeEnd"
                   :rules="['time']"
+                
                 />
               </div>
             </div>
@@ -58,6 +62,7 @@
                 label="Cycle"
                 v-model="interval"
                 :options="cycleDropdown"
+               
               />
             </div>
           </div>
@@ -67,7 +72,7 @@
           <div class="text-subtitle1 q-mb-md">Details</div>
           <div class="row justify-between q-col-gutter-md">
             <div class="col-md-5 col-xs-12">
-              <q-input outlined v-model="degree" label="Program" dense />
+              <q-input outlined v-model="program" label="Program" dense  />
             </div>
             <div class="col-md-3 col-sm-5 col-xs-12">
               <q-select
@@ -76,6 +81,7 @@
                 label="Degree"
                 v-model="degree"
                 :options="degreeDropdown"
+               
               />
             </div>
             <div
@@ -87,6 +93,7 @@
                 outlined
                 v-model="semesterId"
                 :options="semesterDropdown"
+            
               />
             </div>
             <div class="col-md-4 col-sm-5 col-xs-12">
@@ -95,6 +102,7 @@
                 outlined
                 label="Participants"
                 v-model="studentCount"
+            
               />
             </div>
           </div>
@@ -118,6 +126,7 @@
                 mask="date"
                 v-model="finalEvaluationDate"
                 :rules="['date']"
+                
               >
                 <template v-slot:append>
                   <q-icon name="event" class="cursor-pointer">
@@ -126,7 +135,7 @@
                       transition-show="scale"
                       transition-hide="scale"
                     >
-                      <q-date v-model="date">
+                      <q-date v-model="finalEvaluationDate">
                         <div class="row items-center justify-end">
                           <q-btn
                             flat
@@ -150,7 +159,7 @@
         class="bg-grey-2 text-white q-py-md q-px-lg q-mt-xl"
       >
         <SecondaryButton v-close-popup label="Cancel" class="q-mr-xs" />
-        <q-btn no-caps label="Save" color="primary" @click="update" />
+        <q-btn no-caps label="Save" color="primary" @click="add" />
       </q-card-actions>
     </q-card>
   </q-dialog>
@@ -159,6 +168,7 @@
 <script lang="ts">
 import { Course, Semester } from "src/models/course";
 import SecondaryButton from "../utils/SecondaryButton.vue";
+
 import { useFetch } from "@vueuse/core";
 import {
   QDialog,
@@ -174,12 +184,18 @@ import {
   QBtn,
   QCardActions,
   date,
+useQuasar,
 } from "quasar";
-import { store } from "quasar/wrappers";
 import { useUserStore } from "../../stores/user";
+import { timeEnd } from "console";
+import { ref } from "vue";
 export default {
   components: { SecondaryButton },
+  
+
   data() {
+    
+
     return {
       user: { token: "" },
       name: "",
@@ -188,7 +204,7 @@ export default {
       timeEnd: "10:45:00",
       interval: "",
       studentCount: 0,
-      finalEvaluationDate: null,
+      finalEvaluationDate:"",
       dayDropdown: [
         "MONDAY",
         "TUESDAY",
@@ -202,7 +218,7 @@ export default {
       timeTo: "",
       cycle: "",
       weekday: "",
-      cycleDropdown: ["WEEKLY", "BI-WEEKLY", "MONTHLY"],
+      cycleDropdown: ["WEEKLY", "BIWEEKLY", "MONTHLY"],
       program: "",
       degree: "",
       semesterName: "",
@@ -214,6 +230,7 @@ export default {
       participants: "",
       date: "",
       dayOfWeek: new Date(),
+    
     };
   },
   props: {
@@ -226,7 +243,7 @@ export default {
   },
   computed: {
     isCreateMode() {
-      return this.courseId === undefined;
+     
     },
   },
   async mounted() {
@@ -257,12 +274,13 @@ export default {
         }
       });
     },
-    generateId() {
-      return Math.floor(Math.random() * (100 - 1 + 1)) + 1;
-    },
-    update: async function (evt: { target: any }) {
+    // generateId() {
+    //   return Math.floor(Math.random() * (100 - 1 + 1)) + 1;
+    // },
+
+    add: async function (evt: { target: any }) {
       let body: any = {};
-        body.id = this.generateId()
+        // body.id = this.generateId()
       if (this.name) body["name"] = this.name;
       if (this.day) body["day"] = this.day;
       if (this.timeStart) body["timeStart"] = this.timeStart;
@@ -272,25 +290,23 @@ export default {
           ? this.interval.toUpperCase()
           : this.interval;
       if (this.studentCount) body["studentCount"] = this.studentCount;
-      if (this.finalEvaluationDate)
-        body["finalEvaluationDate"] = this.finalEvaluationDate;
+      if (this.finalEvaluationDate) body["finalEvaluationDate"]=new Date();
       if (this.timeFrom) body["timeFrom"] = this.timeFrom;
       if (this.timeTo) body["timeTo"] = this.timeTo;
       if (this.cycle) body["cycle"] = this.cycle;
       if (this.program) body["program"] = this.program;
       if (this.degree) body["degree"] = this.degree;
       if (this.semesterName) body["semesterName"] = this.semesterName;
-      if (this.semesterId?.value) body["semesterId"] = this.semesterId.value as any;
+      if (this.semesterId?.value) body["semester"] = this.semesterId.value as any;
       if (this.participants) body["participants"] = this.participants;
       if (this.date) body["date"] = this.date;
       if (this.weekday)
         body["weekday"] = this.weekday
           ? this.weekday.toUpperCase
           : this.weekday;
-      if (this.semester) body["semester"] = this.semesterId;
+    //   if (this.semester) body["semester"] = this.semesterId;
       if (this.dayOfWeek) body["dayOfWeek"] = this.dayOfWeek;
       //   else body["dayOfWeek"] = new Date();
-
       console.log("body : ", body);
       await useFetch<Course>("http://localhost:8080/api/courses", {
         method: "POST",
@@ -299,8 +315,11 @@ export default {
           Authorization: `Bearer ${this.user.token}`,
         },
         body: JSON.stringify(body),
+        
       }).then(() => {
         console.log("added");
+        this.$emit("closeDialoge");
+        alert(" Success");
       });
     },
     closeDialog() {
