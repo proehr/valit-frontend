@@ -199,7 +199,7 @@ export default {
     return {
       user: { token: "" },
       name: "",
-      day: "",
+  
       timeStart: "08:45:00",
       timeEnd: "10:45:00",
       interval: "",
@@ -282,7 +282,7 @@ export default {
       let body: any = {};
         // body.id = this.generateId()
       if (this.name) body["name"] = this.name;
-      if (this.day) body["day"] = this.day;
+     
       if (this.timeStart) body["timeStart"] = this.timeStart;
       if (this.timeEnd) body["timeEnd"] = this.timeEnd;
       if (this.interval)
@@ -300,13 +300,10 @@ export default {
       if (this.semesterId?.value) body["semester"] = this.semesterId.value as any;
       if (this.participants) body["participants"] = this.participants;
       if (this.date) body["date"] = this.date;
-      if (this.weekday)
-        body["weekday"] = this.weekday
-          ? this.weekday.toUpperCase
-          : this.weekday;
+      if (this.weekday) body["weekday"] = this.weekday;
     //   if (this.semester) body["semester"] = this.semesterId;
       if (this.dayOfWeek) body["dayOfWeek"] = this.dayOfWeek;
-      //   else body["dayOfWeek"] = new Date();
+      // else body["dayOfWeek"] = new Date();
       console.log("body : ", body);
       await useFetch<Course>("http://localhost:8080/api/courses", {
         method: "POST",

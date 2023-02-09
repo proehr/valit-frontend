@@ -258,7 +258,6 @@ export default {
         }
       ).then(() => {
         console.log("upadted");
-
       });
     },
     closeDialog() {
