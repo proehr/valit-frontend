@@ -148,6 +148,7 @@ export default {
       avatar: "",
       isPwd: true,
       token: "",
+      deleted: false,
       imageByteArr: "",
       imageFormData: {} as FormData,
     };
@@ -219,7 +220,26 @@ export default {
             // password: this.password,
           }),
         });
-      if (this.imageFormData) {
+      if (this.deleted) {
+        const {
+          isError: isUpdateProfilError,
+          errorMessage: updateProfilErrormessage,
+        } = await useFetch<DataFile>("http://localhost:8080/images/", {
+          method: "DELETE",
+          // mode: "no_cors",
+          headers: {
+            Authorization: token,
+          },
+        });
+
+        if (isUpdateError.value) {
+          this.isLoading = false;
+
+          // store.setUser(data.value as User);
+          // console.log(store.user);
+          return;
+        }
+      } else {
         const {
           isError: isUpdateProfilError,
           errorMessage: updateProfilErrormessage,
@@ -259,6 +279,7 @@ export default {
       console.log(this.image);
       this.imageFormData = new FormData();
       if (this.image) {
+        this.deleted = false;
         this.imageFormData.append("image", this.image);
         this.uploadedPic = URL.createObjectURL(this.image);
       }
@@ -266,8 +287,8 @@ export default {
     onRejected: function () {},
     deleteImage: function () {
       this.image = null;
-      this.imageFormData = new FormData();
       this.imageByteArr = "";
+      this.deleted = true;
     },
   },
 };
