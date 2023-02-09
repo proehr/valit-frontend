@@ -207,7 +207,6 @@ export default {
       const { isError: isUpdateError, errorMessage: updateErrormessage } =
         await useFetch<User>("http://localhost:8080/api/lecturer", {
           method: "POST",
-          // mode: "no_cors",
           headers: {
             "Content-Type": "application/json",
             Authorization: token,
@@ -226,7 +225,6 @@ export default {
           errorMessage: updateProfilErrormessage,
         } = await useFetch<DataFile>("http://localhost:8080/images/", {
           method: "DELETE",
-          // mode: "no_cors",
           headers: {
             Authorization: token,
           },
@@ -234,9 +232,6 @@ export default {
 
         if (isUpdateError.value) {
           this.isLoading = false;
-
-          // store.setUser(data.value as User);
-          // console.log(store.user);
           return;
         }
       } else {
@@ -245,7 +240,6 @@ export default {
           errorMessage: updateProfilErrormessage,
         } = await useFetch<DataFile>("http://localhost:8080/images/", {
           method: "POST",
-          // mode: "no_cors",
           headers: {
             Authorization: token,
           },
@@ -254,9 +248,6 @@ export default {
 
         if (isUpdateError.value) {
           this.isLoading = false;
-
-          // store.setUser(data.value as User);
-          // console.log(store.user);
           return;
         }
       }
