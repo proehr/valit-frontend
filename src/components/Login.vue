@@ -112,8 +112,6 @@ export default {
 
   methods: {
     login: async function () {
-      console.log("login:", this.email, this.password, this.remeberMe);
-
       this.isLoading = true;
       const { data, isLoading, isError, errorMessage } = await useFetch<User>(
         "http://localhost:8080/api/auth/signin-as-lecturer",
@@ -144,7 +142,6 @@ export default {
       }
 
       this.store.setUser(data.value as User);
-      console.log(this.store.user);
       this.$router.push("/dashboard/overview");
     },
     signUp: function () {

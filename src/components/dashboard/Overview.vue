@@ -58,7 +58,6 @@ export default {
         .get("http://localhost:8080/api/data/rating", config)
         .then((response) => {
           this.overallRating = response.data;
-          console.log(this.overallRating);
         })
         .catch((error) => {
           this.$q.notify({

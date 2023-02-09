@@ -247,7 +247,6 @@ export default {
       }
 
       this.store.setUser(data.value as User);
-      console.log(this.store.user);
       this.$router.push("/dashboard/overview");
     },
     validateIsEmpty: function (answer: string): boolean {

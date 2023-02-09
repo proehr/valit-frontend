@@ -107,7 +107,6 @@ export default {
     const video = document.querySelector("#pip-target") as HTMLVideoElement;
     if (!video) return;
     video.addEventListener("leavepictureinpicture", () => {
-      console.log("leavepictureinpicture");
       video.pause();
       video.srcObject = null;
     });
@@ -157,7 +156,6 @@ export default {
       });
   },
   beforeUnmount() {
-    console.log("beforeUnmount");
     const video = document.querySelector("#pip-target") as HTMLVideoElement;
     if (!video) return;
     video.removeEventListener("leavepictureinpicture", () => {
@@ -232,7 +230,6 @@ export default {
           break;
         case SOCKET_MESSAGE_TYPE.SURVEY_A:
           this.processSurveyAnswer(messageBody.participant, 0);
-          console.log(this.survey[0].length);
           break;
         case SOCKET_MESSAGE_TYPE.SURVEY_B:
           this.processSurveyAnswer(messageBody.participant, 1);
@@ -333,11 +330,12 @@ export default {
           .requestPictureInPicture()
           .then((pictureInPictureWindow) => {
             console.log("Entered Picture-in-Picture mode");
-            pictureInPictureWindow.addEventListener(
-              "resize",
-              () => console.log("resized PiP"),
-              false
-            );
+            // resize event listener for picture in picture
+            // pictureInPictureWindow.addEventListener(
+            //   "resize",
+            //   () => console.log("resized PiP"),
+            //   false
+            // );
           })
           .catch((error) => {
             console.error(error);
