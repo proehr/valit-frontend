@@ -186,7 +186,7 @@ export default {
     };
     axios
       .request(config)
-      .then((response: { data: string }) => {
+      .then((response: { data: any }) => {
         console.log(response.data);
         if (response.data) this.imageByteArr = response.data.image;
       })
