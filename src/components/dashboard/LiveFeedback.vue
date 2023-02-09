@@ -140,9 +140,10 @@ export default {
           color: "red-7",
         });
       })
-      .finally(() => this.$q.loading.hide());
-
-    this.openWebSocketConnection();
+      .finally(() => {
+        this.$q.loading.hide();
+        this.openWebSocketConnection();
+      });
   },
   beforeUnmount() {
     console.log("beforeUnmount");

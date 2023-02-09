@@ -22,7 +22,7 @@
       evaluationUnlocked
       icon="description"
       headline="Evaluation unlocked"
-      description="Click below to start the evaluation containing 5 questions."
+      :description="`Click below to start the evaluation containing   ${currentEvaluation.questions.length} questions.`"
       @startEvaluation="startEvaluation"
     />
   </HeaderLayout>
@@ -34,6 +34,8 @@ import BackgroundLayout from "../../components/student/layout/BackgroundLayout.v
 import EvaluationPlaceholder from "../../components/student/EvaluationPlaceholder.vue";
 import Evaluation from "../../components/student/Evaluation.vue";
 import SemesterEvaluation from "../../components/student/SemesterEvaluation.vue";
+import { useStudentStore } from "src/stores/student";
+import type { ShortEvaluation } from "../../models/evaluation";
 
 export default {
   name: "EvaluationView",
@@ -44,16 +46,26 @@ export default {
     Evaluation,
     SemesterEvaluation,
   },
-  setup() {},
+  setup() {
+    const store = useStudentStore();
+    return {
+      store,
+    };
+  },
   data() {
     return {
       showEvaluationQuestionaire: false,
       evaluationUnlocked: false,
       evaluationSent: false,
       recurrentEvaluation: false,
+      currentEvaluation: {} as ShortEvaluation,
     };
   },
   mounted() {
+    if (!this.store) return;
+    console.log(this.store.currentEvaluation);
+    this.currentEvaluation =
+      this.store.currentEvaluation ?? ({} as ShortEvaluation);
     this.evaluationUnlocked = true;
   },
   methods: {
