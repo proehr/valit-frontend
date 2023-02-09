@@ -13,7 +13,7 @@
       <q-route-tab
         no-caps
         replace
-        to="/dashboard/live-feedback"
+        :to="`/dashboard/live-feedback/${nextCourse.id}`"
         name="liveFeedback"
         label="Live Feedback"
         :ripple="false"
@@ -24,7 +24,7 @@
     </q-tabs>
     <q-separator class="q-mb-xl" />
   </div>
-  <router-view :course="nextCourse" :key="$route.fullPath"></router-view>
+  <router-view :key="$route.fullPath"></router-view>
 </template>
 
 <script lang="ts">

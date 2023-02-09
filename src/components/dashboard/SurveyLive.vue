@@ -1,7 +1,7 @@
 <template>
   <q-card class="full-height q-pa-xs">
     <q-card-section>
-      <div class="text-subtitle1">{{ $t('surveyLiveTitle') }}</div>
+      <div class="text-subtitle1">{{ $t("surveyLiveTitle") }}</div>
     </q-card-section>
     <q-card-section class="q-pl-xs q-pr-md q-py-none">
       <apexchart

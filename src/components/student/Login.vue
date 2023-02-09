@@ -148,9 +148,6 @@ export default {
           };
           axios
             .post(`http://localhost:8080/live/${shortCode}`, data, config)
-            .then((response) => {
-              console.log(response);
-            })
             .catch((error) => {
               console.log(error);
               this.$q.notify({
@@ -161,7 +158,6 @@ export default {
         });
     },
     connect: function () {
-      console.log("code:", this.code);
       if (this.code === "" || this.code === null) {
         this.codeError = true;
         return;
@@ -194,7 +190,6 @@ export default {
     async onInit(promise: any) {
       try {
         await promise;
-        console.log("promise:", promise);
       } catch (error: any) {
         if (error.name === "NotAllowedError") {
           this.qrError = "ERROR: You need to grant camera access permission";

@@ -19,8 +19,8 @@
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_group" color="grey-5" class="q-mr-sm" />
-            {{ users.length }}/{{ course.studentCount }}
-            {{ $t("liveFeedbackParticipants") }}
+            {{ users.length }} / {{ course.studentCount }}
+            {{ $t("participantNumber") }}
           </div>
         </div>
       </template>
@@ -80,14 +80,9 @@ export default {
     SecondaryButton,
     ShowQRCode,
   },
-  props: {
-    course: {
-      type: Object as () => Course,
-      required: true,
-    },
-  },
   data() {
     return {
+      course: {} as Course,
       isCourseLive: true,
       showQRCodeModal: false,
       qrCodeData: {} as QRCodeData,
@@ -112,7 +107,6 @@ export default {
     const video = document.querySelector("#pip-target") as HTMLVideoElement;
     if (!video) return;
     video.addEventListener("leavepictureinpicture", () => {
-      console.log("leavepictureinpicture");
       video.pause();
       video.srcObject = null;
     });
@@ -122,17 +116,34 @@ export default {
     if (!store.user) return;
 
     const config = {
-      // TODO: Change to real course id
-      url: "http://localhost:8080/api/courses/1/qr-code",
       method: "GET",
       headers: {
         Authorization: `Bearer ${store.user.token}`,
       },
     };
     axios
-      .request(config)
+      .get(
+        `http://localhost:8080/api/courses/${this.$route.params.course_id}`,
+        config
+      )
+      .then((response: { data: Course }) => {
+        this.course = response.data as Course;
+      })
+      .catch((error: { message: any }) => {
+        this.$q.notify({
+          message: error.message,
+          color: "red-7",
+        });
+      });
+
+    axios
+      .get(
+        `http://localhost:8080/api/courses/${this.$route.params.course_id}/qr-code`,
+        config
+      )
       .then((response: { data: QRCodeData }) => {
         this.qrCodeData = response.data;
+        this.openWebSocketConnection();
       })
       .catch((error: { message: any }) => {
         this.$q.notify({
@@ -142,11 +153,9 @@ export default {
       })
       .finally(() => {
         this.$q.loading.hide();
-        this.openWebSocketConnection();
       });
   },
   beforeUnmount() {
-    console.log("beforeUnmount");
     const video = document.querySelector("#pip-target") as HTMLVideoElement;
     if (!video) return;
     video.removeEventListener("leavepictureinpicture", () => {
@@ -221,7 +230,6 @@ export default {
           break;
         case SOCKET_MESSAGE_TYPE.SURVEY_A:
           this.processSurveyAnswer(messageBody.participant, 0);
-          console.log(this.survey[0].length);
           break;
         case SOCKET_MESSAGE_TYPE.SURVEY_B:
           this.processSurveyAnswer(messageBody.participant, 1);
@@ -322,11 +330,12 @@ export default {
           .requestPictureInPicture()
           .then((pictureInPictureWindow) => {
             console.log("Entered Picture-in-Picture mode");
-            pictureInPictureWindow.addEventListener(
-              "resize",
-              () => console.log("resized PiP"),
-              false
-            );
+            // resize event listener for picture in picture
+            // pictureInPictureWindow.addEventListener(
+            //   "resize",
+            //   () => console.log("resized PiP"),
+            //   false
+            // );
           })
           .catch((error) => {
             console.error(error);

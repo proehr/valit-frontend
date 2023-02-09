@@ -226,9 +226,6 @@ export default {
           };
           axios
             .post(url, data, config)
-            .then((response) => {
-              console.log(response.data);
-            })
             .catch((error: { message: any }) => {
               this.$q.notify({
                 message: error.message,
