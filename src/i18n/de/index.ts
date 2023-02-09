@@ -21,6 +21,7 @@ export default {
   drawerrightUpcoming: "Nächste Kurse",
   drawerrightToday: "Heute",
   drawerrightNextdays: "Die nächsten Tage",
+  drawerrightNoCourses: "Keine Kurse",
   lastcoursesLastcourses: "Vergangene Kurse",
   mycoursesMycourses: "Meine Kurse",
   mycoursesNew: "Kurs erstellen",
@@ -87,10 +88,10 @@ export default {
     bad: "Schlecht",
     neutral: "Neutral",
     good: "Gut",
-    veryGood: "Sehr gut"
+    veryGood: "Sehr gut",
   },
 
   evaluation: {
-    answersNumbers: "0 Antworten | 1 Antwort | {count} Antworten"
-  }
+    answersNumbers: "0 Antworten | 1 Antwort | {count} Antworten",
+  },
 };

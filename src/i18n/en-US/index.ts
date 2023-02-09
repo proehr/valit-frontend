@@ -19,6 +19,7 @@ export default {
   drawerrightUpcoming: "Upcoming courses",
   drawerrightToday: "Today",
   drawerrightNextdays: "Next days",
+  drawerrightNoCourses: "No courses",
   lastcoursesLastcourses: "Last Courses",
   mycoursesMycourses: "My Courses",
   mycoursesNew: "New Course",
@@ -79,8 +80,6 @@ export default {
   liveFeedbackTableDate: "Date",
   liveFeedbackTableRating: "Rating",
 
-
-
   participantSelect: "Participant",
 
   choice: {
@@ -88,10 +87,10 @@ export default {
     bad: "Bad",
     neutral: "Neutral",
     good: "Good",
-    veryGood: "Very good"
+    veryGood: "Very good",
   },
 
   evaluation: {
-    answersNumbers: "0 answers | 1 answer | {count} answers"
-  }
+    answersNumbers: "0 answers | 1 answer | {count} answers",
+  },
 };

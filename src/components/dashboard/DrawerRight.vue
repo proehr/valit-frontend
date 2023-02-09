@@ -22,21 +22,56 @@
 
       <!-- courses Info -->
       <div class="lecture-info q-mt-xl">
-        <div class="text-subtitle1">{{ $t("drawerrightUpcoming") }}</div>
-        <div class="text-caption text-grey-4 q-mt-sm q-mb-md">{{ $t("drawerrightToday") }}</div>
-        <LectureCard :lecture="lecture"> </LectureCard>
-        <div class="text-caption text-grey-4 q-mt-xl q-mb-md">{{ $t("drawerrightNextdays") }}</div>
+        <div class="text-subtitle1 q-mb-sm">
+          {{ $t("drawerrightUpcoming") }}
+        </div>
+        <div v-if="coursesToday.length > 0 && coursesUpcoming.length > 0">
+          {{ $t("drawerrightNoCourses") }}
+        </div>
+        <div v-else>
+          <div v-if="coursesToday.length > 0" class="q-mb-xl">
+            <div class="text-caption text-grey-4 q-mb-md">
+              {{ $t("drawerrightToday") }}
+            </div>
+            <!-- map courses today -->
+            <div v-for="(course, index) in coursesToday">
+              <LectureCard
+                :course="course"
+                :isLive="index === 0 && isLive"
+                :key="course.id"
+              >
+              </LectureCard>
+            </div>
+          </div>
+          <!-- map courses upcoming -->
+          <div v-if="coursesUpcoming.length > 0">
+            <div class="text-caption text-grey-4 q-mb-md">
+              {{ $t("drawerrightNextdays") }}
+            </div>
+            <div v-for="course in coursesUpcoming">
+              <LectureCard :course="course" :key="course.id"> </LectureCard>
+            </div>
+          </div>
+        </div>
       </div>
     </q-scroll-area>
   </q-drawer>
 </template>
 
 <script lang="ts">
+import axios from "axios";
+import moment from "moment";
+import { calculateIsLive, Course } from "src/models/course";
+import { useUserStore } from "src/stores/user";
 import LectureCard from "./LectureCard.vue";
 
 export default {
   name: "RightDrawer",
   components: { LectureCard },
+  setup() {
+    const store = useUserStore();
+    return { store };
+  },
   data() {
     return {
       date: new Date().toJSON().slice(0, 10).replace(/-/g, "/"),
@@ -52,7 +87,59 @@ export default {
         title: "Lectrue Title with long title to test the title",
         date: "Mo 12:45-14:30",
       },
+      isLive: false,
+      coursesToday: [] as Course[],
+      coursesUpcoming: [] as Course[],
     };
+  },
+  mounted() {
+    if (!this.store.user) return;
+
+    const config = {
+      headers: {
+        Authorization: `Bearer ${this.store.user.token}`,
+      },
+    };
+    axios
+      .get("http://localhost:8080/api/courses/next-three", config)
+      .then((res) => {
+        const courses = res.data as Course[];
+
+        this.coursesToday = courses.filter((course) => {
+          return course.dates.includes(moment().format("YYYY-MM-DD"))
+            ? true
+            : false;
+        });
+
+        this.coursesUpcoming = courses.filter((course) => {
+          return course.dates.includes(moment().format("YYYY-MM-DD"))
+            ? false
+            : true;
+        });
+        const nextCourse = courses[0];
+        if (nextCourse) {
+          const dateNow = moment().format("YYYY-MM-DD");
+          if (nextCourse.dates.includes(dateNow)) {
+            this.calculateIsLive(nextCourse.timeStart, nextCourse.timeEnd)
+              ? (this.isLive = true)
+              : (this.isLive = false);
+            // check if course is live every 10 seconds
+            window.setInterval(() => {
+              this.calculateIsLive(courses[0].timeStart, courses[0].timeEnd)
+                ? (this.isLive = true)
+                : (this.isLive = false);
+            }, 1000 * 10); // 10 seconds
+          }
+        }
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+  },
+  methods: {
+    calculateIsLive(timeStart: string, timeEnd: string) {
+      return calculateIsLive(timeStart, timeEnd);
+    },
   },
 };
 </script>

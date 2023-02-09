@@ -1,8 +1,9 @@
 <template>
   <template v-if="isCourseLive">
     <HeaderLayout
+      v-if="course"
       class="q-my-xl"
-      title="Media Programming"
+      :title="course.name"
       secondaryButtonIcon="r_picture_in_picture"
       secondaryButtonTooltip="Open in Picture-in-Picture"
       :primaryButtonTitle="$t('liveFeedbackShowQR')"
@@ -13,11 +14,11 @@
         <div class="row q-gutter-x-lg q-gutter-y-sm">
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_schedule" color="grey-5" class="q-mr-sm" />
-            <div>Mo, 14:00-15:30 | weekly</div>
+            <div>{{ formatCourseTime(course) }}</div>
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
-            10/20 {{ $t('liveFeedbackParticipants') }}
+            10/{{ course.studentCount }} {{ $t("liveFeedbackParticipants") }}
           </div>
         </div>
       </template>
@@ -57,6 +58,7 @@ import ShowQRCode from "../dialogs/ShowQRCode.vue";
 import { useUserStore } from "src/stores/user";
 import html2canvas from "html2canvas";
 import { QRCodeData } from "src/models/models";
+import { Course, formatCourseTime } from "src/models/course";
 
 export default {
   components: {
@@ -66,6 +68,12 @@ export default {
     SurveyLive,
     SecondaryButton,
     ShowQRCode,
+  },
+  props: {
+    course: {
+      type: Object as () => Course,
+      required: true,
+    },
   },
   data() {
     return {
@@ -118,6 +126,9 @@ export default {
     });
   },
   methods: {
+    formatCourseTime(course: Course) {
+      return formatCourseTime(course, true);
+    },
     showQRCode() {
       this.showQRCodeModal = true;
     },

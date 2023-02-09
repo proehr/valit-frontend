@@ -7,11 +7,11 @@ export const useCourseStore = defineStore("courses", {
   }),
   getters: {},
   actions: {
-    setCourses (courses: Course) {
+    setCourses(courses: Course) {
       this.courses = courses;
     },
-    reset () {
+    reset() {
       this.courses = null;
-    }
+    },
   },
 });
