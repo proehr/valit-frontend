@@ -10,9 +10,15 @@
         spellcheck="false"
       >
         <q-card-section class="courseName q-px-lg">
-          <q-input v-model="selectCourse.name" Label="name" />
+          <q-input
+            v-model="selectCourse.name"
+            placeholder="Name"
+            lazy-rules
+            :rules="[
+              (val) => (val && val.length > 0) || 'Please type something',
+            ]"
+          />
         </q-card-section>
-        <!-- Time -->
         <q-card-section class="full-width q-px-lg">
           <div class="text-subtitle1 q-mb-md">Time</div>
           <div class="row q-col-gutter-x-md">
@@ -26,7 +32,30 @@
                 label="Day"
                 v-model="selectCourse.weekday"
                 :options="dayDropdown"
-              />
+                lazy-rules
+                :rules="[
+                  (val) => (val && val.length > 0) || 'Please select something',
+                ]"
+              >
+                <template v-slot:selected>
+                  {{
+                    selectCourse.weekday?.charAt(0) +
+                    selectCourse.weekday?.substring(1).toLowerCase()
+                  }}
+                </template>
+                <template v-slot:option="scope">
+                  <q-item v-bind="scope.itemProps">
+                    <q-item-section>
+                      <q-item-label>
+                        {{
+                          scope.opt?.charAt(0) +
+                          scope.opt?.substring(1).toLowerCase()
+                        }}
+                      </q-item-label>
+                    </q-item-section>
+                  </q-item>
+                </template>
+              </q-select>
             </div>
             <div class="flex row col-md-4 col-xs-12">
               <div class="col">
@@ -58,11 +87,33 @@
                 label="Cycle"
                 v-model="selectCourse.interval"
                 :options="cycleDropdown"
-              />
+                lazy-rules
+                :rules="[
+                  (val) => (val && val.length > 0) || 'Please select something',
+                ]"
+              >
+                <template v-slot:selected>
+                  {{
+                    selectCourse.interval?.charAt(0) +
+                    selectCourse.interval?.substring(1).toLowerCase()
+                  }}
+                </template>
+                <template v-slot:option="scope">
+                  <q-item v-bind="scope.itemProps">
+                    <q-item-section>
+                      <q-item-label>
+                        {{
+                          scope.opt?.charAt(0) +
+                          scope.opt?.substring(1).toLowerCase()
+                        }}
+                      </q-item-label>
+                    </q-item-section>
+                  </q-item>
+                </template>
+              </q-select>
             </div>
           </div>
         </q-card-section>
-        <!-- Details -->
         <q-card-section class="q-px-lg q-mb-lg">
           <div class="text-subtitle1 q-mb-md">Details</div>
           <div class="row justify-between q-col-gutter-md">
@@ -72,6 +123,10 @@
                 v-model="selectCourse.program"
                 label="Program"
                 dense
+                lazy-rules
+                :rules="[
+                  (val) => (val && val.length > 0) || 'Please select something',
+                ]"
               />
             </div>
             <div class="col-md-3 col-sm-5 col-xs-12">
@@ -81,15 +136,38 @@
                 label="Degree"
                 v-model="selectCourse.degree"
                 :options="degreeDropdown"
-              />
+                lazy-rules
+                :rules="[
+                  (val) => (val && val.length > 0) || 'Please select something',
+                ]"
+              >
+                <template v-slot:selected>
+                  {{
+                    selectCourse.degree?.charAt(0) +
+                    selectCourse.degree?.substring(1).toLowerCase()
+                  }}
+                </template>
+                <template v-slot:option="scope">
+                  <q-item v-bind="scope.itemProps">
+                    <q-item-section>
+                      <q-item-label>
+                        {{
+                          scope.opt?.charAt(0) +
+                          scope.opt?.substring(1).toLowerCase()
+                        }}
+                      </q-item-label>
+                    </q-item-section>
+                  </q-item>
+                </template>
+              </q-select>
             </div>
             <div class="col-md-4 col-sm-7 col-xs-12">
-              <q-select
+              <q-input
                 dense
                 outlined
                 label="Semester"
-                v-model="selectCourse.semester.semesterName"
-                             :options="semesterDropdown" 
+                v-model="semester"
+                readonly
               />
             </div>
             <div class="col-md-4 col-sm-5 col-xs-12">
@@ -98,18 +176,18 @@
                 outlined
                 label="Participants"
                 v-model="selectCourse.studentCount"
+                lazy-rules
+                :rules="[(val) => val > 0 || 'Please type something']"
               />
             </div>
           </div>
         </q-card-section>
-        <!-- Semester Evaluation -->
         <q-card-section class="q-px-lg">
           <div class="flex items-center q-mb-md">
             <div class="text-subtitle1">Semester Evaluation</div>
             <q-icon name="info" color="grey-6" class="q-pa-xs cursor-pointer">
               <q-tooltip anchor="top middle" self="center middle">
-                <!-- TODO: change text -->
-                Lorem Ipsum Blabla
+                Please select date for semester evaluation
               </q-tooltip>
             </q-icon>
           </div>
@@ -120,7 +198,11 @@
                 outlined
                 mask="date"
                 v-model="selectCourse.finalEvaluationDate"
-                :rules="['date']"
+                lazy-rules
+                :rules="[
+                  'date',
+                  (val) => (val && val.length > 0) || 'Please type something',
+                ]"
               >
                 <template v-slot:append>
                   <q-icon name="event" class="cursor-pointer">
@@ -154,78 +236,55 @@
         class="bg-grey-2 text-white q-py-md q-px-lg q-mt-xl"
       >
         <SecondaryButton v-close-popup label="Cancel" class="q-mr-xs" />
-        <q-btn no-caps v-close-popup label="Save" color="primary" @click="update" />
+        <q-btn no-caps label="Save" color="primary" @click="update" />
       </q-card-actions>
     </q-card>
   </q-dialog>
 </template>
 
 <script lang="ts">
+import axios from "axios";
+import moment from "moment";
 import { Course } from "src/models/course";
 import SecondaryButton from "../utils/SecondaryButton.vue";
 import { useFetch } from "@vueuse/core";
-import {
-  QDialog,
-  QCard,
-  QForm,
-  QCardSection,
-  QInput,
-  QSelect,
-  QIcon,
-  QTooltip,
-  QPopupProxy,
-  QDate,
-  QBtn,
-  QCardActions,
-  date,
-} from "quasar";
-import { store } from "quasar/wrappers";
 import { useUserStore } from "../../stores/user";
-import moment from "moment";
+
 export default {
   components: { SecondaryButton },
   data() {
     return {
       user: { token: "" },
-      // name: "",
-      // day: "",
-       dayDropdown: [
-       "MONDAY",
+      dayDropdown: [
+        "MONDAY",
         "TUESDAY",
-        "WEDENSDAY",
+        "WEDNESDAY",
         "THURSDAY",
         "FRIDAY",
         "SATURDAY",
         "SUNDAY",
-       ],
-      // timeFrom: "",
-      // timeTo: "",
-      // cycle: "",
-       cycleDropdown:["WEEKLY", "BIWEEKLY", "MONTHLY"],
-      // program: "",
-      // degree: "",
-      degreeDropdown: ["Bachelor", "Master"],
-      // semester: "",
-       semesterDropdown: ["WiSe 2022/23", "SoSe 2023"],
-      // participants: "",
-      // date: "",
-       finalEvaluationDate:new Date(),
-     
+      ],
+      cycleDropdown: ["WEEKLY", "BIWEEKLY", "MONTHLY"],
+      degreeDropdown: ["BACHELOR", "MASTER"],
+      finalEvaluationDate: new Date(),
+      selectCourse: {} as any,
+      semester: null as any,
     };
   },
   props: {
     value: {
       type: Boolean,
     },
-   
-    selectCourse: null,
+    selectCourseId: {
+      type: Number,
+    },
   },
   computed: {
-    isCreateMode() {
-      
-    },
+    isCreateMode() {},
     parsedDate() {
-      return moment(this.selectCourse.finalEvaluationDate, 'YYYY/MM/DD').format('YYYY-MM-DD');
+      return moment(this.selectCourse.finalEvaluationDate, "YYYY/MM/DD").format(
+        "YYYY-MM-DD"
+      );
     },
   },
   async mounted() {
@@ -234,37 +293,72 @@ export default {
       return;
     }
     this.$data.user = store.user;
-    console.log("selectCourse : ", JSON.stringify(this.selectCourse));
   },
-  
+
   methods: {
-    update: async function (evt: { target: any }) {
-      const body = JSON.stringify({
-        ...this.selectCourse,
-        semester: this.selectCourse.semester.semesterId,
-        finalEvaluationDate:new Date(),
-      });
-      console.log("date", this.selectCourse);
-      console.log("body : ", body);
-      await useFetch<Course>(
-        "http://localhost:8080/api/courses/" + this.selectCourse.id,
-        {
-          method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-            Authorization: `Bearer ${this.user.token}`,
-          },
-          body,
+    async update(evt: { target: any }) {
+      const ref = this.$refs.courseForm as any;
+
+      ref.validate().then(async (success: any) => {
+        if (success) {
+          const body = JSON.stringify({
+            ...this.selectCourse,
+            semester: this.selectCourse.semester.semesterId,
+            finalEvaluationDate: moment(
+              this.selectCourse.finalEvaluationDate
+            ).format("YYYY-MM-DD"),
+          });
+
+          await useFetch<Course>(
+            "http://localhost:8080/api/courses/" + this.selectCourse.id,
+            {
+              method: "PUT",
+              headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${this.user.token}`,
+              },
+              body,
+            }
+          ).then(() => {
+            this.$q.notify({
+              type: "positive",
+              message: "Updated course successfully",
+            });
+            this.closeDialog();
+            this.$emit("closeDialog");
+          });
+        } else {
+          this.$q.notify({
+            type: "negative",
+            message: "Please check your inputs",
+          });
         }
-      ).then(() => {
-        console.log("upadted");
       });
     },
     closeDialog() {
       this.$emit("forceRerender");
       this.$emit("input", false);
-      this.$emit("closeDialoge");
     },
+    getCourseInfos() {
+      const store = useUserStore();
+      const config = {
+        method: "GET",
+        url: `http://localhost:8080/api/courses/${this.selectCourseId}`,
+        headers: {
+          Authorization: `Bearer ${store.user?.token}`,
+        },
+      };
+      axios
+        .request(config)
+        .then((response) => {
+          this.selectCourse = response.data;
+          this.semester = this.selectCourse.semester.semesterName;
+        })
+        .catch((error) => console.log(error));
+    },
+  },
+  updated() {
+    this.getCourseInfos();
   },
 };
 </script>

@@ -64,11 +64,15 @@
               flat
               icon="more_vert"
               class="q-my-xs"
-              @click.stop="onEdit(props.row)"
+              @click.stop
             >
-              <q-menu transition-show="jump-down" transition-hide="jump-up">
+              <q-menu
+                auto-close
+                transition-show="jump-down"
+                transition-hide="jump-up"
+              >
                 <q-list separator style="min-width: 140px">
-                  <q-item clickable @click="showEditCreateCourse = true">
+                  <q-item clickable @click="onEdit(props.row)">
                     <q-item-section>{{
                       $t("mycoursesEditCourse")
                     }}</q-item-section>
@@ -92,15 +96,15 @@
   <EditCreateCourse
     v-model="showEditCreateCourse"
     :key="editCreateCourseKey"
-    :selectCourse="selectCourse"
+    :selectCourseId="selectCourse"
     @forceRerender="forceRerenderDialog"
-    @closeDialoge="closeDialoge"
+    @closeDialog="closeEditDialog"
   />
   <CourseAddModal
     v-model="showCourseAddModal"
     :key="courseAddModalKey"
     @forceRerender="forceRerenderAddDialog"
-    @closeDialoge="closeDialoge"
+    @closeDialog="closeAddDialog"
   />
 </template>
 
@@ -134,7 +138,7 @@ export default {
     return {
       filter: ref(""),
       rawCourses: [] as Course[],
-      selectCourse: {} as Partial<Course>,
+      selectCourse: null as any,
       editCreateCourseKey: 0,
       courseAddModalKey: 0,
       degreeSelect: ref(""),
@@ -227,13 +231,14 @@ export default {
   },
   methods: {
     onEdit(row: any) {
-      console.log(row);
-      this.selectCourse = row;
+      this.selectCourse = row.id;
+      this.showEditCreateCourse = true;
     },
     handleRowClick(_evt: Event, row: { id: any }, _index: number) {
       this.$router.push(`/courses/${row.id}`);
     },
     async getCourseList() {
+      this.isLoading = true;
       const { data, isError, errorMessage, isLoading } = await useFetch<
         Course[]
       >("http://localhost:8080/api/courses", {
@@ -255,13 +260,18 @@ export default {
 
       this.rawCourses = (data.value as Course[]) ?? [];
       this.courses = this.rawCourses;
+      this.isLoading = false;
     },
     showModal() {
       console.log("showModal");
       this.showCourseAddModal = true;
     },
-    closeDialoge() {
+    closeAddDialog() {
       this.showCourseAddModal = false;
+      this.getCourseList();
+    },
+    closeEditDialog() {
+      this.showEditCreateCourse = false;
       this.getCourseList();
     },
     forceRerenderDialog() {
@@ -274,7 +284,6 @@ export default {
       return formatWeekday(weekday as Weekday);
     },
     async onDelete(row: any) {
-      console.log("row id :", row.id);
       await useFetch<Course[]>("http://localhost:8080/api/courses/" + row.id, {
         method: "DELETE",
         headers: {
@@ -284,10 +293,7 @@ export default {
       })
         .then((res) => {
           if (res) {
-            const index: number = this.courses.findIndex(
-              (el) => el.id == row.id
-            );
-            this.courses.splice(index, 1);
+            this.getCourseList();
           }
         })
         .catch((err) => console.error(err));

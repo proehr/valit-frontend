@@ -12,7 +12,8 @@
         <q-card-section class="courseName q-px-lg">
           <q-input
             v-model="name"
-            Label="name"
+            autofocus
+            placeholder="Name"
             lazy-rules
             :rules="[
               (val) => (val && val.length > 0) || 'Please type something',
@@ -201,6 +202,7 @@ import { Semester } from "src/models/course";
 import SecondaryButton from "../utils/SecondaryButton.vue";
 import { useFetch } from "@vueuse/core";
 import { useUserStore } from "../../stores/user";
+import moment from "moment";
 
 export default {
   components: { SecondaryButton },
@@ -208,7 +210,7 @@ export default {
   data() {
     return {
       user: { token: "" },
-      name: "Name",
+      name: "",
       timeStart: "00:00",
       timeEnd: "00:00",
       interval: "",
@@ -287,7 +289,9 @@ export default {
           if (this.interval) body["interval"] = this.interval.toUpperCase();
           if (this.studentCount) body["studentCount"] = this.studentCount;
           if (this.finalEvaluationDate)
-            body["finalEvaluationDate"] = new Date();
+            body["finalEvaluationDate"] = moment(
+              this.finalEvaluationDate
+            ).format("YYYY-MM-DD");
           if (this.timeFrom) body["timeFrom"] = this.timeFrom;
           if (this.timeTo) body["timeTo"] = this.timeTo;
           if (this.cycle) body["cycle"] = this.cycle;
@@ -319,6 +323,7 @@ export default {
                 message: "Added course successfully",
               });
               this.closeDialog();
+              this.$emit("closeDialog");
             })
             .catch((error) => console.log(error));
         } else {
@@ -331,7 +336,7 @@ export default {
     },
     closeDialog() {
       this.$emit("forceRerender");
-      this.$emit("closeDialoge");
+      this.$emit("input", false);
     },
   },
 };
