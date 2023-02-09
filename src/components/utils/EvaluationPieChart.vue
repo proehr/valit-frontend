@@ -17,17 +17,19 @@
         class="col-sm-5 col-xs-5 col-md column q-gutter-y-md flex justify-center"
         :class="{ 'q-mb-md': $q.screen.lt.sm }"
       >
-        <div v-for="(label, index) in labels" class="flex justify-between">
+        <div
+          v-for="(label, index) in choicesLabels"
+          class="flex justify-between"
+        >
           <div>
             <q-badge
               rounded
-              :color="
-                label === 'Yes' ? 'secondary' : label === 'No' ? 'red-7' : ''
-              "
               class="q-mr-sm"
-              :style="{backgroundColor: getLabelColor(label as string)}"
+              :style="{
+                backgroundColor: badgeColor(label),
+              }"
             />
-            {{ label }}
+            {{ $t(label) }}
           </div>
           <span class="text-weight-bold q-ml-lg">{{ data[index] }}</span>
         </div>
@@ -36,13 +38,14 @@
   </q-card-section>
 </template>
 <script lang="ts">
-import { getLabelColor } from "./ColorGenerator";
+import { Choice } from "src/models/question";
+
 export default {
   name: "EvaluationPieChart",
   components: {},
   props: {
-    labels: {
-      type: Array as () => string[],
+    choices: {
+      type: Array as () => Choice[],
       required: true,
     },
     data: {
@@ -51,13 +54,31 @@ export default {
     },
   },
   methods: {
-    getLabelColor,
+    badgeColor(label: string) {
+      return label === "choice.yes"
+        ? "rgba(13, 193, 139, 1)"
+        : label === "choice.no"
+        ? "rgba(239, 70, 70, 1)"
+        : label === "choice.male"
+        ? "rgba(68, 75, 243, 1)"
+        : label === "choice.female"
+        ? "rgba(144, 65, 217, 1)"
+        : label === "choice.diverse"
+        ? "rgba(13, 193, 139, 1)"
+        : label === "choice.notSpecified"
+        ? "rgba(101, 235, 171, 1)"
+        : "rgba(68, 75, 243, 1)";
+    },
   },
   data() {
     return {
       series: this.data,
-      chartOptions: {
-        labels: this.labels,
+    };
+  },
+  computed: {
+    chartOptions() {
+      return {
+        labels: this.choicesLabels,
         chart: {
           type: "donut",
         },
@@ -72,13 +93,17 @@ export default {
             },
           },
         },
-        colors: this.labels.map((label) => {
-          return label === "Yes"
-            ? "rgba(13, 193, 139, 1)"
-            : label === "No"
-            ? "rgba(239, 70, 70, 1)"
-            : getLabelColor(label as string); // "rgba(158, 158, 158)";
-        }),
+        tooltip: {
+          y: {
+            formatter: function (val: any) {
+              return val;
+            },
+            title: {
+              formatter: (label: any) => `${this.$t(label)}: `,
+            },
+          },
+        },
+        colors: this.chartColor,
         responsive: [
           {
             breakpoint: 770,
@@ -105,8 +130,32 @@ export default {
             },
           },
         ],
-      },
-    };
+      };
+    },
+    chartColor() {
+      return this.choicesLabels.map((label) => {
+        return label === "choice.yes"
+          ? "rgba(13, 193, 139, 1)"
+          : label === "choice.no"
+          ? "rgba(239, 70, 70, 1)"
+          : label === "choice.male"
+          ? "rgba(68, 75, 243, 1)"
+          : label === "choice.female"
+          ? "rgba(144, 65, 217, 1)"
+          : label === "very_good"
+          ? "rgba(13, 193, 139, 1)"
+          : label === "choice.notSpecified"
+          ? "rgba(101, 235, 171, 1)"
+          : "rgba(68, 75, 243, 1)";
+      });
+    },
+    choicesLabels(): string[] {
+      return this.choices
+        .sort((a: Choice, b: Choice) => {
+          return a.choiceValue - b.choiceValue;
+        })
+        .map((a: Choice) => a.choiceKey);
+    },
   },
 };
 </script>

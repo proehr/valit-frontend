@@ -1,16 +1,20 @@
 <template>
   <q-card class="q-pb-lg full-width">
     <q-card-section class="q-pt-lg q-px-lg">
-      <div class="text-subtitle1">{{ evaluation.question }}</div>
+      <div class="text-subtitle1">
+        {{ question.questionPosition + 1 }}. {{ $t(question.questionKey) }}
+      </div>
     </q-card-section>
-    <q-card-section class="row justify-center q-gutter-x-xl">
-      <div class="flex-center flex">
+    <q-card-section
+      class="thumb-container row justify-start q-col-gutter-x-xl q-gutter-y-md"
+    >
+      <div class="flex-center flex q-mr-xl">
         <div
           class="thumb-icon q-mr-md flex items-center justify-center bg-grey-1 row"
-          :class="{ 'yes-icon': evaluation.answer == 1 }"
+          :class="{ 'yes-icon': question.answers[0].value == 0 }"
         >
           <q-icon
-            v-if="evaluation.answer == 1"
+            v-if="question.answers[0].value == 0"
             name="thumb_up"
             size="md"
             color="secondary"
@@ -19,18 +23,20 @@
         </div>
         <div
           class="flex items-center text-weight-medium"
-          :class="{ 'text-weight-bold text-secondary': evaluation.answer == 1 }"
+          :class="{
+            'text-weight-bold text-secondary': question.answers[0].value == 0,
+          }"
         >
-          Yes
+          {{ $t("choice.yes") }}
         </div>
       </div>
       <div class="flex flex-center">
         <div
           class="thumb-icon q-mr-md flex items-center justify-center bg-grey-1"
-          :class="{ 'no-icon': evaluation.answer == 0 }"
+          :class="{ 'no-icon': question.answers[0].value == 1 }"
         >
           <q-icon
-            v-if="evaluation.answer == 0"
+            v-if="question.answers[0].value == 1"
             name="thumb_down"
             size="md"
             color="red-7"
@@ -39,9 +45,11 @@
         </div>
         <div
           class="flex items-center text-weight-medium"
-          :class="{ 'text-weight-bold text-red-7': evaluation.answer == 0 }"
+          :class="{
+            'text-weight-bold text-red-7': question.answers[0].value == 1,
+          }"
         >
-          No
+          {{ $t("choice.no") }}
         </div>
       </div>
     </q-card-section>
@@ -52,7 +60,7 @@
 export default {
   name: "Thumbs",
   props: {
-    evaluation: {
+    question: {
       type: Object,
       required: true,
     },
@@ -63,6 +71,11 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
+@media (min-width: 384px) {
+  .thumb-container {
+    justify-content: center;
+  }
+}
 .thumb-icon {
   width: 64px;
   height: 64px;

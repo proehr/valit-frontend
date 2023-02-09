@@ -9,7 +9,7 @@
         src="../assets/images/login-image.png"
       />
     </div>
-    <div class="col">
+    <div class="col full-height flex flex-center relative-position">
       <div class="login-form-wrapper">
         <q-icon
           name="img:src/assets/logo/brand_b.png"
@@ -66,6 +66,14 @@
             {{ $t("loginSignUpClick") }}
           </span>
         </div>
+        <router-link
+          to="/"
+          style="text-decoration: none"
+          class="absolute-bottom q-mb-lg flex flex-center text-weight-medium"
+        >
+          To students view
+          <q-icon name="trending_flat" size="sm" class="q-ml-xs" />
+        </router-link>
       </div>
     </div>
   </div>

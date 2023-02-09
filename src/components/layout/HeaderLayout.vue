@@ -3,7 +3,7 @@
     class="flex justify-between items-start no-wrap q-pt-sm q-mb-xl"
     :class="{ 'q-gutter-x-xl': $q.screen.gt.md }"
   >
-    <div :class="{ 'q-mr-xl': secondaryButtonTitle || primaryButtonTitle }">
+    <div :class="{ 'q-mr-lg': secondaryButtonTitle || primaryButtonTitle }">
       <div class="row items-center">
         <q-btn
           v-if="goBack"

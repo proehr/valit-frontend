@@ -126,7 +126,7 @@
             </q-avatar>
           </q-item-section>
           <q-item-section class="text-white">
-            {{ user.username }}
+            {{ user.firstName }} {{ user.lastName }}
           </q-item-section>
           <q-item-section side>
             <q-icon name="more_vert" size="sm" class="text-white" />

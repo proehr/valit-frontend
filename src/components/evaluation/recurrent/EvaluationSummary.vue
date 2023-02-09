@@ -1,53 +1,71 @@
 <template>
   <template v-if="!isLoading">
-    <div v-for="evaluation in questions">
-      <div v-if="evaluation.questionType === 'TEXT'">
-        <Freetext :evaluation="evaluation" />
+    <template v-if="questions && questions[0].answers.length">
+      <div v-for="question in questions">
+        <div v-if="question.questionType === 'TEXT'">
+          <Freetext
+            :question="question"
+            :position="questions.indexOf(question) + 1"
+          />
+        </div>
+        <template v-else-if="question.questionType === 'CHOICE'">
+          <q-card
+            v-if="question.visualizationType === 'SCALE'"
+            class="row full-width q-my-xl"
+          >
+            <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
+              <div class="text-subtitle1">
+                {{ question.questionPosition + 1 }}.
+                {{ $t(question.questionKey) }}
+              </div>
+              <div class="text-grey-6 q-mt-xs">
+                {{ $t("evaluation.answersNumbers", question.answers.length) }}
+              </div>
+            </q-card-section>
+            <EvaluationColumnChart
+              :choices="(question.choices as Choice[])"
+              :data="mergeAnswers(question.answers)"
+            />
+          </q-card>
+          <q-card
+            v-else-if="question.visualizationType === 'PIE'"
+            class="row full-width"
+          >
+            <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
+              <div class="text-subtitle1">
+                {{ question.questionPosition + 1 }}.
+                {{ $t(question.questionKey) }}
+              </div>
+              <div class="text-grey-6 q-mt-xs">
+                {{ $t("evaluation.answersNumbers", question.answers.length) }}
+              </div>
+            </q-card-section>
+            <EvaluationPieChart
+              :choices="(question.choices as Choice[])"
+              :data="mergeAnswers(question.answers)"
+            />
+          </q-card>
+        </template>
       </div>
-      <q-card
-        v-else-if="evaluation.questionType === 'SCALE'"
-        class="row full-width q-my-xl"
-      >
-        <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
-          <div class="text-subtitle1">
-            {{ evaluation.questionKey }}
-          </div>
-          <div class="text-grey-6 q-mt-xs">
-            {{ $tc("evaluation.answersNumber", evaluation.answers.length) }}
-          </div>
-        </q-card-section>
-        <EvaluationBarChart
-          :labels="choicesLabels(evaluation.choices ?? {} as Choice[])"
-          :data="mergeAnswers(evaluation.answers)"
-        />
-      </q-card>
-      <q-card
-        v-else-if="evaluation.questionType === 'SCALE'"
-        class="row full-width"
-      >
-        <q-card-section class="col-xs-12 col-sm-5 col-md-4 q-pt-lg q-pl-lg">
-          <div class="text-subtitle1">
-            {{ evaluation.questionKey }}
-          </div>
-          <div class="text-grey-6 q-mt-xs">
-            {{ $tc("evaluation.answersNumber", evaluation.answers.length) }}
-          </div>
-        </q-card-section>
-        <EvaluationPieChart
-          :labels="choicesLabels(evaluation.choices ?? {} as Choice[])"
-          :data="mergeAnswers(evaluation.answers)"
-        />
-      </q-card>
+    </template>
+    <div
+      v-else
+      class="q-py-lg flex items-center column"
+    >
+      <q-avatar
+        icon="edit_document"
+        text-color="grey-5"
+        class="bg-grey-2"
+        size="90px"
+      />
+      <div class="text-h6 text-bold q-mt-md q-mb-sm">
+        No students participated in this evaluation.
+      </div>
     </div>
   </template>
   <div v-else class="flex flex-center full-height q-pt-xl">
     <q-spinner-pie color="secondary" size="6em" />
   </div>
-  <ShowAllAnswerModal
-    v-model="showAllEvaluationModal"
-    :key="evaluationAllAnswerModalKey"
-    :evaluation="questions"
-  />
 </template>
 
 <script lang="ts">
@@ -56,9 +74,10 @@ import axios from "axios";
 import SecondaryButton from "../../utils/SecondaryButton.vue";
 import ShowAllAnswerModal from "../../dialogs/ShowAllAnswerModal.vue";
 import Freetext from "../../utils/Freetext.vue";
-import EvaluationBarChart from "../../utils/EvaluationBarChart.vue";
+import EvaluationColumnChart from "../../utils/EvaluationColumnChart.vue";
+import EvaluationBarChart from "../../utils/EvaliationBarChart.vue";
+
 import EvaluationPieChart from "../../utils/EvaluationPieChart.vue";
-import { ref } from "vue";
 import { useUserStore } from "src/stores/user";
 import { Answer, Choice, Question } from "src/models/question";
 
@@ -68,32 +87,25 @@ export default {
     SecondaryButton,
     ShowAllAnswerModal,
     Freetext,
+    EvaluationColumnChart,
     EvaluationBarChart,
     EvaluationPieChart,
   },
   data() {
     return {
       questions: [] as Question[],
-      showAllEvaluationModal: ref(false),
       evaluationAllAnswerModalKey: 0,
       isLoading: true,
     };
   },
   methods: {
-    mergeAnswers(answers: Answer[]) {
+    mergeAnswers(answers: Answer[]): number[] {
       var mergedAnswers = [0, 0, 0, 0, 0];
       answers.forEach(function (element) {
         mergedAnswers[element.value as number] =
           (mergedAnswers[element.value as number] || 0) + 1;
       });
       return mergedAnswers;
-    },
-    choicesLabels(choices: Choice[]) {
-      return choices
-        .sort((a: Choice, b: Choice) => {
-          return a.choiceValue - b.choiceValue;
-        })
-        .map((a: Choice) => a.choiceKey);
     },
     getEvaluation() {
       const store = useUserStore();
@@ -104,7 +116,6 @@ export default {
         },
       };
 
-      console.log(this.$route.params.evaluation_id);
       axios
         .get(
           `http://localhost:8080/api/evaluations/${this.$route.params.evaluation_id}/summary`,
