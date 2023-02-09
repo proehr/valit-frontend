@@ -42,50 +42,6 @@ export default {
     };
   },
   data() {
-    // const surveyQuestions: SurveyQuestion[] = [
-    //   {
-    //     index: 1,
-    //     sectionNumber: 0,
-    //     question: "How did you like the lecture today?",
-    //     type: "radio",
-    //     options: ["Good", "Neutral", "Bad"],
-    //     answer: null,
-    //     isError: false,
-    //   },
-    //   {
-    //     index: 2,
-    //     sectionNumber: 0,
-    //     question: "What did you like or not like?",
-    //     type: "textarea",
-    //     answer: null,
-    //     isError: false,
-    //   },
-    //   {
-    //     index: 3,
-    //     sectionNumber: 0,
-    //     question: "What did you learn today?",
-    //     type: "textarea",
-    //     answer: null,
-    //     isError: false,
-    //   },
-    //   {
-    //     index: 4,
-    //     sectionNumber: 0,
-    //     question: "Do you have any suggestions for improvement?",
-    //     type: "textarea",
-    //     answer: null,
-    //     isError: false,
-    //   },
-    //   {
-    //     index: 5,
-    //     sectionNumber: 0,
-    //     question: "Are you motivated to spend your free time on todays topic?",
-    //     type: "radio",
-    //     options: ["Yes", "No"],
-    //     answer: null,
-    //     isError: false,
-    //   },
-    // ];
     const shortCode = this.$route.params.id;
     return {
       surveyQuestions: [] as Question[],
@@ -95,7 +51,6 @@ export default {
   },
   mounted() {
     if (!this.store.currentEvaluation) {
-      // get currentEvaluation from local storage
       const currentEvaluationFromLocalStorage =
         localStorage.getItem("currentEvaluation");
       if (!currentEvaluationFromLocalStorage) {
