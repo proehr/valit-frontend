@@ -7,7 +7,7 @@ export interface Course {
   program: string;
   timeStart: string;
   timeEnd: string;
-  dates: Date[];
+  dates: string[];
   studentCount: number;
   interval: IntervalType;
   semester: Semester;
@@ -25,7 +25,6 @@ export const INTERVAL_TYPE = {
   WEEKLY: "WEEKLY",
   BIWEEKLY: "BIWEEKLY",
   MONTHLY: "MONTHLY",
-
 } as const;
 
 export type IntervalType = typeof INTERVAL_TYPE[keyof typeof INTERVAL_TYPE];
@@ -64,8 +63,9 @@ export function formatWeekday(weekday: Weekday) {
 }
 
 export function formatCourseTime(course: Course, withInterval?: boolean) {
-  const timeStart = moment(course.timeStart, "HH:mm:ss").format("hh:mm a");
-  const timeEnd = moment(course.timeEnd, "HH:mm:ss").format("hh:mm a");
+  if (!course) return;
+  const timeStart = moment(course.timeStart, "HH:mm:ss").format("HH:mm");
+  const timeEnd = moment(course.timeEnd, "HH:mm:ss").format("HH:mm");
   if (withInterval) {
     const courseTimeFormatted = `
     ${formatWeekday(course.weekday)}
@@ -79,7 +79,19 @@ export function formatCourseTime(course: Course, withInterval?: boolean) {
   return courseTimeFormatted;
 }
 
+export function calculateIsLive(timeStart: string, timeEnd: string): boolean {
+  const format = "HH:mm:ss";
+  const timestampNow = moment(moment(Date.now()), format);
+  const lectureStart = moment(timeStart, format);
+  const lectureEnd = moment(timeEnd, format);
+  const isLive = timestampNow.isBetween(lectureStart, lectureEnd)
+    ? true
+    : false;
+  return isLive;
+}
+
 export function formatProgram(course: Course) {
-  const degree = course.degree.charAt(0) + course.degree.substring(1).toLowerCase()
-  return `${course.program} (${degree})`
+  const degree =
+    course.degree.charAt(0) + course.degree.substring(1).toLowerCase();
+  return `${course.program} (${degree})`;
 }

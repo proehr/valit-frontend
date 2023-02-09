@@ -21,6 +21,7 @@ export default {
   drawerrightUpcoming: "Nächste Kurse",
   drawerrightToday: "Heute",
   drawerrightNextdays: "Die nächsten Tage",
+  drawerrightNoCourses: "Keine Kurse",
   lastcoursesLastcourses: "Vergangene Kurse",
   mycoursesMycourses: "Meine Kurse",
   mycoursesNew: "Kurs erstellen",
@@ -40,6 +41,7 @@ export default {
       404: "Nicht gefunden (404)",
       500: "Interner Server Fehler (500)",
     },
+    shortCode: "Fehler bei Eingabe des Codes",
   },
 
   form: {
@@ -127,7 +129,7 @@ export default {
     tooFast: "Zu schnell",
     justRight: "Genau richtig",
     tooSlow: "Zu langsam",
-    wayToSlow : "Viel zu langsam",
+    wayToSlow: "Viel zu langsam",
     veryDifficult: "Sehr schwierig",
     difficult: "Schwierig",
   },
@@ -143,7 +145,7 @@ export default {
       courseTopics: "Themen des Kurses",
       teacherFeedback: "Lehrenden Feedback",
       studentProfile: "Studentenprofil",
-    }
+    },
   },
 
   recurrent: {
@@ -151,31 +153,44 @@ export default {
     likeOrNotLike: "Was hat dir gefallen und was hat dir nicht gefallen?",
     learnedToday: "Was hast du heute gelernt?",
     suggestionsImprovement: "Hast du irgendwelche Verbesserungsvorschläge?",
-    spendFreetime: "Bist du motiviert dich in deiner Freizeit mit dem heutigen Thema zu beschäftigen?",
+    spendFreetime:
+      "Bist du motiviert dich in deiner Freizeit mit dem heutigen Thema zu beschäftigen?",
   },
 
   semester: {
     overallCourseRating: "Wie würden Sie den Kurs insgesamt bewerten?",
-    workDifficulty: "Waren die Aufgaben für diesen Kurs einfach oder schwierig?",
+    workDifficulty:
+      "Waren die Aufgaben für diesen Kurs einfach oder schwierig?",
     learningProcess: "Wie würden Sie Ihren Lernfortschritt beurteilen?",
-    courseImprovements: "Welche Verbesserungen würden Sie an diesem Kurs vornehmen?",
+    courseImprovements:
+      "Welche Verbesserungen würden Sie an diesem Kurs vornehmen?",
     likedAboutCourse: "Was gefiel Ihnen an dem Kurs?",
-    courseMaterials: "Wie nützlich waren die Kursmaterialien (Lektüre, Vorlesungen, Aufgaben)?",
+    courseMaterials:
+      "Wie nützlich waren die Kursmaterialien (Lektüre, Vorlesungen, Aufgaben)?",
     topicsOverview: "Ich kann eine Übersicht über die Themen geben.",
     solveProblems: "Ich kann Probleme eigenständig lösen.",
     moreInterest: "Ich habe Interesse an den behandelten Themen gewonnen.",
-    homeworkAssignments: "Wie hilfreich waren die Hausaufgaben für Ihr Verständnis des Inhalts?",
+    homeworkAssignments:
+      "Wie hilfreich waren die Hausaufgaben für Ihr Verständnis des Inhalts?",
     explainedLearning: "Der / die Lehrende hat die Lernziele erklärt.",
-    previousKnowledge: "Der / die Lehrende hat das Vorwissen der Studierenden berücksichtigt.",
-    interactiveLecture: "Der / die Lehrende hat die Vorlesung interaktiv gestaltet.",
-    assistanceHelpful: "Der / die Lehrende hat hilfreiche Unterstützung bei komplexen Aufgaben geboten.",
-    groupExercises: "Der / die Lehrende hat Gruppen- oder Partnerübungen unterstützt.",
-    approachableInstructor: "Wie einfach war es, den Lehrenden / die Lehrende mit Fragen oder Bedenken anzusprechen?",
-    instructionSpeed: "War die Geschwindigkeit, mit der der / die Lehrende das Kursmaterial präsentierte, zu schnell oder zu langsam?",
-    anythingElse: "Gibt es sonst noch etwas, das der / die Lehrende wissen sollte?",
+    previousKnowledge:
+      "Der / die Lehrende hat das Vorwissen der Studierenden berücksichtigt.",
+    interactiveLecture:
+      "Der / die Lehrende hat die Vorlesung interaktiv gestaltet.",
+    assistanceHelpful:
+      "Der / die Lehrende hat hilfreiche Unterstützung bei komplexen Aufgaben geboten.",
+    groupExercises:
+      "Der / die Lehrende hat Gruppen- oder Partnerübungen unterstützt.",
+    approachableInstructor:
+      "Wie einfach war es, den Lehrenden / die Lehrende mit Fragen oder Bedenken anzusprechen?",
+    instructionSpeed:
+      "War die Geschwindigkeit, mit der der / die Lehrende das Kursmaterial präsentierte, zu schnell oder zu langsam?",
+    anythingElse:
+      "Gibt es sonst noch etwas, das der / die Lehrende wissen sollte?",
     courseAttended: "Ich besuchte die Lehrveranstaltung:",
     genderIdentification: "Ich identifiziere mich als:",
     besideWork: "Neben meinem Studium arbeite ich:",
-    coursesAmount: "Wie viele Kurse haben Sie dieses Semester ingesamt besucht?"
-  }
+    coursesAmount:
+      "Wie viele Kurse haben Sie dieses Semester ingesamt besucht?",
+  },
 };

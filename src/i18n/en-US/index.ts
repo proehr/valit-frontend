@@ -21,6 +21,7 @@ export default {
   drawerrightUpcoming: "Upcoming courses",
   drawerrightToday: "Today",
   drawerrightNextdays: "Next days",
+  drawerrightNoCourses: "No courses",
   lastcoursesLastcourses: "Last Courses",
   mycoursesMycourses: "My Courses",
   mycoursesNew: "New Course",
@@ -40,6 +41,7 @@ export default {
       404: "Not found (404)",
       500: "Internal server error (500)",
     },
+    shortCode: "Error while entering short code",
   },
 
   form: {
@@ -98,7 +100,7 @@ export default {
     useless: "Useless",
     useful: "Useful",
     veryUseful: "Very useful",
-     stronglyDisagree: "Strongly disagree",
+    stronglyDisagree: "Strongly disagree",
     disagree: "Disagree",
     agree: "Agree",
     stronglyAgree: "Strongly agree",
@@ -127,7 +129,7 @@ export default {
     tooFast: "Too fast",
     justRight: "Just right",
     tooSlow: "Too slow",
-    wayToSlow : "Way too slow",
+    wayToSlow: "Way too slow",
     veryDifficult: "Very difficult",
     difficult: "Difficult",
   },
@@ -143,7 +145,7 @@ export default {
       courseTopics: "Topics covered in this course",
       teacherFeedback: "Lecturer feedback",
       studentProfile: "Student profile",
-    }
+    },
   },
 
   recurrent: {
@@ -160,22 +162,30 @@ export default {
     learningProcess: "How do you assess your learning progress?",
     courseImprovements: "What improvements would you make to this course?",
     likedAboutCourse: "What did you like about this course?",
-    courseMaterials: "How useful were the course materials (readings, lectures, assignments)?",
+    courseMaterials:
+      "How useful were the course materials (readings, lectures, assignments)?",
     topicsOverview: "I can give an overview about the topics.",
     solveProblems: "I can solve problems independently.",
     moreInterest: "I have gained more interest in the topics covered.",
-    homeworkAssignments: "How helpful was the homework to your understanding of the content?",
-    explainedLearning:"The teacher explained the learning objectives.",
-    previousKnowledge: "The teacher took into account the previous knowledge of the students.",
-    interactiveLecture: "The teacher designed the lecture in an interactive way.",
-    assistanceHelpful: "The teacher offered helpful assistance in complex tasks.",
+    homeworkAssignments:
+      "How helpful was the homework to your understanding of the content?",
+    explainedLearning: "The teacher explained the learning objectives.",
+    previousKnowledge:
+      "The teacher took into account the previous knowledge of the students.",
+    interactiveLecture:
+      "The teacher designed the lecture in an interactive way.",
+    assistanceHelpful:
+      "The teacher offered helpful assistance in complex tasks.",
     groupExercises: "The teacher supported group- or partner-exercises.",
-    approachableInstructor: "How easy was it to approach the instructor with questions or concerns?",
-    instructionSpeed: "Was the speed with which your instructor presented the course material too fast or too slow?",
-    anythingElse: "Is there anything else you think your instructor should know?",
+    approachableInstructor:
+      "How easy was it to approach the instructor with questions or concerns?",
+    instructionSpeed:
+      "Was the speed with which your instructor presented the course material too fast or too slow?",
+    anythingElse:
+      "Is there anything else you think your instructor should know?",
     courseAttended: "I attended the course:",
     genderIdentification: "I identify as:",
     besideWork: "I work besides my studies (h/per week):",
-    coursesAmount: "How many courses do you attend this semester?"
-  }
+    coursesAmount: "How many courses do you attend this semester?",
+  },
 };

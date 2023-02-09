@@ -35,14 +35,27 @@ export default {
   components: {
     BarChart,
   },
-  data() {
-    return {
-      userAmount: 10,
-      negativeSpeed: 3,
-      positiveSpeed: 7,
-      negativeAudio: 8,
-      positiveAudio: 2,
-    };
+  props: {
+    userAmount: {
+      type: Number,
+      required: true,
+    },
+    negativeSpeed: {
+      type: Number,
+      required: true,
+    },
+    positiveSpeed: {
+      type: Number,
+      required: true,
+    },
+    negativeAudio: {
+      type: Number,
+      required: true,
+    },
+    positiveAudio: {
+      type: Number,
+      required: true,
+    },
   },
 };
 </script>
