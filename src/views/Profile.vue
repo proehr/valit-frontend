@@ -110,7 +110,7 @@
             no-caps
             color="primary"
             :label="$t('profileRemove')"
-            :class="{ disabled: !image }"
+            :class="{ disabled: !imageByteArr }"
             @click="deleteImage"
           />
         </div>
@@ -219,24 +219,26 @@ export default {
             // password: this.password,
           }),
         });
-      const {
-        isError: isUpdateProfilError,
-        errorMessage: updateProfilErrormessage,
-      } = await useFetch<DataFile>("http://localhost:8080/images/", {
-        method: "POST",
-        // mode: "no_cors",
-        headers: {
-          Authorization: token,
-        },
-        body: this.imageFormData,
-      });
+      if (this.imageFormData) {
+        const {
+          isError: isUpdateProfilError,
+          errorMessage: updateProfilErrormessage,
+        } = await useFetch<DataFile>("http://localhost:8080/images/", {
+          method: "POST",
+          // mode: "no_cors",
+          headers: {
+            Authorization: token,
+          },
+          body: this.imageFormData,
+        });
 
-      if (isUpdateError.value) {
-        this.isLoading = false;
+        if (isUpdateError.value) {
+          this.isLoading = false;
 
-        // store.setUser(data.value as User);
-        // console.log(store.user);
-        return;
+          // store.setUser(data.value as User);
+          // console.log(store.user);
+          return;
+        }
       }
     },
     triggerQFile: function () {
@@ -263,8 +265,9 @@ export default {
     },
     onRejected: function () {},
     deleteImage: function () {
-      this.userModel.picture = "";
       this.image = null;
+      this.imageFormData = new FormData();
+      this.imageByteArr = "";
     },
   },
 };
