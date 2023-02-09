@@ -1,5 +1,4 @@
 <template>
-  {{ userModel }}
   <HeaderLayout :title="$t('profileProfile')" />
   <q-form
     @submit="update"
@@ -187,7 +186,8 @@ export default {
     axios
       .request(config)
       .then((response: { data: string }) => {
-        if (response.data) this.imageByteArr = response.data;
+        console.log(response.data);
+        if (response.data) this.imageByteArr = response.data.image;
       })
       .catch((error: { message: any }) => {
         this.$q.notify({
