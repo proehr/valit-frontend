@@ -119,7 +119,7 @@ export default {
             JSON.stringify(vote)
           );
 
-          this.$emit("sentEvaluation");
+          this.$emit("sendEvaluation");
         })
         .catch((error: { message: any }) => {
           this.$q.notify({
