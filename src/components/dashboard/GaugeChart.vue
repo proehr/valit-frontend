@@ -3,17 +3,9 @@
     <q-card-section class="q-pb-sm">
       <div class="row justify-between flex-center q-gutter-x-sm">
         <div class="text-subtitle2 col-7">{{ $t("gaugeCourseRating") }}</div>
-        <q-select
-          dense
-          outlined
-          v-model="model"
-          class="col"
-          :options="options"
-          @update:model-value="updateChart()"
-        />
       </div>
     </q-card-section>
-    <q-card-section class="q-pl-xs q-pr-md q-pb-lg">
+    <q-card-section class="q-px-sm q-pb-lg">
       <div>
         <apexchart
           type="radialBar"
@@ -22,7 +14,7 @@
           :series="series"
         />
       </div>
-      <div class="text-center text-weight-medium text-grey-5 q-mt-sm">
+      <div class="text-center text-weight-medium text-grey-5 q-px-sm q-mt-sm">
         {{ $t("gaugeCourseRatingText") }}
       </div>
     </q-card-section>
@@ -30,13 +22,20 @@
 </template>
 
 <script lang="ts">
-import { ref } from "vue";
 export default {
+  props: {
+    overAllRating: {
+      type: String,
+      required: true,
+    },
+  },
+  computed: {
+    series(): any[] {
+      return [this.overAllRating];
+    },
+  },
   data() {
     return {
-      options: ["2022", "2023"],
-      model: ref("2022"),
-      series: [76],
       chartOptions: {
         chart: {
           type: "radialBar",
@@ -81,13 +80,6 @@ export default {
         },
       },
     };
-  },
-  methods: {
-    updateChart: function () {
-      console.log(this.model);
-      if (this.model == "2023") this.series = [90];
-      else this.series = [76];
-    },
   },
 };
 </script>
