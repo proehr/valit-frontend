@@ -19,8 +19,8 @@
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_group" color="grey-5" class="q-mr-sm" />
-            {{ users.length }}/{{ course.studentCount }}
-            {{ $t("liveFeedbackParticipants") }}
+            {{ users.length }} / {{ course.studentCount }}
+            {{ $t("participantNumber") }}
           </div>
         </div>
       </template>
@@ -122,8 +122,7 @@ export default {
     if (!store.user) return;
 
     const config = {
-      // TODO: Change to real course id
-      url: "http://localhost:8080/api/courses/1/qr-code",
+      url: `http://localhost:8080/api/courses/${this.course.id}/qr-code`,
       method: "GET",
       headers: {
         Authorization: `Bearer ${store.user.token}`,

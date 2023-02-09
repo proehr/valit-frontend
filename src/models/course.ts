@@ -71,7 +71,7 @@ export function formatCourseTime(course: Course, withInterval?: boolean) {
     ${formatWeekday(course.weekday)}
               ${timeStart}-${timeEnd}
                |
-               ${course.interval.toLocaleLowerCase()}`;
+               ${course.interval?.toLocaleLowerCase()}`;
     return courseTimeFormatted;
   }
   const courseTimeFormatted = `
