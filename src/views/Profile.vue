@@ -46,11 +46,12 @@
             outlined
             dense
             bg-color="white"
+            readonly
             :label="$t('profileEmail')"
             v-model="userModel.username"
           />
         </div>
-        <div class="col q-pb-md">
+        <!-- <div class="col">
           <q-input
             outlined
             dense
@@ -68,7 +69,7 @@
               />
             </template>
           </q-input>
-        </div>
+        </div> -->
       </div>
 
       <div
@@ -76,17 +77,24 @@
         :class="{ 'order-first': $q.screen.lt.sm }"
       >
         <div class="col self-center">
-          <q-avatar class="profile-image" v-if="userModel.picture" size="180px">
-            <img :src="userModel.picture" />
+          <q-avatar
+            class="profile-image"
+            v-if="imageByteArr && !image"
+            size="180px"
+          >
+            <img :src="`data:image/png;base64,${imageByteArr}`" />
           </q-avatar>
           <q-avatar
-            v-else
+            v-else-if="!image"
             icon="person"
             size="180px"
             color="grey-3"
             text-color="grey-7"
             class="profile-image"
           />
+          <q-avatar class="profile-image" v-else-if="image" size="180px">
+            <img :src="uploadedPic" />
+          </q-avatar>
         </div>
         <div class="q-file col self-center file q-pt-md row q-gutter-x-sm">
           <q-file
@@ -135,8 +143,9 @@ export default {
       userModel: {} as User,
       profilImage: ref(""),
       image: ref(null),
+      uploadedPic: "",
       isLoading: false,
-      password: "",
+      // password: "",
       avatar: "",
       isPwd: true,
       token: "",
@@ -149,8 +158,6 @@ export default {
     //   this.userModel = this.store.user;
     // }
     // return this.userModel;
-
-    this.store = useUserStore();
 
     if (!this.store.user) {
       return;
@@ -209,7 +216,7 @@ export default {
             firstName: this.userModel.firstName,
             lastName: this.userModel.lastName,
             username: this.userModel.username,
-            password: this.password,
+            // password: this.password,
           }),
         });
       const {
@@ -251,7 +258,7 @@ export default {
       this.imageFormData = new FormData();
       if (this.image) {
         this.imageFormData.append("image", this.image);
-        this.userModel.picture = URL.createObjectURL(this.image);
+        this.uploadedPic = URL.createObjectURL(this.image);
       }
     },
     onRejected: function () {},
