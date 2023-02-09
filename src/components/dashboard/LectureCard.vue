@@ -6,8 +6,9 @@
     :class="{
       'live-card shadow-3 bg-grey-1 cursor-pointer': isLive,
     }"
+    @click="toLiveCourse()"
   >
-    <q-item class="lecture-card" :to="isLive ? '/dashboard/live-feedback' : ''">
+    <q-item class="lecture-card">
       <q-item-section>
         <q-item-label class="text-weight-medium ellipsis">
           {{ course.name }}
@@ -59,6 +60,11 @@ export default {
     },
     formatCourseTime(course: Course) {
       return formatCourseTime(course, true);
+    },
+    toLiveCourse() {
+      this.$router.push(
+        this.isLive ? `/dashboard/live-feedback/${this.course.id}` : ""
+      );
     },
   },
 };

@@ -22,7 +22,7 @@ export default {
   drawerrightToday: "Heute",
   drawerrightNextdays: "Die nächsten Tage",
   drawerrightNoCourses: "Keine Kurse",
-  lastcoursesLastcourses: "Vergangene Kurse",
+  lastcoursesLastcourses: "Letzte Kurse",
   mycoursesMycourses: "Meine Kurse",
   mycoursesNew: "Kurs erstellen",
   mycourseSearch: "Kurs suchen",
@@ -190,7 +190,13 @@ export default {
     courseAttended: "Ich besuchte die Lehrveranstaltung:",
     genderIdentification: "Ich identifiziere mich als:",
     besideWork: "Neben meinem Studium arbeite ich:",
-    coursesAmount:
-      "Wie viele Kurse haben Sie dieses Semester ingesamt besucht?",
+    coursesAmount: "Wie viele Kurse haben Sie dieses Semester ingesamt besucht?"
   },
+
+  dashboard: {
+    cw: "KW",
+    attendanceHeadline: "Anzahl der Evaluationsteilnehmer",
+    noAttendance: "In diesem Kurs hat noch keine Evaluation stattgefunden",
+    noData: "Bisher keine Daten vorhanden"
+  }
 };

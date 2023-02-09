@@ -2,11 +2,9 @@
   <template v-if="!isLoading">
     <HeaderLayout
       v-if="Object.keys(course).length > 0"
-      :secondaryButtonTitle="$t('liveFeedbackGoToLive')"
       :primaryButtonTitle="$t('mycoursesEditCourse')"
       :title="course.name"
-      @primaryActionClick="showEditCourse = true"
-      @secondaryActionClick="$router.push('/dashboard/live-feedback')"
+      @primaryActionClick="editCourse()"
       :goBack="true"
     >
       <template v-slot:subTitle>
@@ -88,9 +86,11 @@
     <q-spinner-pie color="secondary" size="6em" />
   </div>
   <EditCreateCourse
-    v-model="showEditCourse"
-    :key="editCourseKey"
+    v-model="showEditCreateCourse"
+    :key="editCreateCourseKey"
+    :selectCourseId="courseId"
     @forceRerender="forceRerenderDialog"
+    @closeDialog="closeEditDialog"
   />
 </template>
 
@@ -124,70 +124,17 @@ export default {
   },
   data() {
     return {
-      showEditCourse: false,
-      editCourseKey: 1,
+      showEditCreateCourse: false,
+      editCreateCourseKey: 1,
       course: {} as Course,
       recurrentEvaluations: [] as Evaluation[],
       semesterEvaluation: {} as Evaluation,
       isLoading: true,
+      courseId: null as any,
     };
   },
   async mounted() {
-    const store = useUserStore();
-    if (!store.user) {
-      this.isLoading = false;
-      return;
-    }
-
-    const courseUrl = `http://localhost:8080/api/courses/${this.$route.params.course_id}`;
-    const {
-      data: courseData,
-      isError: courseIsError,
-      errorMessage: courseErrorMessage,
-    } = await useFetch<Course>(courseUrl, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${store.user.token}`,
-      },
-    });
-
-    if (courseIsError.value) {
-      console.log(courseErrorMessage.value);
-      this.isLoading = false;
-      return;
-    }
-
-    this.course = courseData.value as Course;
-
-    const evaluationsUrl = `http://localhost:8080/api/courses/${this.$route.params.course_id}/all-evaluations`;
-    const {
-      data: evaluationData,
-      isError: evaluationIsError,
-      errorMessage: evaluationErrorMessage,
-    } = await useFetch<Evaluation[]>(evaluationsUrl, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-        Authorization: `Bearer ${store.user.token}`,
-      },
-    });
-
-    if (evaluationIsError.value) {
-      console.log(evaluationErrorMessage.value);
-      this.isLoading = false;
-      return;
-    }
-
-    const evaluations = evaluationData.value as Evaluation[];
-    this.recurrentEvaluations = evaluations.filter(
-      (evaluation: Evaluation) => evaluation.type === EVALUATION_TYPE.REGULAR
-    );
-    this.semesterEvaluation = evaluations.filter(
-      (evaluation: Evaluation) => evaluation.type === EVALUATION_TYPE.FINAL
-    )[0];
-
-    this.isLoading = false;
+    this.getCourse();
   },
   computed: {
     mergedRatingAnswers() {
@@ -253,8 +200,16 @@ export default {
     },
   },
   methods: {
+    editCourse() {
+      this.showEditCreateCourse = true;
+      this.courseId = this.course.id;
+    },
+    closeEditDialog() {
+      this.showEditCreateCourse = false;
+      this.getCourse();
+    },
     forceRerenderDialog() {
-      this.editCourseKey += 1;
+      this.editCreateCourseKey += 1;
     },
     handleRowClick(_evt: Event, row: { id: any }, _index: number) {
       this.$router.push(`${this.$route.path}/evaluation/${row.id}/summary`);
@@ -277,6 +232,63 @@ export default {
     },
     formatProgram(course: Course) {
       return formatProgram(course);
+    },
+    async getCourse() {
+      const store = useUserStore();
+      if (!store.user) {
+        this.isLoading = false;
+        return;
+      }
+
+      const courseUrl = `http://localhost:8080/api/courses/${this.$route.params.course_id}`;
+      const {
+        data: courseData,
+        isError: courseIsError,
+        errorMessage: courseErrorMessage,
+      } = await useFetch<Course>(courseUrl, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${store.user.token}`,
+        },
+      });
+
+      if (courseIsError.value) {
+        console.log(courseErrorMessage.value);
+        this.isLoading = false;
+        return;
+      }
+
+      this.course = courseData.value as Course;
+
+      const evaluationsUrl = `http://localhost:8080/api/courses/${this.$route.params.course_id}/all-evaluations`;
+      const {
+        data: evaluationData,
+        isError: evaluationIsError,
+        errorMessage: evaluationErrorMessage,
+      } = await useFetch<Evaluation[]>(evaluationsUrl, {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${store.user.token}`,
+        },
+      });
+
+      if (evaluationIsError.value) {
+        console.log(evaluationErrorMessage.value);
+        this.isLoading = false;
+        return;
+      }
+
+      const evaluations = evaluationData.value as Evaluation[];
+      this.recurrentEvaluations = evaluations.filter(
+        (evaluation: Evaluation) => evaluation.type === EVALUATION_TYPE.REGULAR
+      );
+      this.semesterEvaluation = evaluations.filter(
+        (evaluation: Evaluation) => evaluation.type === EVALUATION_TYPE.FINAL
+      )[0];
+
+      this.isLoading = false;
     },
   },
 };

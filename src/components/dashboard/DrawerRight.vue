@@ -21,11 +21,11 @@
       </div>
 
       <!-- courses Info -->
-      <div class="lecture-info q-mt-xl">
-        <div class="text-subtitle1 q-mb-sm">
+      <div class="lecture-info q-mt-lg">
+        <div class="text-subtitle1 q-mb-lg">
           {{ $t("drawerrightUpcoming") }}
         </div>
-        <div v-if="coursesToday.length > 0 && coursesUpcoming.length > 0">
+        <div v-if="coursesToday.length == 0 && coursesUpcoming.length == 0">
           {{ $t("drawerrightNoCourses") }}
         </div>
         <div v-else>
@@ -122,6 +122,9 @@ export default {
             ? false
             : true;
         });
+
+        console.log("coursesToday", this.coursesToday);
+
         const nextCourse = courses[0];
         if (nextCourse) {
           const dateNow = moment().format("YYYY-MM-DD");

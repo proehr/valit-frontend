@@ -22,7 +22,7 @@ export default {
   drawerrightToday: "Today",
   drawerrightNextdays: "Next days",
   drawerrightNoCourses: "No courses",
-  lastcoursesLastcourses: "Last Courses",
+  lastcoursesLastcourses: "Recent Courses",
   mycoursesMycourses: "My Courses",
   mycoursesNew: "New Course",
   mycourseSearch: "Search Course",
@@ -186,6 +186,13 @@ export default {
     courseAttended: "I attended the course:",
     genderIdentification: "I identify as:",
     besideWork: "I work besides my studies (h/per week):",
-    coursesAmount: "How many courses do you attend this semester?",
+    coursesAmount: "How many courses do you attend this semester?"
   },
+
+  dashboard: {
+    cw: "CW",
+    attendanceHeadline: "Number of evaluation participants",
+    noAttendance: "No evaluation has taken place in this course yet",
+    noData: "No data available yet"
+  }
 };

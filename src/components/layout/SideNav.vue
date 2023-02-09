@@ -120,9 +120,9 @@
             </q-list>
           </q-menu>
 
-          <q-item-section avatar v-if="user.picture">
+          <q-item-section avatar v-if="imageByteArr">
             <q-avatar size="42px" class="q-mb-sm">
-              <img :src="user.picture" />
+              <img :src="`data:image/png;base64,${imageByteArr}`" />
             </q-avatar>
           </q-item-section>
           <q-item-section class="text-white">
@@ -146,29 +146,43 @@ import { ref } from "vue";
 import { useLanguageStore } from "stores/lang";
 import { useUserStore } from "src/stores/user";
 import { useCourseStore } from "src/stores/courses";
+import axios from "axios";
 
 export default {
   name: "sideNav",
   components: {},
   mounted() {
     const store = useUserStore();
-
-    if (store.user) {
-      this.user = store.user;
-      return;
+    if (!store.user) {
+      const userStringFromLocalStorage: string | null =
+        localStorage.getItem("user");
+      if (userStringFromLocalStorage) {
+        this.user = JSON.parse(userStringFromLocalStorage);
+        store.setUser(this.user);
+      } else {
+        this.$router.push("/login");
+      }
     }
+    this.$data.user = store.user;
 
-    const userStringFromLocalStorage: string | null =
-      localStorage.getItem("user");
-    if (userStringFromLocalStorage) {
-      this.user = JSON.parse(userStringFromLocalStorage);
-      store.setUser(this.user);
-      return;
-    } else {
-      this.$router.push("/login");
-    }
-    // TODO: redirect to login page, if no user was found
-    // this.$router.push("/login");
+    const config = {
+      url: "http://localhost:8080/images/",
+      method: "GET",
+      headers: {
+        Authorization: `Bearer ${store.user?.token}`,
+      },
+    };
+    axios
+      .request(config)
+      .then((response: { data: any }) => {
+        if (response.data) this.imageByteArr = response.data.image;
+      })
+      .catch((error: { message: any }) => {
+        this.$q.notify({
+          message: error.message,
+        });
+      });
+
   },
   data() {
     return {
@@ -182,6 +196,7 @@ export default {
         separator: true,
       },
       user: {} as User,
+      imageByteArr: ""
     };
   },
 

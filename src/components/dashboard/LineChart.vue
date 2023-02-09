@@ -2,37 +2,74 @@
   <q-card class="full-height">
     <q-card-section class="q-pb-sm">
       <div class="row justify-between flex-center q-gutter-x-md">
-        <div class="text-subtitle2 col">{{ $t("lineNrDialIns") }}</div>
+        <div class="text-subtitle2 col-7">
+          {{ $t("dashboard.attendanceHeadline") }}
+        </div>
         <q-select
           dense
           outlined
-          v-model="model"
+          v-model="course"
+          option-label="name"
           class="course-select col"
-          :options="options"
-          @update:model-value="updateChart()"
+          :options="courses"
         />
       </div>
     </q-card-section>
-    <q-card-section class="q-pl-xs q-pr-md">
+    <q-card-section
+      v-if="attendancePerCouse.length > 0"
+      class="q-pl-xs q-pr-md"
+    >
       <apexchart :options="chartOptions" height="185" :series="series" />
+    </q-card-section>
+    <q-card-section v-else class="q-pt-sm">
+      <div class="flex flex-center column" style="min-height: 208px">
+        <q-avatar
+          icon="r_manage_search"
+          text-color="grey-5"
+          class="bg-grey-2"
+          size="100px"
+        />
+        <div class="q-mt-md q-px-xl text-weight-medium text-grey-5 text-center">
+          {{ $t("dashboard.noAttendance") }}
+        </div>
+      </div>
     </q-card-section>
   </q-card>
 </template>
 
 <script lang="ts">
-import { ref } from "vue";
+import axios from "axios";
+import moment from "moment";
+import { useUserStore } from "src/stores/user";
+import { Course } from "src/models/course";
+
 export default {
   data() {
     return {
-      options: ["Media Programming", "Vc1", "Vc3"],
-      model: ref("Vc1"),
-      series: [
+      courses: [] as Course[],
+      course: {} as Course,
+      attendancePerCouse: [],
+      calendarWeek: [],
+    };
+  },
+  watch: {
+    course(newCourse, oldCourse) {
+      if (newCourse != oldCourse) {
+        this.getCourseAttendance(newCourse.id);
+      }
+    },
+  },
+  computed: {
+    series(): any[] {
+      return [
         {
-          name: "Percent of dial ins",
-          data: [20, 70, 40, 10, 80, 60],
+          name: this.$t("liveFeedbackTableNr"),
+          data: this.attendancePerCouse,
         },
-      ],
-      chartOptions: {
+      ];
+    },
+    chartOptions(): any {
+      return {
         chart: {
           type: "line",
           toolbar: {
@@ -58,7 +95,7 @@ export default {
         },
         xaxis: {
           type: "category",
-          categories: ["CW 40", "CW 41", "CW 42", "CW 43", "CW 44", "CW 45"],
+          categories: this.calendarWeek,
           tickAmount: 6,
           labels: {
             style: {
@@ -88,27 +125,83 @@ export default {
           },
         },
         yaxis: {
-          min: 0,
-          max: 100,
-          tickAmount: 4,
+          labels: {
+            formatter: function (val: any) {
+              return val.toFixed(0);
+            },
+          },
         },
-      },
-    };
+      };
+    },
   },
   methods: {
-    updateChart: function () {
-      console.log(this.model);
-      // if (this.model == "2023") this.series = [90];
-      // else this.series = [76];
+    getCourseAttendance(courseId: number) {
+      const store = useUserStore();
+
+      const config = {
+        headers: {
+          Authorization: `Bearer ${store.user?.token}`,
+        },
+      };
+
+      axios
+        .get(`http://localhost:8080/api/data/${courseId}/attendance`, config)
+        .then((response) => {
+          this.attendancePerCouse = response.data.map(
+            (week: any) => week.attendance
+          );
+
+          this.calendarWeek = response.data.map(
+            (week: any) =>
+              `${this.$t("dashboard.cw")} ${moment(week.date).format("w")}`
+          );
+        })
+        .catch((error) => {
+          this.$q.notify({
+            message: error.message,
+            color: "red-7",
+          });
+        });
     },
+    getLineChartData() {
+      const store = useUserStore();
+
+      const config = {
+        headers: {
+          Authorization: `Bearer ${store.user?.token}`,
+        },
+      };
+
+      axios
+        .get("http://localhost:8080/api/courses", config)
+        .then((response) => {
+          this.courses = response.data.sort((a: Course, b: Course) =>
+            a.name.localeCompare(b.name)
+          );
+          this.course = this.courses[0];
+        })
+        .catch((error) => {
+          this.$q.notify({
+            message: error.message,
+            color: "red-7",
+          });
+        });
+    },
+  },
+  mounted() {
+    this.getLineChartData();
   },
 };
 </script>
 
 <style scoped lang="scss">
 .course-select {
-  overflow: hidden;
-  white-space: nowrap;
-  text-overflow: ellipsis;
+  &:deep(.q-field__native) {
+    span {
+      overflow: hidden;
+      white-space: nowrap;
+      text-overflow: ellipsis;
+    }
+  }
 }
 </style>
