@@ -7,6 +7,7 @@ export interface Question {
   visualizationType: VisualizationType;
   sectionNumber: number;
   choices?: Choice[] | null | undefined;
+  isError?: boolean;
 }
 
 export interface Answer {
@@ -38,4 +39,10 @@ export type VisualizationType =
 export interface SingleQuestion {
   question: string;
   answer: string;
+}
+
+export interface StudentAnswers {
+  id: number;
+  questionType: QuestionType;
+  answer: { value: string | number | null };
 }

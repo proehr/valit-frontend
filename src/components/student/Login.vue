@@ -133,16 +133,11 @@ export default {
         .then((response) => {
           this.store.setShortCode(shortCode);
           this.store.setCurrentEvaluation(response.data as ShortEvaluation);
-          this.router.push(`live/${shortCode}/feedback`);
-        })
-        .catch((error) => {
-          console.log(error);
-          this.$q.notify({
-            message: this.$t("error.shortCode"),
-            color: "red-7",
-          });
-        })
-        .finally(() => {
+          localStorage.setItem(
+            "currentEvaluation",
+            JSON.stringify(response.data)
+          );
+
           const data = {
             messageType: "NEW_PARTICIPANT",
           };
@@ -155,6 +150,15 @@ export default {
                 color: "red-7",
               });
             });
+
+          this.router.push(`live/${shortCode}/feedback`);
+        })
+        .catch((error) => {
+          console.log(error);
+          this.$q.notify({
+            message: this.$t("error.shortCode"),
+            color: "red-7",
+          });
         });
     },
     connect: function () {

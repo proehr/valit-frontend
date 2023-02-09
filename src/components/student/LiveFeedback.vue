@@ -115,8 +115,10 @@ export default {
     const userVoted =
       this.checkIfUserVotedSurvey() !== undefined ? true : false;
     const voteAnswer = this.checkIfUserVotedSurvey()?.answer;
+    const shortCode = this.$route.params.id;
 
     return {
+      shortCode,
       surveyAnswers,
       isTooFast,
       isCantHear,
@@ -127,6 +129,15 @@ export default {
     };
   },
   mounted() {
+    if (!this.store.token) {
+      const token = localStorage.getItem("studentToken");
+      if (!token) {
+        this.$router.push("/");
+        return;
+      }
+      this.store.setStudentToken(token);
+    }
+
     // load too-fast-feedback cooldown from local storage
     const feedbackTooFast = localStorage.getItem("feedback-too-fast");
     if (feedbackTooFast) {
@@ -184,7 +195,7 @@ export default {
           expiresAt: Date.now() + LIVE_FEEDBACK_VOTE_COOLDOWN_MS,
         })
       );
-      const url = `http://localhost:8080/live/${this.store.shortCode}`;
+      const url = `http://localhost:8080/live/${this.shortCode}`;
       const data = {
         messageType: answer,
       };
@@ -247,7 +258,7 @@ export default {
         })
       );
 
-      const url = `http://localhost:8080/live/${this.store.shortCode}`;
+      const url = `http://localhost:8080/live/${this.shortCode}`;
       const data = {
         messageType: answer,
       };
