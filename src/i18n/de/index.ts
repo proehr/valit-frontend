@@ -196,6 +196,7 @@ export default {
   dashboard: {
     cw: "KW",
     attendanceHeadline: "Anzahl der Evaluationsteilnehmer",
-    noAttendance: "In diesem Kurs hat noch keine Evaluation stattgefunden."
+    noAttendance: "In diesem Kurs hat noch keine Evaluation stattgefunden",
+    noData: "Bisher keine Daten vorhanden"
   }
 };

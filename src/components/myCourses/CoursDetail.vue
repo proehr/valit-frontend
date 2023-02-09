@@ -2,11 +2,9 @@
   <template v-if="!isLoading">
     <HeaderLayout
       v-if="Object.keys(course).length > 0"
-      :secondaryButtonTitle="$t('liveFeedbackGoToLive')"
       :primaryButtonTitle="$t('mycoursesEditCourse')"
       :title="course.name"
       @primaryActionClick="editCourse()"
-      @secondaryActionClick="$router.push('/dashboard/live-feedback')"
       :goBack="true"
     >
       <template v-slot:subTitle>
