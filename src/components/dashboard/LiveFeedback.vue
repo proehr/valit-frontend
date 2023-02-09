@@ -80,14 +80,9 @@ export default {
     SecondaryButton,
     ShowQRCode,
   },
-  props: {
-    course: {
-      type: Object as () => Course,
-      required: true,
-    },
-  },
   data() {
     return {
+      course: {} as Course,
       isCourseLive: true,
       showQRCodeModal: false,
       qrCodeData: {} as QRCodeData,
@@ -122,16 +117,34 @@ export default {
     if (!store.user) return;
 
     const config = {
-      url: `http://localhost:8080/api/courses/${this.course.id}/qr-code`,
       method: "GET",
       headers: {
         Authorization: `Bearer ${store.user.token}`,
       },
     };
     axios
-      .request(config)
+      .get(
+        `http://localhost:8080/api/courses/${this.$route.params.course_id}`,
+        config
+      )
+      .then((response: { data: Course }) => {
+        this.course = response.data as Course;
+      })
+      .catch((error: { message: any }) => {
+        this.$q.notify({
+          message: error.message,
+          color: "red-7",
+        });
+      });
+
+    axios
+      .get(
+        `http://localhost:8080/api/courses/${this.$route.params.course_id}/qr-code`,
+        config
+      )
       .then((response: { data: QRCodeData }) => {
         this.qrCodeData = response.data;
+        this.openWebSocketConnection();
       })
       .catch((error: { message: any }) => {
         this.$q.notify({
@@ -141,7 +154,6 @@ export default {
       })
       .finally(() => {
         this.$q.loading.hide();
-        this.openWebSocketConnection();
       });
   },
   beforeUnmount() {

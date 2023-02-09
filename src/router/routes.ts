@@ -45,7 +45,7 @@ const routes: RouteRecordRaw[] = [
             name: "overview",
           },
           {
-            path: "live-feedback",
+            path: "live-feedback/:course_id",
             component: LiveFeedback,
           },
           {

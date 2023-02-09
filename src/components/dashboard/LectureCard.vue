@@ -62,7 +62,9 @@ export default {
       return formatCourseTime(course, true);
     },
     toLiveCourse() {
-      this.$router.push(this.isLive ? "/dashboard/live-feedback" : "");
+      this.$router.push(
+        this.isLive ? `/dashboard/live-feedback/${this.course.id}` : ""
+      );
     },
   },
 };
