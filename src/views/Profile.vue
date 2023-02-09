@@ -123,7 +123,7 @@ import { DataFile } from "../models/dataFile";
 import { useFetch } from "src/hooks/useFetch";
 import { useQuasar } from "quasar";
 import { ref } from "vue";
-
+import axios from "axios";
 export default {
   components: { HeaderLayout, SecondaryButton },
   name: "myProfil",
@@ -139,14 +139,54 @@ export default {
       password: "",
       avatar: "",
       isPwd: true,
-      imageFormData: {} as FormData
+      token: "",
+      imageByteArr: "",
+      imageFormData: {} as FormData,
     };
   },
-  mounted() {
-    if (this.store.user) {
-      this.userModel = this.store.user;
+  async mounted() {
+    // if (this.store.user) {
+    //   this.userModel = this.store.user;
+    // }
+    // return this.userModel;
+
+    this.store = useUserStore();
+
+    if (!this.store.user) {
+      return;
     }
-    return this.userModel;
+    this.token = `Bearer ${this.store.user.token}`;
+    // this.userModel = data.value as User;
+    const url = `http://localhost:8080/api/profile`;
+    const { data, isError, errorMessage } = await useFetch<User>(url, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: this.token,
+      },
+    });
+    this.userModel = data.value as User;
+    if (isError.value) {
+      console.log(errorMessage.value);
+      return;
+    }
+    const config = {
+      url: "http://localhost:8080/images/",
+      method: "GET",
+      headers: {
+        Authorization: this.token,
+      },
+    };
+    axios
+      .request(config)
+      .then((response: { data: string }) => {
+        if (response.data) this.imageByteArr = response.data;
+      })
+      .catch((error: { message: any }) => {
+        this.$q.notify({
+          message: error.message,
+        });
+      });
   },
 
   methods: {
@@ -181,7 +221,7 @@ export default {
         headers: {
           Authorization: token,
         },
-        body: this.imageFormData
+        body: this.imageFormData,
       });
 
       if (isUpdateError.value) {
@@ -209,8 +249,10 @@ export default {
     updateFile: function () {
       console.log(this.image);
       this.imageFormData = new FormData();
-      this.imageFormData.append("image", this.image);
-      if (this.image) this.userModel.picture = URL.createObjectURL(this.image);
+      if (this.image) {
+        this.imageFormData.append("image", this.image);
+        this.userModel.picture = URL.createObjectURL(this.image);
+      }
     },
     onRejected: function () {},
     deleteImage: function () {
