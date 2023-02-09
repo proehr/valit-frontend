@@ -2,7 +2,7 @@
   <HeaderLayout
     :title="$t('mycoursesMycourses')"
     :primaryButtonTitle="$t('mycoursesNew')"
-    @click="showModal"
+    @primaryActionClick="showModal"
   />
   <template v-if="!isLoading">
     <div class="filter row q-col-gutter-md">
@@ -98,7 +98,7 @@
   />
   <CourseAddModal
     v-model="showCourseAddModal"
-    :key="CourseAddModalKey"
+    :key="courseAddModalKey"
     @forceRerender="forceRerenderAddDialog"
     @closeDialoge="closeDialoge"
   />
@@ -136,8 +136,8 @@ export default {
       rawCourses: [] as Course[],
       selectCourse: {} as Partial<Course>,
       editCreateCourseKey: 0,
-      CourseAddModalKey: 0,
-      degreeSelect: ref(null),
+      courseAddModalKey: 0,
+      degreeSelect: ref(""),
       semesterSelect: ref(null),
       showEditCreateCourse: false,
       showCourseAddModal: false,
@@ -163,7 +163,7 @@ export default {
 
       if (this.degreeSelect)
         courses = courses.filter(
-          (course) => course.degree === this.degreeSelect
+          (course) => course.degree === this.degreeSelect.toUpperCase()
         );
 
       if (this.semesterSelect)
@@ -261,13 +261,14 @@ export default {
       this.showCourseAddModal = true;
     },
     closeDialoge() {
+      this.showCourseAddModal = false;
       this.getCourseList();
     },
     forceRerenderDialog() {
       this.editCreateCourseKey += 1;
     },
     forceRerenderAddDialog() {
-      this.CourseAddModalKey += 1;
+      this.courseAddModalKey += 1;
     },
     formatWeekday(weekday: string) {
       return formatWeekday(weekday as Weekday);

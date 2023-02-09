@@ -10,10 +10,14 @@
         spellcheck="false"
       >
         <q-card-section class="courseName q-px-lg">
-          <q-input v-model="name" Label="name" 
-          lazy-rules
-        :rules="[ val => val && val.length > 0 || 'Please type something']"
-           />
+          <q-input
+            v-model="name"
+            Label="name"
+            lazy-rules
+            :rules="[
+              (val) => (val && val.length > 0) || 'Please type something',
+            ]"
+          />
         </q-card-section>
         <!-- Time -->
         <q-card-section class="full-width q-px-lg">
@@ -30,7 +34,9 @@
                 v-model="weekday"
                 :options="dayDropdown"
                 lazy-rules
-               :rules="[ val => val && val.length > 0 || 'Please type something']"
+                :rules="[
+                  (val) => (val && val.length > 0) || 'Please select something',
+                ]"
               />
             </div>
             <div class="flex row col-md-4 col-xs-12">
@@ -42,7 +48,6 @@
                   mask="time"
                   v-model="timeStart"
                   :rules="['time']"
-                  
                 />
               </div>
               <div class="q-mt-sm text-bold q-px-sm">to</div>
@@ -54,7 +59,6 @@
                   mask="time"
                   v-model="timeEnd"
                   :rules="['time']"
-                
                 />
               </div>
             </div>
@@ -65,8 +69,10 @@
                 label="Cycle"
                 v-model="interval"
                 :options="cycleDropdown"
-                 lazy-rules
-                 :rules="[ val => val && val.length > 0 || 'Please type something']"
+                lazy-rules
+                :rules="[
+                  (val) => (val && val.length > 0) || 'Please select something',
+                ]"
               />
             </div>
           </div>
@@ -76,8 +82,16 @@
           <div class="text-subtitle1 q-mb-md">Details</div>
           <div class="row justify-between q-col-gutter-md">
             <div class="col-md-5 col-xs-12">
-              <q-input outlined v-model="program" label="Program" dense
-              lazy-rules :rules="[ val => val && val.length > 0 || 'Please type something']"  />
+              <q-input
+                outlined
+                v-model="program"
+                label="Program"
+                dense
+                lazy-rules
+                :rules="[
+                  (val) => (val && val.length > 0) || 'Please select something',
+                ]"
+              />
             </div>
             <div class="col-md-3 col-sm-5 col-xs-12">
               <q-select
@@ -87,7 +101,9 @@
                 v-model="degree"
                 :options="degreeDropdown"
                 lazy-rules
-                 :rules="[ val => val && val.length > 0 || 'Please Choose a Degree']"
+                :rules="[
+                  (val) => (val && val.length > 0) || 'Please select something',
+                ]"
               />
             </div>
             <div
@@ -100,8 +116,8 @@
                 v-model="semesterId"
                 label="Semester"
                 :options="semesterDropdown"
-                 lazy-rules
-                :rules="[ val => val  || 'Please Choose Semester']"
+                lazy-rules
+                :rules="[(val) => val || 'Please select something']"
               />
             </div>
             <div class="col-md-4 col-sm-5 col-xs-12">
@@ -111,7 +127,9 @@
                 label="Participants"
                 v-model="studentCount"
                 lazy-rules
-              :rules="[ val => val && val.length > 0 || 'Please type something']"
+                :rules="[
+                  (val) => (val && val.length > 0) || 'Please type something',
+                ]"
               />
             </div>
           </div>
@@ -123,7 +141,7 @@
             <q-icon name="info" color="grey-6" class="q-pa-xs cursor-pointer">
               <q-tooltip anchor="top middle" self="center middle">
                 <!-- TODO: change text -->
-                Lorem Ipsum Blabla
+                Please select date for semester evaluation
               </q-tooltip>
             </q-icon>
           </div>
@@ -134,9 +152,11 @@
                 outlined
                 mask="date"
                 v-model="finalEvaluationDate"
-                lazy-rules :rules="['date' ,val => val && val.length > 0 || 'Please type something']"
-                
-        
+                lazy-rules
+                :rules="[
+                  'date',
+                  (val) => (val && val.length > 0) || 'Please type something',
+                ]"
               >
                 <template v-slot:append>
                   <q-icon name="event" class="cursor-pointer">
@@ -169,66 +189,45 @@
         class="bg-grey-2 text-white q-py-md q-px-lg q-mt-xl"
       >
         <SecondaryButton v-close-popup label="Cancel" class="q-mr-xs" />
-        <q-btn no-caps v-close-popup label="Save" color="primary" @click="add" />
+        <q-btn no-caps label="Save" color="primary" @click="add" />
       </q-card-actions>
     </q-card>
   </q-dialog>
 </template>
 
 <script lang="ts">
-import { Course, Semester } from "src/models/course";
+import axios from "axios";
+import { Semester } from "src/models/course";
 import SecondaryButton from "../utils/SecondaryButton.vue";
-
 import { useFetch } from "@vueuse/core";
-import {
-  QDialog,
-  QCard,
-  QForm,
-  QCardSection,
-  QInput,
-  QSelect,
-  QIcon,
-  QTooltip,
-  QPopupProxy,
-  QDate,
-  QBtn,
-  QCardActions,
-  date,
-useQuasar,
-} from "quasar";
 import { useUserStore } from "../../stores/user";
-import { timeEnd } from "console";
-import { ref } from "vue";
+
 export default {
   components: { SecondaryButton },
-  
 
   data() {
-    
-
     return {
       user: { token: "" },
-      name: "",
-  
-      timeStart: "08:45:00",
-      timeEnd: "10:45:00",
+      name: "Name",
+      timeStart: "00:00",
+      timeEnd: "00:00",
       interval: "",
-      studentCount: 0,
-      finalEvaluationDate:"",
+      studentCount: "",
+      finalEvaluationDate: "",
       dayDropdown: [
-        "MONDAY",
-        "TUESDAY",
-        "WEDENSDAY",
-        "THURSDAY",
-        "FRIDAY",
-        "SATURDAY",
-        "SUNDAY",
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday",
+        "Saturday",
+        "Sunday",
       ],
       timeFrom: "",
       timeTo: "",
       cycle: "",
       weekday: "",
-      cycleDropdown: ["WEEKLY", "BIWEEKLY", "MONTHLY"],
+      cycleDropdown: ["Weekly", "Biweekly", "Monthly"],
       program: "",
       degree: "",
       semesterName: "",
@@ -240,7 +239,6 @@ export default {
       participants: "",
       date: "",
       dayOfWeek: new Date(),
-    
     };
   },
   props: {
@@ -249,11 +247,6 @@ export default {
     },
     courseId: {
       type: Boolean,
-    },
-  },
-  computed: {
-    isCreateMode() {
-     
     },
   },
   async mounted() {
@@ -275,8 +268,6 @@ export default {
       }).then((res: any) => {
         if (res?.data?.value?.length) {
           res.data.value = JSON.parse(res.data.value);
-          console.log("semester", res.data.value);
-          console.log("semestert type", typeof res.data.value);
           this.semesterDropdown = res.data.value.map((val: any) => ({
             label: val.semesterName,
             value: val.semesterId,
@@ -284,52 +275,62 @@ export default {
         }
       });
     },
-    // generateId() {
-    //   return Math.floor(Math.random() * (100 - 1 + 1)) + 1;
-    // },
+    add() {
+      const ref = this.$refs.courseForm as any;
 
-    add: async function (evt: { target: any }) {
-      let body: any = {};
-        // body.id = this.generateId()
-      if (this.name) body["name"] = this.name;
-      if (this.timeStart) body["timeStart"] = this.timeStart;
-      if (this.timeEnd) body["timeEnd"] = this.timeEnd;
-      if (this.interval)
-        body["interval"] = this.interval
-          ? this.interval.toUpperCase()
-          : this.interval;
-      if (this.studentCount) body["studentCount"] = this.studentCount;
-      if (this.finalEvaluationDate) body["finalEvaluationDate"]=new Date();
-      if (this.timeFrom) body["timeFrom"] = this.timeFrom;
-      if (this.timeTo) body["timeTo"] = this.timeTo;
-      if (this.cycle) body["cycle"] = this.cycle;
-      if (this.program) body["program"] = this.program;
-      if (this.degree) body["degree"] = this.degree;
-      if (this.semesterName) body["semesterName"] = this.semesterName;
-      if (this.semesterId?.value) body["semester"] = this.semesterId.value as any;
-      if (this.participants) body["participants"] = this.participants;
-      if (this.date) body["date"] = this.date;
-      if (this.weekday) body["weekday"] = this.weekday;
-    //   if (this.semester) body["semester"] = this.semesterId;
-      if (this.dayOfWeek) body["dayOfWeek"] = this.dayOfWeek;
-      // else body["dayOfWeek"] = new Date();
-      console.log("body : ", body);
-      await useFetch<Course>("http://localhost:8080/api/courses", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${this.user.token}`,
-        },
-        body: JSON.stringify(body),
-        
-      }).then(() => {
-        console.log("added");
-        this.closeDialog();
-        alert(" Success");
+      ref.validate().then(async (success: any) => {
+        if (success) {
+          let body: any = {};
+          if (this.name) body["name"] = this.name;
+          if (this.timeStart) body["timeStart"] = this.timeStart;
+          if (this.timeEnd) body["timeEnd"] = this.timeEnd;
+          if (this.interval) body["interval"] = this.interval.toUpperCase();
+          if (this.studentCount) body["studentCount"] = this.studentCount;
+          if (this.finalEvaluationDate)
+            body["finalEvaluationDate"] = new Date();
+          if (this.timeFrom) body["timeFrom"] = this.timeFrom;
+          if (this.timeTo) body["timeTo"] = this.timeTo;
+          if (this.cycle) body["cycle"] = this.cycle;
+          if (this.program) body["program"] = this.program;
+          if (this.degree) body["degree"] = this.degree.toLocaleUpperCase();
+          if (this.semesterName) body["semesterName"] = this.semesterName;
+          if (this.semesterId?.value)
+            body["semester"] = this.semesterId.value as any;
+          if (this.participants) body["participants"] = this.participants;
+          if (this.date) body["date"] = this.date;
+          if (this.weekday) body["weekday"] = this.weekday.toUpperCase();
+          if (this.dayOfWeek) body["dayOfWeek"] = this.dayOfWeek;
+
+          const config = {
+            method: "POST",
+            url: "http://localhost:8080/api/courses",
+            headers: {
+              Authorization: `Bearer ${this.user.token}`,
+              "Content-Type": "application/json",
+            },
+            data: JSON.stringify(body),
+          };
+
+          axios
+            .request(config)
+            .then(() => {
+              this.$q.notify({
+                type: "positive",
+                message: "Added course successfully",
+              });
+              this.closeDialog();
+            })
+            .catch((error) => console.log(error));
+        } else {
+          this.$q.notify({
+            type: "negative",
+            message: "Please check your inputs",
+          });
+        }
       });
     },
     closeDialog() {
-     
+      this.$emit("forceRerender");
       this.$emit("closeDialoge");
     },
   },
