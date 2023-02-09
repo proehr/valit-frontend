@@ -12,6 +12,7 @@ export interface Course {
   interval: IntervalType;
   semester: Semester;
   weekday: Weekday;
+  finalEvaluationDate: Date;
 }
 
 export interface Semester {

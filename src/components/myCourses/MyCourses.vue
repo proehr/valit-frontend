@@ -2,7 +2,7 @@
   <HeaderLayout
     :title="$t('mycoursesMycourses')"
     :primaryButtonTitle="$t('mycoursesNew')"
-    @primaryActionClick="showEditCreateCourse = true"
+    @primaryActionClick="showModal"
   />
   <template v-if="!isLoading">
     <div class="filter row q-col-gutter-md">
@@ -64,19 +64,23 @@
               flat
               icon="more_vert"
               class="q-my-xs"
-              @click.stop="onEdit(props.row)"
+              @click.stop
             >
-              <q-menu transition-show="jump-down" transition-hide="jump-up">
+              <q-menu
+                auto-close
+                transition-show="jump-down"
+                transition-hide="jump-up"
+              >
                 <q-list separator style="min-width: 140px">
-                  <q-item clickable @click="showEditCreateCourse = true">
+                  <q-item clickable @click="onEdit(props.row)">
                     <q-item-section>{{
                       $t("mycoursesEditCourse")
                     }}</q-item-section>
                   </q-item>
-                  <q-item clickable>
-                    <q-item-section>{{
-                      $t("mycoursesDeleteCourse")
-                    }}</q-item-section>
+                  <q-item clickable @click="onDelete(props.row)">
+                    <q-item-section
+                      >{{ $t("mycoursesDeleteCourse") }}
+                    </q-item-section>
                   </q-item>
                 </q-list>
               </q-menu>
@@ -92,7 +96,15 @@
   <EditCreateCourse
     v-model="showEditCreateCourse"
     :key="editCreateCourseKey"
+    :selectCourseId="selectCourse"
     @forceRerender="forceRerenderDialog"
+    @closeDialog="closeEditDialog"
+  />
+  <CourseAddModal
+    v-model="showCourseAddModal"
+    :key="courseAddModalKey"
+    @forceRerender="forceRerenderAddDialog"
+    @closeDialog="closeAddDialog"
   />
 </template>
 
@@ -101,6 +113,7 @@ import { QTableProps, useQuasar } from "quasar";
 import { ref } from "vue";
 import HeaderLayout from "../layout/HeaderLayout.vue";
 import EditCreateCourse from "../dialogs/CourseEditModal.vue";
+import CourseAddModal from "../dialogs/CourseAddModal.vue";
 import { useFetch } from "src/hooks/useFetch";
 import { filter } from "compression";
 import { useUserStore } from "../../stores/user";
@@ -114,7 +127,7 @@ import {
 
 export default {
   name: "MyCourses",
-  components: { HeaderLayout, EditCreateCourse },
+  components: { HeaderLayout, EditCreateCourse, CourseAddModal },
   setup() {
     const nf = useQuasar();
     return {
@@ -125,19 +138,22 @@ export default {
     return {
       filter: ref(""),
       rawCourses: [] as Course[],
+      selectCourse: null as any,
       editCreateCourseKey: 0,
-      degreeSelect: ref(null),
+      courseAddModalKey: 0,
+      degreeSelect: ref(""),
       semesterSelect: ref(null),
       showEditCreateCourse: false,
+      showCourseAddModal: false,
       isLoading: true,
       pagination: {
         sortBy: "name",
         page: 1,
       },
       searchString: "",
+      user: { token: "" },
     };
   },
-
   computed: {
     courses() {
       let courses = this.rawCourses;
@@ -151,7 +167,7 @@ export default {
 
       if (this.degreeSelect)
         courses = courses.filter(
-          (course) => course.degree === this.degreeSelect
+          (course) => course.degree === this.degreeSelect.toUpperCase()
         );
 
       if (this.semesterSelect)
@@ -215,16 +231,72 @@ export default {
   },
   methods: {
     onEdit(row: any) {
-      console.log(row);
+      this.selectCourse = row.id;
+      this.showEditCreateCourse = true;
     },
     handleRowClick(_evt: Event, row: { id: any }, _index: number) {
       this.$router.push(`/courses/${row.id}`);
     },
+    async getCourseList() {
+      this.isLoading = true;
+      const { data, isError, errorMessage, isLoading } = await useFetch<
+        Course[]
+      >("http://localhost:8080/api/courses", {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${this.user.token}`,
+        },
+      });
+
+      this.isLoading = isLoading.value;
+      if (isError.value) {
+        this.nf.notify({
+          type: "negative",
+          message: this.$t(errorMessage.value!),
+        });
+        return;
+      }
+
+      this.rawCourses = (data.value as Course[]) ?? [];
+      this.courses = this.rawCourses;
+      this.isLoading = false;
+    },
+    showModal() {
+      console.log("showModal");
+      this.showCourseAddModal = true;
+    },
+    closeAddDialog() {
+      this.showCourseAddModal = false;
+      this.getCourseList();
+    },
+    closeEditDialog() {
+      this.showEditCreateCourse = false;
+      this.getCourseList();
+    },
     forceRerenderDialog() {
       this.editCreateCourseKey += 1;
     },
+    forceRerenderAddDialog() {
+      this.courseAddModalKey += 1;
+    },
     formatWeekday(weekday: string) {
       return formatWeekday(weekday as Weekday);
+    },
+    async onDelete(row: any) {
+      await useFetch<Course[]>("http://localhost:8080/api/courses/" + row.id, {
+        method: "DELETE",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${this.user.token}`,
+        },
+      })
+        .then((res) => {
+          if (res) {
+            this.getCourseList();
+          }
+        })
+        .catch((err) => console.error(err));
     },
   },
   async mounted() {
@@ -254,6 +326,7 @@ export default {
 
     this.rawCourses = (data.value as Course[]) ?? [];
     this.courses = this.rawCourses;
+    this.$data.user = store.user as any;
   },
 };
 </script>
