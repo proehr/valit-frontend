@@ -1,8 +1,9 @@
 <template>
   <template v-if="isCourseLive">
     <HeaderLayout
+      v-if="course"
       class="q-my-xl"
-      title="Media Programming"
+      :title="course.name"
       secondaryButtonIcon="r_picture_in_picture"
       secondaryButtonTooltip="Open in Picture-in-Picture"
       :primaryButtonTitle="$t('liveFeedbackShowQR')"
@@ -14,11 +15,12 @@
         <div class="row q-gutter-x-lg q-gutter-y-sm">
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_schedule" color="grey-5" class="q-mr-sm" />
-            <div>Mo, 14:00-15:30 | weekly</div>
+            <div>{{ formatCourseTime(course) }}</div>
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
-            {{ users.length }}/20 {{ $t("liveFeedbackParticipants") }}
+            {{ users.length }}/{{ course.studentCount }}
+            {{ $t("liveFeedbackParticipants") }}
           </div>
         </div>
       </template>
@@ -67,6 +69,7 @@ import { QRCodeData } from "src/models/models";
 import { SOCKET_URL } from "../../config";
 import * as Stomp from "stompjs";
 import { SocketMessage, SOCKET_MESSAGE_TYPE } from "src/models/socket";
+import { Course, formatCourseTime } from "src/models/course";
 
 export default {
   components: {
@@ -76,6 +79,12 @@ export default {
     SurveyLive,
     SecondaryButton,
     ShowQRCode,
+  },
+  props: {
+    course: {
+      type: Object as () => Course,
+      required: true,
+    },
   },
   data() {
     return {
@@ -247,6 +256,9 @@ export default {
         this.client.unsubscribe("/queue/CvvmJ");
         this.webSocket.close();
       }
+    },
+    formatCourseTime(course: Course) {
+      return formatCourseTime(course, true);
     },
     showQRCode() {
       this.showQRCodeModal = true;

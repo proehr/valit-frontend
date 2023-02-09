@@ -6,7 +6,7 @@ export interface Course {
   degree: string;
   timeStart: string;
   timeEnd: string;
-  dates: Date[];
+  dates: string[];
   studentCount: number;
   interval: IntervalType;
   semester: Semester;
@@ -61,8 +61,9 @@ export function formatWeekday(weekday: Weekday) {
 }
 
 export function formatCourseTime(course: Course, withInterval?: boolean) {
-  const timeStart = moment(course.timeStart, "HH:mm:ss").format("hh:mm");
-  const timeEnd = moment(course.timeEnd, "HH:mm:ss").format("hh:mm");
+  if (!course) return;
+  const timeStart = moment(course.timeStart, "HH:mm:ss").format("HH:mm");
+  const timeEnd = moment(course.timeEnd, "HH:mm:ss").format("HH:mm");
   if (withInterval) {
     const courseTimeFormatted = `
     ${formatWeekday(course.weekday)}
@@ -74,4 +75,15 @@ export function formatCourseTime(course: Course, withInterval?: boolean) {
   const courseTimeFormatted = `
   ${formatWeekday(course.weekday)} ${timeStart}-${timeEnd}`;
   return courseTimeFormatted;
+}
+
+export function calculateIsLive(timeStart: string, timeEnd: string): boolean {
+  const format = "HH:mm:ss";
+  const timestampNow = moment(moment(Date.now()), format);
+  const lectureStart = moment(timeStart, format);
+  const lectureEnd = moment(timeEnd, format);
+  const isLive = timestampNow.isBetween(lectureStart, lectureEnd)
+    ? true
+    : false;
+  return isLive;
 }

@@ -2,13 +2,15 @@
   <q-card
     clickable
     bordered
-    class="q-py-sm"
-    :class="{ 'live-card shadow-3 bg-grey-1': isLive }"
+    class="q-py-sm q-my-sm"
+    :class="{
+      'live-card shadow-3 bg-grey-1 cursor-pointer': isLive,
+    }"
   >
-    <q-item>
+    <q-item class="lecture-card" :to="isLive ? '/dashboard/live-feedback' : ''">
       <q-item-section>
         <q-item-label class="text-weight-medium ellipsis">
-          {{ lecture.title }}
+          {{ course.name }}
         </q-item-label>
         <q-item-label
           class="text-caption flex items-center q-gutter-x-sm q-pt-xs"
@@ -17,7 +19,7 @@
             <q-icon name="r_fiber_manual_record" size="5px" class="q-mr-xs" />
             LIVE
           </q-badge>
-          <span>{{ lecture.date }}</span>
+          <span>{{ formatCourseTime(course) }}</span>
         </q-item-label>
       </q-item-section>
     </q-item>
@@ -25,17 +27,38 @@
 </template>
 
 <script lang="ts">
+import { useUserStore } from "src/stores/user";
+import {
+  type Course,
+  formatCourseTime,
+  formatWeekday,
+  Weekday,
+} from "../../models/course";
+
 export default {
   name: "lectureCard",
-  data() {
+  props: {
+    course: {
+      type: Object as () => Course,
+      required: true,
+    },
+    isLive: {
+      type: Boolean,
+      required: false,
+    },
+  },
+  setup() {
+    const store = useUserStore();
     return {
-      isLive: true,
+      store,
     };
   },
-  props: {
-    lecture: {
-      type: Object,
-      required: true,
+  methods: {
+    formatWeekday(weekday: string) {
+      return formatWeekday(weekday as Weekday);
+    },
+    formatCourseTime(course: Course) {
+      return formatCourseTime(course, true);
     },
   },
 };
@@ -44,6 +67,10 @@ export default {
 <style scoped lang="scss">
 .q-card {
   max-width: 270px;
+}
+
+.lecture-card .q-focus-helper {
+  display: none;
 }
 
 .live-card {
