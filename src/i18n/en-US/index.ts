@@ -192,6 +192,7 @@ export default {
   dashboard: {
     cw: "CW",
     attendanceHeadline: "Number of evaluation participants",
-    noAttendance: "No evaluation has taken place in this course yet"
+    noAttendance: "No evaluation has taken place in this course yet",
+    noData: "No data available yet"
   }
 };

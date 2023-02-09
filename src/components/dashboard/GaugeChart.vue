@@ -5,7 +5,20 @@
         <div class="text-subtitle2 col-7">{{ $t("gaugeCourseRating") }}</div>
       </div>
     </q-card-section>
-    <q-card-section class="q-px-sm q-pb-lg">
+    <q-card-section v-if="overAllRating == '-1'">
+      <div class="flex flex-center column q-mt-sm" style="min-height: 208px">
+        <q-avatar
+          icon="r_manage_search"
+          text-color="grey-5"
+          class="bg-grey-2"
+          size="100px"
+        />
+        <div class="q-mt-md q-px-xl text-weight-medium text-grey-5 text-center">
+          {{ $t("dashboard.noData") }}
+        </div>
+      </div>
+    </q-card-section>
+    <q-card-section v-else class="q-px-sm q-pb-lg">
       <div>
         <apexchart
           type="radialBar"

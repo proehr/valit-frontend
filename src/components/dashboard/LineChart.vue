@@ -24,7 +24,7 @@
     <q-card-section v-else class="q-pt-sm">
       <div class="flex flex-center column" style="min-height: 208px">
         <q-avatar
-          icon="person"
+          icon="r_manage_search"
           text-color="grey-5"
           class="bg-grey-2"
           size="100px"
@@ -161,7 +161,7 @@ export default {
             message: error.message,
             color: "red-7",
           });
-        })
+        });
     },
     getLineChartData() {
       const store = useUserStore();
