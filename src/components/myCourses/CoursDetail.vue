@@ -5,7 +5,7 @@
       :secondaryButtonTitle="$t('liveFeedbackGoToLive')"
       :primaryButtonTitle="$t('mycoursesEditCourse')"
       :title="course.name"
-      @primaryActionClick="showEditCreateCourse = true"
+      @primaryActionClick="editCourse()"
       @secondaryActionClick="$router.push('/dashboard/live-feedback')"
       :goBack="true"
     >
@@ -90,7 +90,7 @@
   <EditCreateCourse
     v-model="showEditCreateCourse"
     :key="editCreateCourseKey"
-    :selectCourseId="course.id"
+    :selectCourseId="courseId"
     @forceRerender="forceRerenderDialog"
     @closeDialog="closeEditDialog"
   />
@@ -132,6 +132,7 @@ export default {
       recurrentEvaluations: [] as Evaluation[],
       semesterEvaluation: {} as Evaluation,
       isLoading: true,
+      courseId: null as any,
     };
   },
   async mounted() {
@@ -201,6 +202,10 @@ export default {
     },
   },
   methods: {
+    editCourse() {
+      this.showEditCreateCourse = true;
+      this.courseId = this.course.id;
+    },
     closeEditDialog() {
       this.showEditCreateCourse = false;
       this.getCourse();
