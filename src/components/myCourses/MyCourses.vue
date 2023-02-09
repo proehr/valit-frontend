@@ -9,11 +9,13 @@
       <q-input
         outlined
         dense
+        clearable
         bg-color="white"
         debounce="300"
         class="col-sm-6 col-xs-12"
         :placeholder="$t('mycourseSearch')"
-        v-model="filter"
+        v-model="searchString"
+        @input="pagination.page = 1"
       >
         <template v-slot:prepend>
           <q-icon name="search" />
@@ -28,6 +30,7 @@
         :label="$t('mycourseDegree')"
         v-model="degreeSelect"
         :options="degreeOptions"
+        @input="pagination.page = 1"
       />
       <q-select
         outlined
@@ -38,16 +41,19 @@
         :label="$t('mycourseSemester')"
         v-model="semesterSelect"
         :options="semesterOptions"
+        @input="pagination.page = 1"
       />
     </div>
     <div class="q-mt-xl">
       <q-table
         row-key="name"
         class="course-table"
+        binary-state-sort
         :grid="$q.screen.xs"
         :columns="columnsTable"
         :filter="filter"
         :rows="courses"
+        :pagination.sync="pagination"
         @row-click="handleRowClick"
       >
         <template v-slot:body-cell-actions="props">
@@ -103,6 +109,7 @@ import {
   formatCourseTime,
   formatWeekday,
   Weekday,
+  formatProgram,
 } from "src/models/course";
 
 export default {
@@ -117,23 +124,50 @@ export default {
   data() {
     return {
       filter: ref(""),
-      courses: [] as Course[],
+      rawCourses: [] as Course[],
       editCreateCourseKey: 0,
       degreeSelect: ref(null),
       semesterSelect: ref(null),
       showEditCreateCourse: false,
       isLoading: true,
+      pagination: {
+        sortBy: "name",
+        page: 1,
+      },
+      searchString: "",
     };
   },
+
   computed: {
+    courses() {
+      let courses = this.rawCourses;
+
+      if (this.searchString?.trim().length) {
+        let toSearch = this.searchString.trim().toLowerCase();
+        courses = courses.filter((course) => {
+          return course.name.toLowerCase().includes(toSearch);
+        });
+      }
+
+      if (this.degreeSelect)
+        courses = courses.filter(
+          (course) => course.degree === this.degreeSelect
+        );
+
+      if (this.semesterSelect)
+        courses = courses.filter(
+          (course) => course.semester.semesterName === this.semesterSelect
+        );
+
+      return courses;
+    },
     degreeOptions() {
       return ["Master", "Bachelor"];
-      // return [...new Set(this.courses.map((course: Course) => course.degree))];
     },
     semesterOptions() {
       return [
         ...new Set(
-          this.courses.map((course: Course) => course.semester.semesterName)
+          this.rawCourses.map((course: Course) => course.semester.semesterName)
         ),
       ];
     },
@@ -147,6 +181,7 @@ export default {
           sortable: true,
           headerStyle: "font-weight: 700",
           style: "max-width: 400px; min-width: 400px; font-weight: 600",
+          sort: (a, b, rowA, rowB) => a.localeCompare(b),
         },
 
         {
@@ -155,7 +190,6 @@ export default {
           align: "left",
           field: (row: Course) => row,
           format: (val: Course) => formatCourseTime(val, true),
-          sortable: true,
           headerStyle: "font-weight: 700",
           style: "width: 200px; color: #4B5563",
         },
@@ -163,9 +197,12 @@ export default {
           name: "degree",
           label: "Program",
           align: "left",
-          field: (row: Course) => row.degree,
+          field: (row: Course) => row,
+          format: (val: Course) => formatProgram(val),
           headerStyle: "font-weight: 700",
           style: "max-width: 200px;  min-width: 200px; color: #4B5563",
+          sortable: true,
+          sort: (a, b, rowA, rowB) => a.program.localeCompare(b.program),
         },
         {
           name: "actions",
@@ -215,7 +252,8 @@ export default {
       return;
     }
 
-    this.courses = (data.value as Course[]) ?? [];
+    this.rawCourses = (data.value as Course[]) ?? [];
+    this.courses = this.rawCourses;
   },
 };
 </script>

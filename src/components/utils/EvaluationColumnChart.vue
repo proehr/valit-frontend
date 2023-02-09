@@ -12,27 +12,36 @@
 </template>
 
 <script lang="ts">
+import { Choice } from "src/models/question";
+
 export default {
   name: "EvaluationBarChart",
   props: {
-    labels: {
-      type: Array as () => string[],
+    choices: {
+      type: Array as () => Choice[],
       required: true,
     },
     data: {
       type: Array as () => number[],
       required: true,
     },
+    bothSidesNegative: {
+      type: Boolean,
+    },
   },
   data() {
     return {
       series: [
         {
-          name: "Students",
+          name: this.$t("evaluation.studentsLabel"),
           data: this.data,
         },
       ],
-      chartOptions: {
+    };
+  },
+  computed: {
+    chartOptions() {
+      return {
         chart: {
           type: "bar",
           stacked: true,
@@ -40,13 +49,7 @@ export default {
             show: false,
           },
         },
-        colors: [
-          "rgba(239, 70, 70, 1)",
-          "rgba(255, 98, 98,1)",
-          "rgba(68, 75, 243, 1)",
-          "rgba(13, 193, 139, 1)",
-          "rgba(101, 235, 171, 1)",
-        ],
+        colors: this.colors,
         plotOptions: {
           bar: {
             columnWidth: "18px",
@@ -120,7 +123,7 @@ export default {
           show: false,
         },
         xaxis: {
-          categories: this.labels,
+          categories: this.choicesLabels,
           labels: {
             style: {
               fontSize: "12px",
@@ -135,10 +138,38 @@ export default {
             style: {
               fontSize: "12px",
             },
+            formatter: function (val: number) {
+              return val.toFixed(0);
+            },
           },
         },
-      },
-    };
+      };
+    },
+    colors() {
+      if (!this.bothSidesNegative) {
+        return [
+          "rgba(239, 70, 70, 1)",
+          "rgba(255, 98, 98,1)",
+          "rgba(68, 75, 243, 1)",
+          "rgba(13, 193, 139, 1)",
+          "rgba(101, 235, 171, 1)",
+        ];
+      }
+      return [
+        "rgba(239, 70, 70, 1)",
+        "rgba(255, 98, 98,1)",
+        "rgba(13, 193, 139, 1)",
+        "rgba(255, 98, 98,1)",
+        "rgba(239, 70, 70, 1)",
+      ];
+    },
+    choicesLabels(): string[] {
+      return this.choices
+        .sort((a: Choice, b: Choice) => {
+          return a.choiceValue - b.choiceValue;
+        })
+        .map((a: Choice) => this.$t(a.choiceKey));
+    },
   },
 };
 </script>

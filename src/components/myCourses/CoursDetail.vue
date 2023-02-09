@@ -16,12 +16,12 @@
             <div>{{ formatCourseTime(course) }}</div>
           </div>
           <div class="text-grey-6 flex items-center">
-            <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
-            {{ course.studentCount }} {{ $t('liveFeedbackParticipants') }}
+            <q-icon name="r_group" color="grey-5" class="q-mr-sm" />
+            {{ course.studentCount }} {{ $t("participantNumber") }}
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_school" color="grey-5" class="q-mr-sm" />
-            {{ course.degree }}
+            {{ formatProgram(course) }}
           </div>
           <div class="text-grey-6 flex items-center">
             <q-icon name="r_calendar_today" color="grey-5" class="q-mr-sm" />
@@ -33,7 +33,11 @@
     <div class="row justify-between items-baseline">
       <div class="q-my-md text-subtitle1">Semesterevaluation</div>
       <div
-        v-if="semesterEvaluation && Object.keys(semesterEvaluation).length > 0"
+        v-if="
+          semesterEvaluation &&
+          Object.keys(semesterEvaluation).length > 0 &&
+          semesterEvaluation.questions[0].answers.length > 0
+        "
         class="q-my-md text-body2 cursor-pointer"
         @click="goToSemesterEvaluation"
       >
@@ -41,7 +45,11 @@
       </div>
     </div>
     <template
-      v-if="semesterEvaluation && Object.keys(semesterEvaluation).length > 0"
+      v-if="
+        semesterEvaluation &&
+        Object.keys(semesterEvaluation).length > 0 &&
+        semesterEvaluation.questions[0].answers.length > 0
+      "
     >
       <div class="row q-col-gutter-md">
         <div class="col-xs-12 col-sm">
@@ -87,6 +95,7 @@
 </template>
 
 <script lang="ts">
+import moment from "moment";
 import type { QTableProps } from "quasar";
 import HeaderLayout from "../../components/layout/HeaderLayout.vue";
 import CoursRatingCard from "./semesterEvaluation/CoursRatingCard.vue";
@@ -99,6 +108,7 @@ import {
   Course,
   formatCourseTime,
   formatWeekday,
+  formatProgram,
   Weekday,
 } from "../../models/course";
 import { Evaluation, EVALUATION_TYPE } from "src/models/evaluation";
@@ -194,9 +204,7 @@ export default {
       return mergedAnswers;
     },
     attendancePercentage() {
-      const courseAttendanceQuestion = this.semesterEvaluation.questions.filter(
-        (question: Question) => question.questionPosition == 19
-      )[0];
+      const courseAttendanceQuestion = this.semesterEvaluation.questions[18];
 
       if (!courseAttendanceQuestion) return;
       const visitedOften = courseAttendanceQuestion.answers.filter(
@@ -209,10 +217,7 @@ export default {
       );
     },
     suggestions() {
-      const courseSuggestionsQuestion =
-        this.semesterEvaluation.questions.filter(
-          (question: Question) => question.questionPosition == 4
-        )[0];
+      const courseSuggestionsQuestion = this.semesterEvaluation.questions[3];
 
       if (!courseSuggestionsQuestion) return;
       return courseSuggestionsQuestion.answers.slice(0, 3);
@@ -222,7 +227,7 @@ export default {
         {
           name: "name",
           label: "Name",
-          field: (row: Evaluation) => row.title, // row.name
+          field: (row: Evaluation) => this.formatEvaluationTitle(row), // row.name
           align: "left",
           headerStyle: "font-weight: 700",
           style: "max-width: 300px; min-width: 300px; font-weight: 600",
@@ -231,8 +236,7 @@ export default {
           name: "numberParticipants",
           label: "Number of participants",
           field: (row: Evaluation) =>
-            `${row.questions.length}/${this.course.studentCount}`,
-          // row.numberParticipants
+            `${row.participants} / ${this.course.studentCount}`,
           align: "left",
           headerStyle: "font-weight: 700",
           style: "max-width: 100px; min-width: 100px; color: #4B5563",
@@ -253,17 +257,26 @@ export default {
       this.editCourseKey += 1;
     },
     handleRowClick(_evt: Event, row: { id: any }, _index: number) {
-      console.log(row);
       this.$router.push(`${this.$route.path}/evaluation/${row.id}/summary`);
     },
     goToSemesterEvaluation() {
-      this.$router.push(`${this.$route.path}/semesterevaluation`);
+      this.$router.push(
+        `${this.$route.path}/semesterevaluation/${this.semesterEvaluation.id}`
+      );
+    },
+    formatEvaluationTitle(row: Evaluation) {
+      return row.title
+        ? row.title
+        : `${this.$t("evaluation.title")} ${moment(row.date).format("w")}`;
     },
     formatWeekday(weekday: string) {
       return formatWeekday(weekday as Weekday);
     },
     formatCourseTime(course: Course) {
       return formatCourseTime(course, true);
+    },
+    formatProgram(course: Course) {
+      return formatProgram(course);
     },
   },
 };

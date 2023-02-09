@@ -11,8 +11,10 @@ export default {
   password: "Password",
   passwordRepeat: "Repeat password",
   registerSignUp: "Create your account",
-  registerSignIn: "You already have an accountt?",
+  registerSignIn: "You already have an account?",
   registerSignInClick: "Sign in here",
+  loginPassword: "Password",
+  loginEmail: "Email",
   sidenavMycourses: "My Courses",
   overviewWelcome: "Welcome",
   tabsOverview: "Overview",
@@ -26,7 +28,7 @@ export default {
   mycourseSearch: "Search Course",
   mycourseDegree: "Degree",
   mycourseSemester: "Semester",
-  mycoursesEditCourse: "Edit Course Name",
+  mycoursesEditCourse: "Edit Course",
   mycoursesDeleteCourse: "Delete Course",
 
   error: {
@@ -39,7 +41,7 @@ export default {
       404: "Not found (404)",
       500: "Internal server error (500)",
     },
-    shortCode: "Error while entering short code"
+    shortCode: "Error while entering short code",
   },
 
   form: {
@@ -67,7 +69,7 @@ export default {
   semesterStudentAttendanceText:
     "of the registered students attended the course regularly",
   semesterSuggestions: "Suggestions for improvement",
-  liveFeedbackParticipants: "Participants",
+  participantNumber: "participants",
   liveFeedbackShowQR: "Show QR Code",
   studentFeedbackTitle: "Student Feedback",
   studentFeedbackSpeed: "Speed of lecture",
@@ -80,7 +82,6 @@ export default {
   liveFeedbackTableNr: "Number of participants",
   liveFeedbackTableDate: "Date",
   liveFeedbackTableRating: "Rating",
-
   participantSelect: "Participant",
 
   choice: {
@@ -89,9 +90,102 @@ export default {
     neutral: "Neutral",
     good: "Good",
     veryGood: "Very good",
+    yes: "Yes",
+    no: "No",
+    veryHard: "Very hard",
+    hard: "Hard",
+    easy: "Easy",
+    veryEasy: "Very easy",
+    veryUseless: "Very useless",
+    useless: "Useless",
+    useful: "Useful",
+    veryUseful: "Very useful",
+    stronglyDisagree: "Strongly disagree",
+    disagree: "Disagree",
+    agree: "Agree",
+    stronglyAgree: "Strongly agree",
+    veryUnhelpful: "Very unhelpful",
+    unhelpful: "Unhelpful",
+    helpful: "Helpful",
+    veryHelpful: "Very helpful",
+    never: "Never",
+    rarely: "Rarely",
+    sometimes: "Sometimes",
+    often: "Often",
+    always: "Always",
+    male: "Male",
+    female: "Female",
+    diverse: "Diverse",
+    notSpecified: "Not specified",
+    notAtAll: "Not at all",
+    lessThanTen: "< 10 h",
+    tenToTwenty: "10 - 20 h",
+    moreThanTwenty: "> 20 h",
+    onlyThis: "Only this",
+    twoCourses: "2 courses",
+    threeCourses: "3 courses",
+    moreThanThreeCourses: "More than 3 courses",
+    wayTooFast: "Way too fast",
+    tooFast: "Too fast",
+    justRight: "Just right",
+    tooSlow: "Too slow",
+    wayToSlow: "Way too slow",
+    veryDifficult: "Very difficult",
+    difficult: "Difficult",
   },
 
   evaluation: {
     answersNumbers: "0 answers | 1 answer | {count} answers",
+    title: "Evaluation CW",
+    showAll: "Show all answers",
+    editTitle: "Edit Title",
+    studentsLabel: "Students",
+    headlines: {
+      generalCourseQuestions: "General course questions",
+      courseTopics: "Topics covered in this course",
+      teacherFeedback: "Lecturer feedback",
+      studentProfile: "Student profile",
+    },
+  },
+
+  recurrent: {
+    likedCourseToday: "How did you like the course today?",
+    likeOrNotLike: "What did you like or not like?",
+    learnedToday: "What did you learn today?",
+    suggestionsImprovement: "Do you have any suggestions for improvements?",
+    spendFreetime: "Are you motivated to spend your free time on todays topic?",
+  },
+
+  semester: {
+    overallCourseRating: "How would you rate the course overall?",
+    workDifficulty: "Was the work for this class easy or hard?",
+    learningProcess: "How do you assess your learning progress?",
+    courseImprovements: "What improvements would you make to this course?",
+    likedAboutCourse: "What did you like about this course?",
+    courseMaterials:
+      "How useful were the course materials (readings, lectures, assignments)?",
+    topicsOverview: "I can give an overview about the topics.",
+    solveProblems: "I can solve problems independently.",
+    moreInterest: "I have gained more interest in the topics covered.",
+    homeworkAssignments:
+      "How helpful was the homework to your understanding of the content?",
+    explainedLearning: "The teacher explained the learning objectives.",
+    previousKnowledge:
+      "The teacher took into account the previous knowledge of the students.",
+    interactiveLecture:
+      "The teacher designed the lecture in an interactive way.",
+    assistanceHelpful:
+      "The teacher offered helpful assistance in complex tasks.",
+    groupExercises: "The teacher supported group- or partner-exercises.",
+    approachableInstructor:
+      "How easy was it to approach the instructor with questions or concerns?",
+    instructionSpeed:
+      "Was the speed with which your instructor presented the course material too fast or too slow?",
+    anythingElse:
+      "Is there anything else you think your instructor should know?",
+    courseAttended: "I attended the course:",
+    genderIdentification: "I identify as:",
+    besideWork: "I work besides my studies (h/per week):",
+    coursesAmount: "How many courses do you attend this semester?",
   },
 };

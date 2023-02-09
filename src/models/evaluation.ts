@@ -8,6 +8,8 @@ export interface Evaluation {
   title: string;
   date: Date;
   questions: Question[];
+  participants: number;
+  courseName: string
 }
 
 export const EVALUATION_TYPE = {

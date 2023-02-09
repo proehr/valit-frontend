@@ -4,7 +4,7 @@
       <q-card-section class="q-px-lg">
         <div class="row no-wrap items-start">
           <div class="text-h6 col-10">
-            {{ evaluation.questionKey }}
+            {{ question.questionPosition + 1 }}. {{ $t(question.questionKey) }}
           </div>
           <q-space />
           <q-btn
@@ -17,15 +17,15 @@
           />
         </div>
         <div class="text-body1 text-grey-6 q-mt-xs flex items-center">
-          {{ evaluation.answers.length }} {{ $t("evaluation.answersNumber") }}
+          {{ $t("evaluation.answersNumbers", question.answers.length) }}
         </div>
       </q-card-section>
 
       <q-card-section
-        v-for="answer in evaluation.answers"
+        v-for="answer in question.answers"
         class="q-py-sm q-px-lg"
       >
-        <div class="bg-grey-1 q-pa-md ellipsis rounded-borders">
+        <div class="bg-grey-1 q-pa-md rounded-borders">
           {{ answer.value }}
         </div>
       </q-card-section>
@@ -36,7 +36,7 @@
 <script lang="ts">
 export default {
   props: {
-    evaluation: {
+    question: {
       type: Object,
       required: true,
     },

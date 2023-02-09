@@ -1,40 +1,47 @@
 <template>
-  <HeaderLayout title="Semesterevaluation" :goBack="true">
-    <template v-slot:subTitle>
-      <div class="row q-gutter-lg">
-        <div class="text-grey-6 flex items-center">
-          <q-icon name="r_groups" color="grey-5" class="q-mr-sm" />
-          <div>19 / 20 participants</div>
+  <div v-if="!isLoading">
+    <HeaderLayout title="Semester Evaluation" :goBack="true">
+      <template v-slot:subTitle>
+        <div class="row q-gutter-lg">
+          <div class="text-grey-6 flex items-center">
+            <q-icon name="r_folder" color="grey-5" class="q-mr-sm" />
+            <div>{{ evaluation.courseName }}</div>
+          </div>
+          <div class="text-grey-6 flex items-center">
+            <q-icon name="r_group" color="grey-5" class="q-mr-sm" />
+            <div>{{ evaluation.participants }} {{ $t("participant") }}</div>
+          </div>
+          <div class="text-grey-6 flex items-center">
+            <q-icon name="r_event" color="grey-5" class="q-mr-sm" />
+            <div>{{ evaluation.date }}</div>
+          </div>
         </div>
-        <div class="text-grey-6 flex items-center">
-          <q-icon name="r_event" color="grey-5" class="q-mr-sm" />
-          17/01/2023
-        </div>
-      </div>
-    </template>
-  </HeaderLayout>
-
-  <q-tabs active-color="primary" align="left">
-    <q-route-tab
-      no-caps
-      replace
-      :to="`/courses/${$route.params.course_id}/semesterevaluation/summary`"
-      name="SemesterEvaluationSummary"
-      label="Summary"
-      :ripple="false"
-    />
-    <q-route-tab
-      no-caps
-      replace
-      :to="`/courses/${$route.params.course_id}/semesterevaluation/participant`"
-      name="SemesterEvaluationParticipant"
-      label="Paticipant"
-      :ripple="false"
-    />
-  </q-tabs>
-  <q-separator class="q-mb-xl" />
-  <router-view :key="$route.fullPath" />
-
+      </template>
+    </HeaderLayout>
+    <q-tabs active-color="primary" align="left">
+      <q-route-tab
+        no-caps
+        replace
+        :to="`/courses/${$route.params.course_id}/semesterevaluation/${$route.params.evaluation_id}/summary`"
+        name="SemesterEvaluationSummary"
+        label="Summary"
+        :ripple="false"
+      />
+      <q-route-tab
+        no-caps
+        replace
+        :to="`/courses/${$route.params.course_id}/semesterevaluation/${$route.params.evaluation_id}/participant`"
+        name="SemesterEvaluationParticipant"
+        label="Paticipant"
+        :ripple="false"
+      />
+    </q-tabs>
+    <q-separator class="q-mb-xl" />
+    <router-view :key="$route.fullPath" />
+  </div>
+  <div v-else class="flex flex-center full-height q-pt-xl">
+    <q-spinner-pie color="secondary" size="6em" />
+  </div>
   <EvaluationEditModal
     v-model="showEvaluationEditModal"
     :key="evaluationEditModalKey"
@@ -43,27 +50,56 @@
 </template>
 
 <script lang="ts">
+import axios from "axios";
 import HeaderLayout from "../../layout/HeaderLayout.vue";
 import EvaluationEditModal from "../../dialogs/EvaluationEditModal.vue";
-import { ref } from "vue";
+import { useUserStore } from "src/stores/user";
+import { Evaluation } from "../../../models/evaluation";
 
 export default {
   name: "SemesterEvalutionDetail",
   components: { HeaderLayout, EvaluationEditModal },
-  setup() {
+  data() {
     return {
-      showEvaluationEditModal: ref(false),
+      showEvaluationEditModal: false,
       evaluationEditModalKey: 0,
-      evaluationid: "1",
+      evaluation: {} as Evaluation,
+      isLoading: true,
     };
   },
   mounted() {
-    // TODO:
-    console.log("mounted");
+    this.getEvaluationData();
   },
   methods: {
     forceRerenderDialog() {
       this.evaluationEditModalKey += 1;
+    },
+    getEvaluationData() {
+      const store = useUserStore();
+
+      const config = {
+        headers: {
+          Authorization: `Bearer ${store.user?.token}`,
+        },
+      };
+
+      axios
+        .get(
+          `http://localhost:8080/api/evaluations/${this.$route.params.course_id}/${this.$route.params.evaluation_id}/header`,
+          config
+        )
+        .then((response) => {
+          this.evaluation = response.data as Evaluation;
+        })
+        .catch((error) => {
+          this.$q.notify({
+            message: error.message,
+            color: "red-7",
+          });
+        })
+        .finally(() => {
+          this.isLoading = false;
+        });
     },
   },
 };

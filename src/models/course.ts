@@ -4,6 +4,7 @@ export interface Course {
   id: number;
   name: string;
   degree: string;
+  program: string;
   timeStart: string;
   timeEnd: string;
   dates: string[];
@@ -23,6 +24,7 @@ export interface Semester {
 export const INTERVAL_TYPE = {
   WEEKLY: "WEEKLY",
   BIWEEKLY: "BIWEEKLY",
+  MONTHLY: "MONTHLY",
 } as const;
 
 export type IntervalType = typeof INTERVAL_TYPE[keyof typeof INTERVAL_TYPE];
@@ -86,4 +88,10 @@ export function calculateIsLive(timeStart: string, timeEnd: string): boolean {
     ? true
     : false;
   return isLive;
+}
+
+export function formatProgram(course: Course) {
+  const degree =
+    course.degree.charAt(0) + course.degree.substring(1).toLowerCase();
+  return `${course.program} (${degree})`;
 }
