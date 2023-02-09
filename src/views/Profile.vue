@@ -151,6 +151,7 @@ export default {
       deleted: false,
       imageByteArr: "",
       imageFormData: {} as FormData,
+      picIsUploaded: false,
     };
   },
   async mounted() {
@@ -187,7 +188,6 @@ export default {
     axios
       .request(config)
       .then((response: { data: any }) => {
-        console.log(response.data);
         if (response.data) this.imageByteArr = response.data.image;
       })
       .catch((error: { message: any }) => {
@@ -221,7 +221,7 @@ export default {
         });
       if (this.deleted) {
         const {
-          isError: isUpdateProfilError,
+          isError: isUpdateError,
           errorMessage: updateProfilErrormessage,
         } = await useFetch<DataFile>("http://localhost:8080/images/", {
           method: "DELETE",
@@ -234,9 +234,9 @@ export default {
           this.isLoading = false;
           return;
         }
-      } else {
+      } else if (this.picIsUploaded) {
         const {
-          isError: isUpdateProfilError,
+          isError: isUpdateError,
           errorMessage: updateProfilErrormessage,
         } = await useFetch<DataFile>("http://localhost:8080/images/", {
           method: "POST",
@@ -246,10 +246,19 @@ export default {
           body: this.imageFormData,
         });
 
-        if (isUpdateError.value) {
+      }
+      if(isUpdateError.value){
           this.isLoading = false;
-          return;
-        }
+          this.$q.notify({
+            type: "negative",
+            message: "Something went wrong",
+          });
+      } else {
+          this.picIsUploaded = false;
+          this.$q.notify({
+            type: "positive",
+            message: "Saved successfully",
+          });
       }
     },
     triggerQFile: function () {
@@ -259,20 +268,18 @@ export default {
       filePickerelement.click();
     },
     onSubmit: function (evt: { target: any }) {
-      console.log(evt.target);
       let data = [];
       for (let i = 0; i <= 5; i++) {
         if (evt.target[i].value) data.push(evt.target[i].value);
       }
-      console.log(data);
     },
     updateFile: function () {
-      console.log(this.image);
       this.imageFormData = new FormData();
       if (this.image) {
         this.deleted = false;
         this.imageFormData.append("image", this.image);
         this.uploadedPic = URL.createObjectURL(this.image);
+        this.picIsUploaded = true;
       }
     },
     onRejected: function () {},
