@@ -51,6 +51,7 @@ export default {
             .post("http://localhost:8080/api/auth/signin-as-student", data)
             .then((response) => {
               this.store.setStudentToken(response.data.token as string);
+              localStorage.setItem("studentToken", response.data.token);
             })
             .catch((error) => {
               console.log(error);

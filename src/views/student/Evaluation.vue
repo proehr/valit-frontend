@@ -35,7 +35,8 @@ import EvaluationPlaceholder from "../../components/student/EvaluationPlaceholde
 import Evaluation from "../../components/student/Evaluation.vue";
 import SemesterEvaluation from "../../components/student/SemesterEvaluation.vue";
 import { useStudentStore } from "src/stores/student";
-import type { ShortEvaluation } from "../../models/evaluation";
+import { EVALUATION_TYPE, ShortEvaluation } from "../../models/evaluation";
+import { Vote } from "src/models/vote";
 
 export default {
   name: "EvaluationView",
@@ -53,7 +54,9 @@ export default {
     };
   },
   data() {
+    const shortCode = this.$route.params.id;
     return {
+      shortCode,
       showEvaluationQuestionaire: false,
       evaluationUnlocked: false,
       evaluationSent: false,
@@ -62,10 +65,61 @@ export default {
     };
   },
   mounted() {
-    if (!this.store) return;
-    console.log(this.store.currentEvaluation);
-    this.currentEvaluation =
-      this.store.currentEvaluation ?? ({} as ShortEvaluation);
+    if (!this.store.currentEvaluation) {
+      const currentEvaluationFromLocalStorage =
+        localStorage.getItem("currentEvaluation");
+      if (!currentEvaluationFromLocalStorage) {
+        this.$router.push("/");
+        return;
+      }
+      this.store.currentEvaluation = JSON.parse(
+        currentEvaluationFromLocalStorage
+      ) as ShortEvaluation;
+    }
+
+    this.currentEvaluation = this.store.currentEvaluation;
+    this.recurrentEvaluation =
+      this.currentEvaluation.evaluationType === EVALUATION_TYPE.REGULAR;
+
+    if (this.recurrentEvaluation) {
+      const vote = localStorage.getItem(`hasVoted-${this.shortCode}`);
+      if (vote) {
+        const parsedVote: Vote = JSON.parse(vote);
+        console.log(parsedVote);
+        if (
+          parsedVote.timestamp > Date.now() &&
+          parsedVote.shortCode === this.shortCode
+        ) {
+          this.evaluationUnlocked = true;
+          this.evaluationSent = true;
+        } else {
+          this.evaluationUnlocked = false;
+          this.evaluationSent = false;
+          localStorage.removeItem("hasVoted");
+        }
+      }
+    } else {
+      const vote = localStorage.getItem(
+        `hasVotedSemesterEvaluation-${this.shortCode}`
+      );
+      if (vote) {
+        const parsedVote: Vote = JSON.parse(vote);
+        console.log(parsedVote);
+        if (
+          parsedVote.timestamp > Date.now() &&
+          parsedVote.shortCode === this.shortCode
+        ) {
+          this.evaluationUnlocked = true;
+          this.evaluationSent = true;
+        } else {
+          this.evaluationUnlocked = false;
+          this.evaluationSent = false;
+          localStorage.removeItem("hasVotedSemesterEvaluation");
+        }
+      }
+    }
+
+    // TODO: check if evaluation is unlocked
     this.evaluationUnlocked = true;
   },
   methods: {

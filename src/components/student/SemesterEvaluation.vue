@@ -17,11 +17,16 @@
           :prefix="index"
         >
           <div class="column q-gutter-y-lg">
-            <template v-for="question in surveyQuestions" :key="question.index">
+            <template
+              v-for="(question, i) in surveyQuestions"
+              :key="question.index"
+            >
               <div v-if="question.sectionNumber + 1 == index">
                 <SurveyQuestionTemplate
                   :question="question"
+                  :question-index="i"
                   :question-amount="surveyQuestions.length"
+                  :student-answer="studentAnswers[i]"
                 />
               </div>
             </template>
@@ -51,11 +56,15 @@
 </template>
 
 <script lang="ts">
-import type { SurveyQuestion } from "../../models/surveyQuestion";
 import SurveyQuestionTemplate from "../form/SurveyQuestion.vue";
 import EvaluationPlaceholder from "./EvaluationPlaceholder.vue";
 import SecondaryButton from "../../components/utils/SecondaryButton.vue";
 import { ref } from "vue";
+import { Question, StudentAnswers } from "src/models/question";
+import { useStudentStore } from "src/stores/student";
+import { ShortEvaluation } from "src/models/evaluation";
+import { Vote } from "src/models/vote";
+import axios from "axios";
 
 export default {
   name: "Semesterevaluation",
@@ -65,73 +74,58 @@ export default {
     SecondaryButton,
   },
   setup() {
+    const store = useStudentStore();
     return {
       step: ref(1),
+      store,
     };
   },
   data() {
-    const surveyQuestions: SurveyQuestion[] = [
-      {
-        index: 1,
-        sectionNumber: 0,
-        question: "How did you like the lecture today?",
-        type: "radio",
-        options: ["Good", "Neutral", "Bad"],
-        answer: null,
-        isError: false,
-      },
-      {
-        index: 2,
-        sectionNumber: 0,
-        question: "What did you like or not like?",
-        type: "textarea",
-        answer: null,
-        isError: false,
-      },
-      {
-        index: 3,
-        sectionNumber: 1,
-        question: "What did you learn today?",
-        type: "textarea",
-        answer: null,
-        isError: false,
-      },
-      {
-        index: 4,
-        sectionNumber: 2,
-        question: "Do you have any suggestions for improvement?",
-        type: "textarea",
-        answer: null,
-        isError: false,
-      },
-      {
-        index: 5,
-        sectionNumber: 3,
-        question: "Are you motivated to spend your free time on todays topic?",
-        type: "radio",
-        options: ["Yes", "No"],
-        answer: null,
-        isError: false,
-      },
-    ];
+    const shortCode = this.$route.params.id;
     return {
-      surveyQuestions,
+      surveyQuestions: [] as Question[],
+      studentAnswers: [] as StudentAnswers[],
+      shortCode,
     };
+  },
+  mounted() {
+    if (!this.store.currentEvaluation) {
+      const currentEvaluationFromLocalStorage =
+        localStorage.getItem("currentEvaluation");
+      if (!currentEvaluationFromLocalStorage) {
+        this.$router.push("/");
+        return;
+      }
+      this.store.currentEvaluation = JSON.parse(
+        currentEvaluationFromLocalStorage
+      ) as ShortEvaluation;
+    }
+
+    this.surveyQuestions = this.store.currentEvaluation.questions;
+    this.studentAnswers = this.surveyQuestions.map((question) => {
+      return {
+        id: question.id,
+        questionType: question.questionType,
+        answer: { value: null },
+      };
+    });
   },
   methods: {
     checkForm: function () {
       let isError = false;
-      this.surveyQuestions.map((question) => {
+      this.surveyQuestions.map((question, index) => {
         if (question.sectionNumber + 1 == this.step) {
-          question.isError = this.validate(question.answer ?? "");
+          question.isError = this.validate(
+            this.studentAnswers[index].answer.value ?? ""
+          );
           if (question.isError) isError = true;
         }
       });
       return isError;
     },
-    validate: function (answer: string): boolean {
-      console.log("validate", answer);
-      if (answer.trim().length <= 0) return true;
+    validate: function (answer: string | number): boolean {
+      if (answer === null) return true;
+      if (typeof answer === "string" && answer.trim().length <= 0) return true;
       return false;
     },
     previousStep() {
@@ -149,7 +143,51 @@ export default {
       let isError = this.checkForm();
       if (isError) return;
 
-      this.$emit("sendEvaluation");
+      if (!this.store.token) {
+        const token = localStorage.getItem("studentToken");
+        if (!token) {
+          this.$router.push("/");
+          return;
+        }
+        this.store.setStudentToken(token);
+      }
+
+      const config = {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${this.store.token}`,
+        },
+      };
+      axios
+        .post(
+          `http://localhost:8080/api/evaluations/${this.shortCode}/post-answers`,
+          this.studentAnswers,
+          config
+        )
+        .then(() => {
+          this.$q.notify({
+            message: "Feedback sent",
+            color: "green-7",
+          });
+
+          const vote: Vote = {
+            hasVoted: true,
+            shortCode: this.shortCode as string,
+            timestamp: new Date().getTime() + 1000 * 60 * 60 * 24 * 30 * 6, // 6 months
+          };
+          localStorage.setItem(
+            `hasVotedSemesterEvaluation-${this.shortCode}`,
+            JSON.stringify(vote)
+          );
+
+          this.$emit("sentEvaluation");
+        })
+        .catch((error: { message: any }) => {
+          this.$q.notify({
+            message: error.message,
+            color: "red-7",
+          });
+        });
     },
   },
 };

@@ -1,26 +1,29 @@
 <template>
   <div class="text-weight-bold text-caption text-grey-4" v-if="questionAmount">
-    Question {{ question.index }} of {{ questionAmount }}
+    Question {{ questionIndex }} of {{ questionAmount }}
   </div>
   <div
     class="text-weight-medium q-mb-md"
     :class="{ 'text-red-8': question.isError }"
   >
-    {{ question.question }}
+    {{ $t(`${question.questionKey}`) }}
   </div>
-  <div class="column q-gutter-md q-mb-lg" v-if="question.type === 'radio'">
+  <div
+    class="column q-gutter-md q-mb-lg"
+    v-if="question.questionType === QUESTION_TYPE.CHOICE"
+  >
     <q-radio
-      v-for="(option, index) in question.options"
+      v-for="(choice, index) in question.choices"
       dense
-      :key="index"
-      :val="option"
-      :label="option"
-      v-model="question.answer"
+      :key="choice.choiceKey"
+      :val="choice.choiceValue"
+      :label="$t(`${choice.choiceKey}`)"
+      v-model="studentAnswer.answer.value"
     />
   </div>
   <div v-else>
     <q-input
-      v-model="question.answer"
+      v-model="studentAnswer.answer.value"
       outlined
       type="textarea"
       :rules="textareaRules"
@@ -29,16 +32,29 @@
 </template>
 
 <script lang="ts">
-import type { SurveyQuestion } from "../../models/surveyQuestion";
+import {
+  Choice,
+  Question,
+  QUESTION_TYPE,
+  StudentAnswers,
+} from "src/models/question";
 export default {
   props: {
     question: {
-      type: Object as () => SurveyQuestion,
+      type: Object as () => Question,
+      required: true,
+    },
+    questionIndex: {
+      type: Number,
       required: true,
     },
     questionAmount: {
       type: Number,
-      required: false,
+      required: true,
+    },
+    studentAnswer: {
+      type: Object as () => StudentAnswers,
+      required: true,
     },
   },
   name: "SurveyQuestion",
@@ -49,7 +65,16 @@ export default {
       (val: string) => (val && val.length > 0) || "Please type something",
       (val: string) => val.length <= 400 || "Max 400 characters",
     ];
-    return { textareaRules };
+    return {
+      textareaRules,
+      QUESTION_TYPE: QUESTION_TYPE,
+    };
+  },
+  mounted() {
+    if (!this.question.choices) return;
+    this.question.choices = this.question.choices.sort(
+      (a: Choice, b: Choice) => b.choiceValue - a.choiceValue
+    );
   },
 };
 </script>
