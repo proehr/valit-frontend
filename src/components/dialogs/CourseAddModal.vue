@@ -11,6 +11,8 @@
       >
         <q-card-section class="courseName q-px-lg">
           <q-input v-model="name" Label="name" 
+          lazy-rules
+        :rules="[ val => val && val.length > 0 || 'Please type something']"
            />
         </q-card-section>
         <!-- Time -->
@@ -27,7 +29,8 @@
                 label="Day"
                 v-model="weekday"
                 :options="dayDropdown"
-                
+                lazy-rules
+               :rules="[ val => val && val.length > 0 || 'Please type something']"
               />
             </div>
             <div class="flex row col-md-4 col-xs-12">
@@ -39,7 +42,7 @@
                   mask="time"
                   v-model="timeStart"
                   :rules="['time']"
-                 
+                  
                 />
               </div>
               <div class="q-mt-sm text-bold q-px-sm">to</div>
@@ -62,7 +65,8 @@
                 label="Cycle"
                 v-model="interval"
                 :options="cycleDropdown"
-               
+                 lazy-rules
+                 :rules="[ val => val && val.length > 0 || 'Please type something']"
               />
             </div>
           </div>
@@ -72,7 +76,8 @@
           <div class="text-subtitle1 q-mb-md">Details</div>
           <div class="row justify-between q-col-gutter-md">
             <div class="col-md-5 col-xs-12">
-              <q-input outlined v-model="program" label="Program" dense  />
+              <q-input outlined v-model="program" label="Program" dense
+              lazy-rules :rules="[ val => val && val.length > 0 || 'Please type something']"  />
             </div>
             <div class="col-md-3 col-sm-5 col-xs-12">
               <q-select
@@ -81,7 +86,8 @@
                 label="Degree"
                 v-model="degree"
                 :options="degreeDropdown"
-               
+                lazy-rules
+                 :rules="[ val => val && val.length > 0 || 'Please Choose a Degree']"
               />
             </div>
             <div
@@ -92,8 +98,10 @@
                 dense
                 outlined
                 v-model="semesterId"
+                label="Semester"
                 :options="semesterDropdown"
-            
+                 lazy-rules
+                :rules="[ val => val  || 'Please Choose Semester']"
               />
             </div>
             <div class="col-md-4 col-sm-5 col-xs-12">
@@ -102,7 +110,8 @@
                 outlined
                 label="Participants"
                 v-model="studentCount"
-            
+                lazy-rules
+              :rules="[ val => val && val.length > 0 || 'Please type something']"
               />
             </div>
           </div>
@@ -125,8 +134,9 @@
                 outlined
                 mask="date"
                 v-model="finalEvaluationDate"
-                :rules="['date']"
+                lazy-rules :rules="['date' ,val => val && val.length > 0 || 'Please type something']"
                 
+        
               >
                 <template v-slot:append>
                   <q-icon name="event" class="cursor-pointer">
@@ -159,7 +169,7 @@
         class="bg-grey-2 text-white q-py-md q-px-lg q-mt-xl"
       >
         <SecondaryButton v-close-popup label="Cancel" class="q-mr-xs" />
-        <q-btn no-caps label="Save" color="primary" @click="add" />
+        <q-btn no-caps v-close-popup label="Save" color="primary" @click="add" />
       </q-card-actions>
     </q-card>
   </q-dialog>
@@ -282,7 +292,6 @@ export default {
       let body: any = {};
         // body.id = this.generateId()
       if (this.name) body["name"] = this.name;
-     
       if (this.timeStart) body["timeStart"] = this.timeStart;
       if (this.timeEnd) body["timeEnd"] = this.timeEnd;
       if (this.interval)
@@ -315,13 +324,12 @@ export default {
         
       }).then(() => {
         console.log("added");
-        this.$emit("closeDialoge");
+        this.closeDialog();
         alert(" Success");
       });
     },
     closeDialog() {
-      this.$emit("forceRerender");
-      this.$emit("input", false);
+     
       this.$emit("closeDialoge");
     },
   },

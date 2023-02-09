@@ -154,7 +154,7 @@
         class="bg-grey-2 text-white q-py-md q-px-lg q-mt-xl"
       >
         <SecondaryButton v-close-popup label="Cancel" class="q-mr-xs" />
-        <q-btn no-caps label="Save" color="primary" @click="update" />
+        <q-btn no-caps v-close-popup label="Save" color="primary" @click="update" />
       </q-card-actions>
     </q-card>
   </q-dialog>
