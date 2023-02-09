@@ -76,13 +76,7 @@ export default {
     return {
       date: new Date().toJSON().slice(0, 10).replace(/-/g, "/"),
       drawerRight: false,
-      events: [
-        "2022/12/10",
-        "2022/12/10",
-        "2022/12/5",
-        "2022/12/30",
-        "2022/12/13",
-      ],
+      events: [] as string[],
       lecture: {
         title: "Lectrue Title with long title to test the title",
         date: "Mo 12:45-14:30",
@@ -100,6 +94,18 @@ export default {
         Authorization: `Bearer ${this.store.user.token}`,
       },
     };
+
+    // fetch calendar-events
+    axios
+      .get("http://localhost:8080/api/courses/dates", config)
+      .then((res) => {
+        this.events = res.data as string[];
+      })
+      .catch((err) => {
+        console.log(err);
+      });
+
+    // fetch upcoming-courses
     axios
       .get("http://localhost:8080/api/courses/next-three", config)
       .then((res) => {
