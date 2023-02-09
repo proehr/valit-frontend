@@ -188,6 +188,7 @@ export default {
             color: "red-7",
           });
         });
+        this.$router.push("/");
     },
   },
 };
